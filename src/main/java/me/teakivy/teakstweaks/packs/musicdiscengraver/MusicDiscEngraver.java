@@ -45,13 +45,14 @@ public class MusicDiscEngraver extends BasePack {
         recipe.setIngredient('D', Material.DIAMOND);
         addRecipe(recipe);
 
+        RecipeChoice emptyDiscChoice = RecipeChoice.exactChoice(emptyDisc);
         for (Material output : discTypes) {
             NamespacedKey key = Key.get("empty_craft_" + output.toString().toLowerCase());
-            StonecuttingRecipe r = new StonecuttingRecipe(key, ItemStack.of(output), new RecipeChoice.ExactChoice(emptyDisc));
+            StonecuttingRecipe r = new StonecuttingRecipe(key, ItemStack.of(output), emptyDiscChoice);
             addRecipe(r);
         }
 
-        StonecuttingRecipe r = new StonecuttingRecipe(Key.get("empty_craft_empty"), getEmptyDisc(), new RecipeChoice.ExactChoice(emptyDisc));
+        StonecuttingRecipe r = new StonecuttingRecipe(Key.get("empty_craft_empty"), getEmptyDisc(), emptyDiscChoice);
         addRecipe(r);
 
         for (Material input : discTypes) {
