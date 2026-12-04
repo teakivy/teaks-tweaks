@@ -1,0 +1,149 @@
+name: Update Download Badge
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-badge
+  cancel-in-progress: false
+
+jobs:
+  downloads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Prepare badge branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          path="$RUNNER_TEMP/download-badges"
+          remote=$(git ls-remote --heads origin refs/heads/badges)
+          if [[ -n "$remote" ]]; then
+            git fetch origin refs/heads/badges:refs/remotes/origin/badges
+            git worktree add -b badges "$path" origin/badges
+          else
+            git worktree add --detach "$path" HEAD
+            git -C "$path" switch --orphan badges
+          fi
+          echo "BADGE_DIR=$path" >> "$GITHUB_ENV"
+
+      - name: Fetch download counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          directory = Path(os.environ['BADGE_DIR'])
+          cache = directory / 'counts.json'
+          previous = json.loads(cache.read_text()) if cache.exists() else {}
+
+          def fetch(url, github=False):
+              headers = {
+                  'User-Agent': 'TeakIvy/TeaksTweaks download-badge (https://github.com/teakivy/teaks-tweaks)',
+                  'Accept': 'application/json',
+              }
+              if github:
+                  headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+                  headers['Accept'] = 'application/vnd.github+json'
+              for attempt in range(3):
+                  try:
+                      with urlopen(Request(url, headers=headers), timeout=20) as response:
+                          return json.load(response)
+                  except Exception:
+                      if attempt == 2:
+                          raise
+                      time.sleep(2 ** attempt)
+
+          def count(value):
+              if type(value) is not int or value < 0:
+                  raise ValueError(f'Invalid download count: {value!r}')
+              return value
+
+          def github_downloads():
+              total = 0
+              page = 1
+              while True:
+                  releases = fetch(
+                      'https://api.github.com/repos/teakivy/teaks-tweaks/releases'
+                      f'?per_page=100&page={page}', github=True
+                  )
+                  if not isinstance(releases, list):
+                      raise ValueError('Invalid GitHub releases response')
+                  for release in releases:
+                      if not release['draft']:
+                          # Only count plugin JARs, not source archives or other assets.
+                          total += sum(
+                              count(asset['download_count'])
+                              for asset in release['assets']
+                              if asset['name'].lower().endswith('.jar')
+                          )
+                  if len(releases) < 100:
+                      return total
+                  page += 1
+
+          sources = {
+              'modrinth': lambda: fetch('https://api.modrinth.com/v2/project/teaks-tweaks')['downloads'],
+              'hangar': lambda: fetch('https://hangar.papermc.io/api/v1/projects/TeaksTweaks')['stats']['downloads'],
+              'spigot': lambda: fetch('https://api.spiget.org/v2/resources/94021')['downloads'],
+              'github': github_downloads,
+          }
+
+          counts = {}
+          missing = []
+          for name, get in sources.items():
+              try:
+                  counts[name] = count(get())
+              except Exception as exc:
+                  if name in previous:
+                      counts[name] = count(previous[name])
+                      print(f'::warning::{name} unavailable ({exc}); using cached count.')
+                  else:
+                      missing.append(name)
+                      print(f'::error::{name} unavailable ({exc}); no cached count.')
+              if name in counts:
+                  print(f'{name}: {counts[name]:,}')
+
+          if missing:
+              raise SystemExit('Cannot publish a complete total: ' + ', '.join(missing))
+
+          total = sum(counts.values())
+          badge = {
+              'schemaVersion': 1,
+              'label': 'Total Downloads',
+              'message': f'{total:,}',
+              'color': '00AF5C',
+          }
+          cache.write_text(json.dumps(counts, indent=2) + '\n')
+          (directory / 'downloads.json').write_text(json.dumps(badge, indent=2) + '\n')
+          print(f'Total downloads: {total:,}')
+          PY
+
+      - name: Publish badge data
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$BADGE_DIR"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add counts.json downloads.json
+          if git diff --cached --quiet; then
+            echo 'Download counts have not changed.'
+          else
+            git commit -m 'Update download badge'
+            git push origin HEAD:refs/heads/badges
+          fi
