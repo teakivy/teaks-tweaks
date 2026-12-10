@@ -1,5 +1,6 @@
 package me.teakivy.teakstweaks.packs.armoredelytra;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.BasePack;
 import me.teakivy.teakstweaks.utils.Base64Serializer;
@@ -38,98 +39,126 @@ public class ArmoredElytra extends BasePack {
         super(TTPack.ARMORED_ELYTRA, Material.ELYTRA);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDrop(PlayerDropItemEvent event) {
         if (!Permission.ARMORED_ELYTRA_CREATE.check(event.getPlayer())) return;
 
-        ItemStack item = event.getItemDrop().getItemStack();
         Item itemDrop = event.getItemDrop();
         Player player = event.getPlayer();
 
-        if (!isChestplate(item.getType())) return;
+        if (!isChestplate(itemDrop.getItemStack().getType())) return;
 
         new BukkitRunnable() {
             @Override
             public void run() {
+                if (itemDrop.isDead() || !itemDrop.isValid()) {
+                    this.cancel();
+                    return;
+                }
+
                 Material b = getBlockBelow(itemDrop.getLocation());
                 if (b != Material.ANVIL && b != Material.CHIPPED_ANVIL && b != Material.DAMAGED_ANVIL) return;
+
+                ItemStack chestplate = itemDrop.getItemStack();
+                if (!isChestplate(chestplate.getType()) || chestplate.getAmount() != 1) return;
 
                 for (Entity entity : itemDrop.getNearbyEntities(1, 1, 1)) {
                     if (entity.getType() != EntityType.ITEM) continue;
 
                     Item item = (Item) entity;
-                    if (item.getItemStack().getType() != Material.ELYTRA) continue;
-                    if (itemDrop.isDead() || item.isDead()) continue;
+                    if (item.isDead() || !item.isValid()) continue;
 
+                    ItemStack elytra = item.getItemStack();
+                    if (elytra.getType() != Material.ELYTRA || elytra.getAmount() != 1) continue;
+                    if (isArmoredElytra(elytra)) continue;
+
+                    ItemStack newElytra = createArmoredElytra(elytra, chestplate);
+                    Location location = item.getLocation();
+
+                    location.getWorld().dropItem(location, newElytra).setVelocity(new Vector(0, 0, 0));
                     item.remove();
                     itemDrop.remove();
-                    item.getWorld().spawnParticle(Particle.FLAME, item.getLocation(), 100, 0, 0, 0, .5);
 
+                    location.getWorld().spawnParticle(Particle.FLAME, location, 100, 0, 0, 0, .5);
                     player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 1, 1);
 
-                    ItemStack newElytra = createArmoredElytra(item.getItemStack(), itemDrop.getItemStack());
-
-                    item.getLocation().getWorld().dropItem(item.getLocation(), newElytra).setVelocity(new Vector(0, 0, 0));
-
+                    this.cancel();
+                    return;
                 }
-
-                if (itemDrop.isDead()) this.cancel();
             }
-        }.runTaskTimer(TeaksTweaks.getInstance(), 0, 20L);
+        }.runTaskTimer(TeaksTweaks.getInstance(), 1L, 20L);
     }
 
     private Material getBlockBelow(Location location) {
         return location.add(0, -1, 0).getBlock().getType();
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onElytraDrop(PlayerDropItemEvent event) {
         if (!Permission.ARMORED_ELYTRA_SEPARATE.check(event.getPlayer())) return;
-        ItemStack itemStack = event.getItemDrop().getItemStack();
-        if (!itemStack.hasItemMeta()) return;
-        if (!itemStack.getItemMeta().getPersistentDataContainer().has(Key.get("armored_elytra"), PersistentDataType.STRING)) return;
+
+        Item itemDrop = event.getItemDrop();
+        Player player = event.getPlayer();
+        if (!isArmoredElytra(itemDrop.getItemStack())) return;
+
         new BukkitRunnable() {
             @Override
             public void run() {
-                if (event.getItemDrop().getLocation().add(0, -1, 0).getBlock().getType().equals(Material.GRINDSTONE)) {
-                    Item item = event.getItemDrop();
-//                    item.remove();
-                    item.getWorld().spawnParticle(Particle.FLAME, item.getLocation(), 100, 0, 0, 0, .5);
-                    event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.BLOCK_GRINDSTONE_USE, 1, 1);
-
-                    try {
-                        item.getWorld().dropItem(item.getLocation(), getB64ChestplateFromArmoredElytra(itemStack)).setVelocity(new Vector(0, 0, 0));
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-
-                    try {
-                        item.getWorld().dropItem(item.getLocation(), getB64ElytraFromArmoredElytra(itemStack)).setVelocity(new Vector(0, 0, 0));
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-
-                    item.remove();
+                if (itemDrop.isDead() || !itemDrop.isValid()) {
+                    this.cancel();
+                    return;
                 }
-                if (event.getItemDrop().isDead()) this.cancel();
+
+                if (getBlockBelow(itemDrop.getLocation()) != Material.GRINDSTONE) return;
+
+                Location location = itemDrop.getLocation();
+
+                try {
+                    if (separateArmoredElytra(itemDrop)) {
+                        location.getWorld().spawnParticle(Particle.FLAME, location, 100, 0, 0, 0, .5);
+                        player.playSound(player.getLocation(), Sound.BLOCK_GRINDSTONE_USE, 1, 1);
+                    }
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+                this.cancel();
             }
-        }.runTaskTimer(TeaksTweaks.getInstance(), 0, 20L);
+        }.runTaskTimer(TeaksTweaks.getInstance(), 1L, 20L);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onBurn(EntityDamageEvent event) throws IOException {
         if (!(event.getEntity() instanceof Item item)) return;
+        if (event.getCause() != EntityDamageEvent.DamageCause.FIRE &&
+                event.getCause() != EntityDamageEvent.DamageCause.FIRE_TICK &&
+                event.getCause() != EntityDamageEvent.DamageCause.LAVA) return;
 
+        if (!isArmoredElytra(item.getItemStack())) return;
+
+        if (separateArmoredElytra(item)) event.setCancelled(true);
+    }
+
+    private static boolean isArmoredElytra(ItemStack item) {
+        return item.getType() == Material.ELYTRA && item.hasItemMeta() &&
+                item.getItemMeta().getPersistentDataContainer().has(Key.get("armored_elytra"), PersistentDataType.STRING);
+    }
+
+    private boolean separateArmoredElytra(Item item) throws IOException {
         ItemStack itemStack = item.getItemStack();
+        if (!isArmoredElytra(itemStack) || itemStack.getAmount() != 1) return false;
 
-        if (itemStack.getType() != Material.ELYTRA) return;
-        if (!itemStack.hasItemMeta()) return;
+        ItemStack chestplate = getB64ChestplateFromArmoredElytra(itemStack);
+        ItemStack elytra = getB64ElytraFromArmoredElytra(itemStack);
 
-        if (itemStack.getItemMeta().getPersistentDataContainer().has(Key.get("armored_elytra"), PersistentDataType.STRING)) {
-            item.getWorld().dropItem(item.getLocation(), getB64ChestplateFromArmoredElytra(itemStack)).setVelocity(new Vector(0, 0, 0));
-            item.getWorld().dropItem(item.getLocation(), getB64ElytraFromArmoredElytra(itemStack)).setVelocity(new Vector(0, 0, 0));
-            item.remove();
-        }
+        if (chestplate == null || elytra == null) return false;
+        if (!isChestplate(chestplate.getType()) || elytra.getType() != Material.ELYTRA) return false;
+
+        Location location = item.getLocation();
+        location.getWorld().dropItem(location, chestplate).setVelocity(new Vector(0, 0, 0));
+        location.getWorld().dropItem(location, elytra).setVelocity(new Vector(0, 0, 0));
+        item.remove();
+        return true;
     }
 
     public boolean isChestplate(Material material) {
@@ -159,7 +188,7 @@ public class ArmoredElytra extends BasePack {
         meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, "true");
 
         NamespacedKey version_key = Key.get("version");
-        meta.getPersistentDataContainer().set(version_key, PersistentDataType.INTEGER, 2);
+        meta.getPersistentDataContainer().set(version_key, PersistentDataType.INTEGER, 3);
 
         NamespacedKey chestplate_storage_key = Key.get("chestplate_storage");
         meta.getPersistentDataContainer().set(chestplate_storage_key, PersistentDataType.BYTE_ARRAY, ItemSerializer.toByteArray(chestplate));
@@ -210,19 +239,21 @@ public class ArmoredElytra extends BasePack {
             knockbackResistance = .1;
         }
         if (armor != 0) {
-            AttributeModifier modifierArmor = new AttributeModifier(Key.get("armor_attribute"), armor, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.ARMOR);
+            AttributeModifier modifierArmor = new AttributeModifier(Key.get("armor_attribute"), armor, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
             meta.addAttributeModifier(Attribute.ARMOR, modifierArmor);
         }
         if (toughness != 0) {
-            AttributeModifier modifierToughness = new AttributeModifier(Key.get("armor_toughness_attribute"), toughness, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.ARMOR);
+            AttributeModifier modifierToughness = new AttributeModifier(Key.get("armor_toughness_attribute"), toughness, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
             meta.addAttributeModifier(Attribute.ARMOR_TOUGHNESS, modifierToughness);
         }
         if (knockbackResistance != 0) {
-            AttributeModifier modifierKnockback = new AttributeModifier(Key.get("knockback_resistance_attribute"), knockbackResistance, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.ARMOR);
+            AttributeModifier modifierKnockback = new AttributeModifier(Key.get("knockback_resistance_attribute"), knockbackResistance, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
             meta.addAttributeModifier(Attribute.KNOCKBACK_RESISTANCE, modifierKnockback);
         }
 
         item.setItemMeta(meta);
+
+        item = setArmoredElytraDurability(item, elytra, chestplate);
 
         return item;
     }
@@ -232,9 +263,11 @@ public class ArmoredElytra extends BasePack {
         if (!elytra.getItemMeta().getPersistentDataContainer().has(Key.get("armored_elytra"), PersistentDataType.STRING)) return null;
         if (!elytra.getItemMeta().getPersistentDataContainer().has(Key.get("version"), PersistentDataType.INTEGER)) {
             String chestplate = elytra.getItemMeta().getPersistentDataContainer().get(Key.get("chestplate_storage"), PersistentDataType.STRING);
-            return deserializeItem(chestplate);
+            return applyArmoredElytraDurability(deserializeItem(chestplate), elytra);
         }
-        return ItemSerializer.fromByteArray(elytra.getItemMeta().getPersistentDataContainer().get(Key.get("chestplate_storage"), PersistentDataType.BYTE_ARRAY));
+        byte[] data = elytra.getItemMeta().getPersistentDataContainer().get(Key.get("chestplate_storage"), PersistentDataType.BYTE_ARRAY);
+        if (data == null) return null;
+        return applyArmoredElytraDurability(ItemSerializer.fromByteArray(data), elytra);
     }
 
     public static ItemStack getB64ElytraFromArmoredElytra(ItemStack elytra) throws IOException {
@@ -242,13 +275,62 @@ public class ArmoredElytra extends BasePack {
         if (!elytra.getItemMeta().getPersistentDataContainer().has(Key.get("armored_elytra"), PersistentDataType.STRING)) return null;
         if (!elytra.getItemMeta().getPersistentDataContainer().has(Key.get("version"), PersistentDataType.INTEGER)) {
             String oldElytra = elytra.getItemMeta().getPersistentDataContainer().get(Key.get("elytra_storage"), PersistentDataType.STRING);
-            return deserializeItem(oldElytra);
+            return applyArmoredElytraDurability(deserializeItem(oldElytra), elytra);
         }
-        return ItemSerializer.fromByteArray(elytra.getItemMeta().getPersistentDataContainer().get(Key.get("elytra_storage"), PersistentDataType.BYTE_ARRAY));
+        byte[] data = elytra.getItemMeta().getPersistentDataContainer().get(Key.get("elytra_storage"), PersistentDataType.BYTE_ARRAY);
+        if (data == null) return null;
+        return applyArmoredElytraDurability(ItemSerializer.fromByteArray(data), elytra);
     }
 
     public static ItemStack deserializeItem(String serialized) throws IOException {
-        return Base64Serializer.itemStackArrayFromBase64(serialized)[0];
+        if (serialized == null) return null;
+        ItemStack[] items = Base64Serializer.itemStackArrayFromBase64(serialized);
+        return items == null || items.length == 0 ? null : items[0];
+    }
+
+    private static int getMaxDurability(ItemStack item) {
+        return Math.max(1, item.getDataOrDefault(DataComponentTypes.MAX_DAMAGE, (int) item.getType().getMaxDurability()));
+    }
+
+    private static ItemStack applyArmoredElytraDurability(ItemStack item, ItemStack armoredElytra) {
+        if (item == null) return null;
+
+        int maxDurability = getMaxDurability(item);
+        int armoredMaxDurability = getMaxDurability(armoredElytra);
+        int armoredDamage = armoredElytra.getDataOrDefault(DataComponentTypes.DAMAGE, 0);
+
+        int damage = (int) (((long) armoredDamage * maxDurability + armoredMaxDurability - 1) / armoredMaxDurability);
+
+        // Legacy items may not have initialized durability from both original items.
+        int version = armoredElytra.getItemMeta().getPersistentDataContainer().getOrDefault(Key.get("version"), PersistentDataType.INTEGER, 1);
+        if (version < 3) {
+            damage = Math.max(damage, item.getDataOrDefault(DataComponentTypes.DAMAGE, 0));
+        }
+
+        item.setData(DataComponentTypes.DAMAGE, Math.clamp(damage, 0, maxDurability - 1));
+        return item;
+    }
+
+    public ItemStack setArmoredElytraDurability(ItemStack item, ItemStack elytra, ItemStack chestplate) {
+        int maxElytraDurability = getMaxDurability(elytra);
+        int maxChestplateDurability = getMaxDurability(chestplate);
+
+        boolean useChestplateDurability = getConfig().getBoolean("use-chestplate-durability", false);
+        int maxDurability = useChestplateDurability ? maxChestplateDurability : maxElytraDurability;
+
+        int elytraDamage = elytra.getDataOrDefault(DataComponentTypes.DAMAGE, 0);
+        int chestplateDamage = chestplate.getDataOrDefault(DataComponentTypes.DAMAGE, 0);
+
+        double elytraPercent = Math.clamp(1.0 - (double) elytraDamage / maxElytraDurability, 0.0, 1.0);
+        double chestplatePercent = Math.clamp(1.0 - (double) chestplateDamage / maxChestplateDurability, 0.0, 1.0);
+
+        double averagePercent = (elytraPercent + chestplatePercent) / 2.0;
+        int damage = (int) Math.round(maxDurability * (1.0 - averagePercent));
+
+        item.setData(DataComponentTypes.MAX_DAMAGE, maxDurability);
+        item.setData(DataComponentTypes.DAMAGE, Math.clamp(damage, 0, maxDurability - 1));
+
+        return item;
     }
 
 }

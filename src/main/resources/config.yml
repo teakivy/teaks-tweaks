@@ -120,6 +120,8 @@ packs:
   # teakstweaks.armored-elytra.separate
   armored-elytra:
     enabled: false
+    # Whether or not to use the chestplate's durability instead of the elytra's durability when merging them
+    use-chestplate-durability: false
 
   # Back
   # Enter '/back' to go back to the last location you teleported from. (using Homes, Spawn, or TPA)
