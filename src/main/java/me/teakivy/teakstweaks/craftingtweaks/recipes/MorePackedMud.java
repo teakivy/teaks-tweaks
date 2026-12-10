@@ -17,7 +17,7 @@ public class MorePackedMud extends AbstractCraftingTweak {
 
     @Override
     public void registerRecipes() {
-        Bukkit.removeRecipe(NamespacedKey.minecraft("packed_mud"));
+        removeRecipe(NamespacedKey.minecraft("packed_mud"));
         ShapelessRecipe recipe = new ShapelessRecipe(Key.get("packed_mud_more"), new ItemStack(Material.PACKED_MUD, 2));
         recipe.addIngredient(Material.MUD);
         recipe.addIngredient(Material.WHEAT);

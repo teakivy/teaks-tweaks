@@ -29,17 +29,30 @@ public class RecipeData {
         return recipe;
     }
 
+    public void register() {
+        if (Bukkit.getRecipe(key) != null) return;
+
+        if (Bukkit.addRecipe(recipe, true)) {
+            grantRecipe();
+        }
+    }
+
     public void grantRecipe() {
-        register();
-        for (Player player : Bukkit.getServer().getOnlinePlayers()) {
+        for (Player player : Bukkit.getOnlinePlayers()) {
             grantRecipe(player);
         }
     }
 
     public void grantRecipe(Player player) {
-        register();
+        if (Bukkit.getRecipe(key) == null) return;
         if (player.hasDiscoveredRecipe(key)) return;
+
         player.discoverRecipe(key);
+    }
+
+    public void unregister() {
+        revokeRecipe();
+        Bukkit.removeRecipe(key, true);
     }
 
     public void revokeRecipe() {
@@ -51,16 +64,5 @@ public class RecipeData {
     public void revokeRecipe(Player player) {
         if (!player.hasDiscoveredRecipe(key)) return;
         player.undiscoverRecipe(key);
-    }
-
-    public void register() {
-        if (Bukkit.getRecipe(key) != null) return;
-        Bukkit.addRecipe(recipe);
-        grantRecipe();
-    }
-
-    public void unregister() {
-        Bukkit.removeRecipe(key);
-        revokeRecipe();
     }
 }

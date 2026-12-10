@@ -17,7 +17,7 @@ public class MoreCopperTrapdoors extends AbstractCraftingTweak {
 
     @Override
     public void registerRecipes() {
-        Bukkit.removeRecipe(NamespacedKey.minecraft("copper_trapdoor"));
+        removeRecipe(NamespacedKey.minecraft("copper_trapdoor"));
         ShapedRecipe recipe = new ShapedRecipe(Key.get("copper_trapdoor"),
                 new ItemStack(Material.COPPER_TRAPDOOR, 12));
         recipe.shape("xxx", "xxx");

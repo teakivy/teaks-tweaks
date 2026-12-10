@@ -16,7 +16,7 @@ public class MoreBricks extends AbstractCraftingTweak {
     }
 
     public void registerRecipes() {
-        Bukkit.removeRecipe(NamespacedKey.minecraft("bricks"));
+        removeRecipe(NamespacedKey.minecraft("bricks"));
         ShapedRecipe recipe = new ShapedRecipe(Key.get("bricks_bricks"), new ItemStack(Material.BRICKS, 4));
         recipe.shape("##", "##");
         recipe.setIngredient('#', Material.BRICK);

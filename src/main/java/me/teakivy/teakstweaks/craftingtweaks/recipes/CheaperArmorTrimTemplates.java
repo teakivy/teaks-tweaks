@@ -63,7 +63,7 @@ public class CheaperArmorTrimTemplates extends AbstractCraftingTweak {
                 newRecipe.setIngredient('M', uniqueMaterial);
                 newRecipe.setIngredient('T', armorTrimTemplate);
                 newRecipe.setIngredient('D', diamond);
-                Bukkit.removeRecipe(armorTrimKeyOriginal);
+                removeRecipe(armorTrimKeyOriginal);
                 addRecipe(newRecipe);
             }
         }catch(Exception e){

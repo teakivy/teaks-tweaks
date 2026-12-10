@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.utils.register;
 
+import org.bukkit.Bukkit;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -58,5 +60,21 @@ public class Register {
             }
         }
         return enabled;
+    }
+
+    public static void reloadCraftingTweaks() {
+        for (TTCraftingTweak tweak : TTCraftingTweak.values()) {
+            if (tweak.isRegistered() && !tweak.isEnabled()) {
+                tweak.unregister();
+            }
+        }
+
+        for (TTCraftingTweak tweak : TTCraftingTweak.values()) {
+            if (!tweak.isRegistered() && tweak.isEnabled()) {
+                tweak.register();
+            }
+        }
+
+        Bukkit.updateRecipes();
     }
 }

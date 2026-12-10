@@ -18,13 +18,13 @@ public class CheaperResinBlocks extends AbstractCraftingTweak {
 
     @Override
     public void registerRecipes() {
-        Bukkit.removeRecipe(NamespacedKey.minecraft("resin_block"));
+        removeRecipe(NamespacedKey.minecraft("resin_block"));
         ShapedRecipe blockRecipe = new ShapedRecipe(Key.get("resin_block"), new ItemStack(Material.RESIN_BLOCK, 1));
         blockRecipe.shape("##", "##");
         blockRecipe.setIngredient('#', Material.RESIN_CLUMP);
         addRecipe(blockRecipe);
 
-        Bukkit.removeRecipe(NamespacedKey.minecraft("resin_clump"));
+        removeRecipe(NamespacedKey.minecraft("resin_clump"));
         ShapelessRecipe clumpRecipe = new ShapelessRecipe(Key.get("resin_clump"), new ItemStack(Material.RESIN_CLUMP, 4));
         clumpRecipe.addIngredient(Material.RESIN_BLOCK);
         addRecipe(clumpRecipe);

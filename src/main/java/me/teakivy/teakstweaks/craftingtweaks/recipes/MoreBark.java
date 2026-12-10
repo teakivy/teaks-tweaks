@@ -30,7 +30,7 @@ public class MoreBark extends AbstractCraftingTweak {
     }
 
     public void newBarkedRecipe(Material input, Material output) {
-        Bukkit.removeRecipe(NamespacedKey.minecraft(output.toString().toLowerCase()));
+        removeRecipe(NamespacedKey.minecraft(output.toString().toLowerCase()));
         ShapedRecipe recipe = new ShapedRecipe(Key.get(input.toString().toLowerCase() + "_bark"), new ItemStack(output, 4));
         recipe.shape("xx", "xx");
         recipe.setIngredient('x', input);

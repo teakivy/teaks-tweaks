@@ -53,6 +53,7 @@ public enum TTCraftingTweak {
 
     private final String key;
     private final Class<? extends AbstractCraftingTweak> clazz;
+    private boolean registered = false;
     private AbstractCraftingTweak instance;
 
     TTCraftingTweak(String key, Class<? extends AbstractCraftingTweak> clazz) {
@@ -88,7 +89,17 @@ public enum TTCraftingTweak {
     }
 
     public void register() {
+        if (registered || !isEnabled()) return;
+
         getCraftingTweak().register();
+        this.registered = true;
+    }
+
+    public void unregister() {
+        if (!registered) return;
+        getCraftingTweak().unregister();
+        this.registered = false;
+        this.instance = null;
     }
 
     public boolean isEnabled() {
@@ -102,5 +113,9 @@ public enum TTCraftingTweak {
     @Override
     public String toString() {
         return key;
+    }
+
+    public boolean isRegistered() {
+        return this.registered;
     }
 }
