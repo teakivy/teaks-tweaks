@@ -22,6 +22,7 @@ import me.teakivy.teakstweaks.utils.customitems.ItemHandler;
 import me.teakivy.teakstweaks.utils.log.PasteManager;
 import me.teakivy.teakstweaks.utils.log.PasteUploader;
 import me.teakivy.teakstweaks.utils.permission.Permission;
+import me.teakivy.teakstweaks.utils.register.Register;
 import me.teakivy.teakstweaks.utils.register.TTCommand;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
@@ -74,6 +75,9 @@ public class TeaksTweaksCommand extends AbstractCommand {
                                                 .executes(this::give))))
 
                 )
+                .then(Commands.literal("reload")
+                        .requires(perm(Permission.COMMAND_TEAKSTWEAKS_RELOAD))
+                        .executes(this::reload))
                 .build();
     }
 
@@ -193,5 +197,14 @@ public class TeaksTweaksCommand extends AbstractCommand {
             sender.sendMessage(ErrorType.UNKNOWN_ERROR.m());
             throw new RuntimeException(e);
         }
+    }
+
+    private int reload(CommandContext<CommandSourceStack> ctx) {
+        CommandSender sender = ctx.getSource().getSender();
+        sender.sendMessage(getText("reload.start"));
+        getPlugin().reloadConfig();
+        Register.reloadCraftingTweaks();
+        sender.sendMessage(getText("reload.success"));
+        return Command.SINGLE_SUCCESS;
     }
 }
