@@ -26,6 +26,15 @@ import org.intellij.lang.annotations.Subst;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Entity;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitTask;
+import me.teakivy.teakstweaks.utils.customitems.ItemHandler;
 
 public class BasePack implements Listener {
 	private final String name;
@@ -34,7 +43,12 @@ public class BasePack implements Listener {
 	private final ItemStack item;
 	private final TTPack pack;
 
-	private boolean registered = false;
+	private volatile boolean registered = false;
+    private final Set<Listener> listeners = new HashSet<>();
+    private final Set<BukkitTask> tasks = new HashSet<>();
+    private final Set<Entity> temporaryEntities = new HashSet<>();
+    private final Map<BukkitTask, Runnable> pendingCommits = new LinkedHashMap<>();
+    private final Set<CustomItem> ownedItems = new HashSet<>();
 
 	/**
 	 * Set up the pack
@@ -96,10 +110,12 @@ public class BasePack implements Listener {
 	/**
 	 * Initialize the pack
 	 */
-	public void init() {
+	public final void init() {
 		if (this.registered) return;
 		this.registered = true;
-		registerEvents(this);
+		Set<CustomItem> previousItems = new HashSet<>(ItemHandler.getCustomItems());
+        try {
+            registerEvents(this);
 
 		List<CustomItem> customItems = registerItems();
 		if (customItems != null) {
@@ -112,7 +128,23 @@ public class BasePack implements Listener {
 		Logger.info(Component.text(TranslationManager.getString(Config.getLanguage(), "startup.register.pack").replace("\\<name>", name)));
 
 		CustomMetrics.addPackEnabled(name);
-	}
+            onEnable();
+        } catch (RuntimeException | Error failure) {
+            // Capture items created before a failed initialization as well.
+            ownedItems.addAll(ItemHandler.getCustomItems());
+            ownedItems.removeAll(previousItems);
+            try { unregister(); } catch (RuntimeException | Error cleanup) { failure.addSuppressed(cleanup); }
+            throw failure;
+        } finally {
+            if (registered) {
+                ownedItems.addAll(ItemHandler.getCustomItems());
+                ownedItems.removeAll(previousItems);
+            }
+        }
+    }
+
+    protected void onEnable() {}
+    protected void onDisable() {}
 
 	public boolean isRegistered() {
 		return this.registered;
@@ -137,15 +169,96 @@ public class BasePack implements Listener {
 	public void registerEvents(Listener listener) {
         HandlerList.unregisterAll(listener);
         Bukkit.getServer().getPluginManager().registerEvents(listener, getPlugin());
+        listeners.add(listener);
     }
 
 	/**
 	 * Unregister all EventHandlers
 	 */
-	public void unregister() {
-		HandlerList.unregisterAll(this);
-		RecipeManager.unregister(path);
-	}
+	public final void unregister() {
+        if (!registered) return;
+        registered = false;
+        listeners.forEach(HandlerList::unregisterAll);
+        listeners.clear();
+        tasks.forEach(BukkitTask::cancel);
+        tasks.clear();
+        try {
+            // Finish already-committed transactions (e.g. a consumed item/block).
+            // Their delayed callbacks are cancelled so they cannot run twice.
+            var commits = new LinkedHashMap<>(pendingCommits);
+            pendingCommits.clear();
+            RuntimeException failure = null;
+            for (var entry : commits.entrySet()) {
+                entry.getKey().cancel();
+                try { entry.getValue().run(); }
+                catch (RuntimeException e) {
+                    if (failure == null) failure = new IllegalStateException("A pending action failed for " + path);
+                    failure.addSuppressed(e);
+                }
+            }
+            if (failure != null) throw failure;
+        } finally {
+            try {
+                onDisable();
+            } finally {
+                temporaryEntities.forEach(Entity::remove);
+                temporaryEntities.clear();
+                ownedItems.forEach(ItemHandler::removeCustomItem);
+                ownedItems.clear();
+                try {
+                    RecipeManager.unregister(path);
+                } finally {
+                    getPlugin().getPacks().remove(name);
+                    CustomMetrics.removePackEnabled(name);
+                }
+            }
+        }
+    }
+
+    public final BukkitTask trackTask(BukkitTask task) {
+        if (!registered) { task.cancel(); return task; }
+        var scheduler = Bukkit.getScheduler();
+        tasks.removeIf(old -> !scheduler.isQueued(old.getTaskId()) && !scheduler.isCurrentlyRunning(old.getTaskId()));
+        tasks.add(task);
+        return task;
+    }
+
+    public final BukkitTask runTask(Runnable action) {
+        return trackTask(Bukkit.getScheduler().runTask(getPlugin(), action));
+    }
+
+    public final BukkitTask runTaskLater(Runnable action, long delay) {
+        return trackTask(Bukkit.getScheduler().runTaskLater(getPlugin(), action, delay));
+    }
+
+    public final BukkitTask runTaskTimer(Runnable action, long delay, long period) {
+        return trackTask(Bukkit.getScheduler().runTaskTimer(getPlugin(), action, delay, period));
+    }
+
+    public final BukkitTask runTaskTimer(BukkitRunnable action, long delay, long period) {
+        return trackTask(action.runTaskTimer(getPlugin(), delay, period));
+    }
+
+    // Only for irreversible actions already committed by an event handler.
+    public final void finishLater(Runnable action, long delay) {
+        BukkitTask[] holder = new BukkitTask[1];
+        holder[0] = Bukkit.getScheduler().runTaskLater(getPlugin(), () -> {
+            pendingCommits.remove(holder[0]);
+            action.run();
+        }, delay);
+        pendingCommits.put(holder[0], action);
+    }
+
+    public final <E extends Entity> E trackTemporaryEntity(E entity) {
+        temporaryEntities.removeIf(old -> !old.isValid());
+        entity.setPersistent(false);
+        temporaryEntities.add(entity);
+        return entity;
+    }
+
+    public final void removeRecipe(NamespacedKey key) {
+        RecipeManager.remove(path, key);
+    }
 
 	/**
 	 * Get the name of the pack

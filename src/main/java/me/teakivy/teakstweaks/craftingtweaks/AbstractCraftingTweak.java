@@ -86,6 +86,8 @@ public abstract class AbstractCraftingTweak {
 
     public void unregister() {
         RecipeManager.unregister(path);
+        TeaksTweaks.getInstance().getCraftingTweaks().remove(name);
+        CustomMetrics.removeCraftingTweakEnabled(name);
     }
 
     /**

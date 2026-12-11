@@ -32,6 +32,7 @@ public final class TeaksTweaks extends JavaPlugin implements Listener {
     private final ArrayList<String> activeCraftingTweaks = new ArrayList<>();
 
     private TranslationManager translationManager;
+    private final UpdateJoinAlert updateJoinAlert = new UpdateJoinAlert();
 
     /**
      * Called when the plugin is enabled
@@ -55,16 +56,14 @@ public final class TeaksTweaks extends JavaPlugin implements Listener {
         translationManager.initialize();
 
         // Update Checker
-        if (Config.getBoolean("settings.disable-update-checker")) {
-            Logger.info(Component.translatable("startup.update.disabled"));
-        } else {
-            getServer().getPluginManager().registerEvents(new UpdateJoinAlert(), this);
-        }
+        reloadUpdateChecker();
 
         getServer().getPluginManager().registerEvents(new GUIListener(), this);
         getServer().getPluginManager().registerEvents(new RecipeManager(), this);
 
-        Bukkit.getScheduler().runTaskLater(this, UpdateChecker::sendUpdateMessage, 20L * 3);
+        Bukkit.getScheduler().runTaskLater(this, () -> {
+            if (!Config.getBoolean("settings.disable-update-checker")) UpdateChecker.sendUpdateMessage();
+        }, 20L * 3);
 
 
         // Commands
@@ -90,13 +89,23 @@ public final class TeaksTweaks extends JavaPlugin implements Listener {
         }, 20L * 30);
     }
 
+    public void reloadUpdateChecker() {
+        org.bukkit.event.HandlerList.unregisterAll(updateJoinAlert);
+        if (Config.getBoolean("settings.disable-update-checker")) {
+            Logger.info(Component.translatable("startup.update.disabled"));
+        } else {
+            getServer().getPluginManager().registerEvents(updateJoinAlert, this);
+        }
+    }
+
     /**
      * Called when the plugin is disabled
      */
     @Override
     public void onDisable() {
         // Plugin shutdown logic
-        Logger.info(Component.translatable("startup.plugin.shutting_down"));
+        try { Register.unregisterAll(); }
+        finally { Logger.info(Component.translatable("startup.plugin.shutting_down")); }
     }
 
     /**

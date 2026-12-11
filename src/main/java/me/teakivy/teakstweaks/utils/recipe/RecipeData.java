@@ -29,14 +29,6 @@ public class RecipeData {
         return recipe;
     }
 
-    public void register() {
-        if (Bukkit.getRecipe(key) != null) return;
-
-        if (Bukkit.addRecipe(recipe, true)) {
-            grantRecipe();
-        }
-    }
-
     public void grantRecipe() {
         for (Player player : Bukkit.getOnlinePlayers()) {
             grantRecipe(player);
@@ -48,11 +40,6 @@ public class RecipeData {
         if (player.hasDiscoveredRecipe(key)) return;
 
         player.discoverRecipe(key);
-    }
-
-    public void unregister() {
-        revokeRecipe();
-        Bukkit.removeRecipe(key, true);
     }
 
     public void revokeRecipe() {

@@ -91,8 +91,14 @@ public enum TTCraftingTweak {
     public void register() {
         if (registered || !isEnabled()) return;
 
-        getCraftingTweak().register();
-        this.registered = true;
+        try {
+            getCraftingTweak().register();
+            this.registered = true;
+        } catch (RuntimeException e) {
+            getCraftingTweak().unregister();
+            this.instance = null;
+            throw e;
+        }
     }
 
     public void unregister() {

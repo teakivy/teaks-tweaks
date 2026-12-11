@@ -173,15 +173,19 @@ public abstract class AbstractCommand {
     }
 
     public void register() {
-        if (parentPack != null && !Config.isPackEnabled(parentPack.getKey()) && !Config.isDevMode()) return;
         getPlugin().getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, commands -> {
-            commands.registrar().register(this.getCommand(), aliases);
+            var node = getCommand();
+            var builder = node.createBuilder().requires(source -> isEnabled() && node.canUse(source));
+            node.getChildren().forEach(builder::then);
+            commands.registrar().register(builder.build(), aliases);
         });
     }
 
     public boolean isEnabled() {
-        return parentPack == null || Config.isPackEnabled(parentPack.getKey()) || Config.isDevMode();
+        return parentPack == null || (parentPack.isRegistered() && isCommandEnabled());
     }
+
+    protected boolean isCommandEnabled() { return true; }
 
     protected Command<CommandSourceStack> playerOnly(Function<CommandContext<CommandSourceStack>, Integer> function) {
         return context -> {
@@ -210,7 +214,8 @@ public abstract class AbstractCommand {
     }
 
     public int getCooldownTime() {
-        return this.cooldownTime;
+        return parentPack != null && getPackConfig().contains("teleport-cooldown")
+                ? getPackConfig().getInt("teleport-cooldown") : this.cooldownTime;
     }
 
     public void setCooldown(Player player) {
@@ -223,12 +228,12 @@ public abstract class AbstractCommand {
 
     public boolean isOnCooldown(Player player) {
         if (!this.cooldownMap.containsKey(player.getUniqueId())) return false;
-        return this.cooldownMap.get(player.getUniqueId()) + (this.cooldownTime * 1000L) > System.currentTimeMillis();
+        return this.cooldownMap.get(player.getUniqueId()) + (getCooldownTime() * 1000L) > System.currentTimeMillis();
     }
 
     public int getCooldown(Player player) {
         if (!this.cooldownMap.containsKey(player.getUniqueId())) return 0;
-        return (int) ((this.cooldownMap.get(player.getUniqueId()) + (this.cooldownTime * 1000L) - System.currentTimeMillis()) / 1000L);
+        return (int) ((this.cooldownMap.get(player.getUniqueId()) + (getCooldownTime() * 1000L) - System.currentTimeMillis()) / 1000L);
     }
 
     public static SuggestionProvider<CommandSourceStack> createSuggestions(List<String> suggestions) {

@@ -183,6 +183,7 @@ public enum TTPack {
     }
 
     public void instantiate() {
+        if (isRegistered()) throw new IllegalStateException("Cannot replace active pack: " + key);
         try {
             Constructor<? extends BasePack> constructor = clazz.getConstructor();
             this.pack = constructor.newInstance();
@@ -209,12 +210,12 @@ public enum TTPack {
     }
 
     public ConfigurationSection getConfig() {
-        return getPack().getConfig();
+        return Config.getPackConfig(key);
     }
 
     public void register() {
-        if (getPack().isRegistered()) return;
-        if (!isEnabled() && !Config.isDevMode()) return;
+        if (isRegistered() || !isEnabled()) return;
+
         getPack().init();
     }
 
@@ -229,6 +230,16 @@ public enum TTPack {
     @Override
     public String toString() {
         return key;
+    }
+
+    public boolean isRegistered() {
+        return pack != null && pack.isRegistered();
+    }
+
+    public void unregister() {
+        if (!isRegistered()) return;
+
+        pack.unregister();
     }
 }
 

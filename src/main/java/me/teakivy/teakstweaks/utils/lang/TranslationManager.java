@@ -18,6 +18,7 @@ import java.util.*;
 public class TranslationManager {
 
     private final File dataFolder;
+    private MiniMessageTranslationStore activeStore;
     private final List<String> supportedLanguages = List.of(
             "en_US", "de_DE", "fi_FI", "fr_FR", "nl_NL", "pl_PL", "ru_RU"
     );
@@ -101,7 +102,7 @@ public class TranslationManager {
     /**
      * Loads all translations from the plugin's data folder and registers them with Adventure.
      */
-    private void loadTranslations() {
+    public void loadTranslations() {
         MiniMessageTranslationStore store = MiniMessageTranslationStore.create(Key.get("translations"));
         File translationsFolder = new File(dataFolder, "translations");
 
@@ -135,7 +136,9 @@ public class TranslationManager {
             Logger.info(Component.text("Loaded translations for " + lang));
         }
 
+        if (activeStore != null) GlobalTranslator.translator().removeSource(activeStore);
         GlobalTranslator.translator().addSource(store);
+        activeStore = store;
         Logger.info(Component.text("All translations registered with GlobalTranslator."));
     }
 

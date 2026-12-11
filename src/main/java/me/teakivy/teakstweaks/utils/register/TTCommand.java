@@ -82,7 +82,6 @@ public enum TTCommand {
     }
 
     public void register() {
-        if (parentPack != null && !parentPack.isEnabled()) return;
         getCommand().register();
     }
 
