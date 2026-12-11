@@ -51,7 +51,9 @@ public class WanderingTrades extends BasePack {
                 // Head Trade CompletableFuture
                 getHeadTrades().thenAccept((recipes1) -> {
                     // Required to run on main thread
-                    Bukkit.getScheduler().runTask(TeaksTweaks.getInstance(), () -> {
+                    if (!isRegistered() || !getPlugin().isEnabled()) return;
+                    Bukkit.getScheduler().runTask(getPlugin(), () -> {
+                        if (!isRegistered()) return;
                         WanderingTrader trader = (WanderingTrader) event.getEntity();
                         recipes.addAll(recipes1);
                         recipes.addAll(MiniBlocks.getBlockTrades());

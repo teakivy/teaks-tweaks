@@ -42,9 +42,10 @@ public class WorkstationHighlights extends BasePack {
         entity.setAI(false);
         entity.setInvulnerable(true);
         entity.addScoreboardTag("glowing");
+        TTPack.WORKSTATION_HIGHLIGHTS.getPack().trackTemporaryEntity(entity);
 
 
-        Bukkit.getScheduler().scheduleSyncDelayedTask(TeaksTweaks.getInstance(), entity::remove, glowLength);
+        TTPack.WORKSTATION_HIGHLIGHTS.getPack().runTaskLater(entity::remove, glowLength);
     }
 
     public static void clear() {

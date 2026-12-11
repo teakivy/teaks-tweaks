@@ -35,7 +35,7 @@ public class StormChanneling extends BasePack {
     }
 
     public void tickTrident(Trident trident) {
-        if (trident.isOnGround()) return;
+        if (!trident.isValid() || trident.isOnGround()) return;
         World world = trident.getWorld();
         if (world.getEnvironment() != World.Environment.NORMAL) return;
         if (world.isThundering()) return;
@@ -54,7 +54,7 @@ public class StormChanneling extends BasePack {
             return;
         }
 
-        Bukkit.getScheduler().runTaskLater(getPlugin(), () -> tickTrident(trident), 1L);
+        runTaskLater(() -> tickTrident(trident), 1L);
     }
 
     @EventHandler

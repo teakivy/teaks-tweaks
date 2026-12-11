@@ -36,11 +36,12 @@ public class ConduitPowerCommand extends AbstractCommand {
 
         player.sendMessage(getText("toggled"));
         if (player.hasPotionEffect(PotionEffectType.CONDUIT_POWER)) {
-            player.removePotionEffect(PotionEffectType.CONDUIT_POWER);
+            me.teakivy.teakstweaks.packs.spectatorconduitpower.SpectatorConduitPower.disableEffect(player);
+            if (player.hasPotionEffect(PotionEffectType.CONDUIT_POWER)) player.removePotionEffect(PotionEffectType.CONDUIT_POWER);
             return Command.SINGLE_SUCCESS;
         }
 
-        player.addPotionEffect(new PotionEffect(PotionEffectType.CONDUIT_POWER, PotionEffect.INFINITE_DURATION, 0, false, true));
+        me.teakivy.teakstweaks.packs.spectatorconduitpower.SpectatorConduitPower.enableEffect(player);
         return Command.SINGLE_SUCCESS;
     }
 }

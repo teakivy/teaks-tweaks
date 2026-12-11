@@ -36,8 +36,7 @@ public class XPManagement extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
         registerRecipe();
     }
 

@@ -70,8 +70,7 @@ public class RotationWrench extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
 
         NamespacedKey key = Key.get("rotation_wrench");
 

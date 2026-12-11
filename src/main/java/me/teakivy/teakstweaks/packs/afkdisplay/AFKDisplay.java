@@ -28,15 +28,13 @@ public class AFKDisplay extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
         register();
     }
 
     public static HashMap<UUID, Boolean> afk = new HashMap<>();
     static HashMap<UUID, Long> lastMove = new HashMap<>();
 
-    static int afkTimer;
 
     static long afkMinutes;
     static long kickAfter;
@@ -64,8 +62,8 @@ public class AFKDisplay extends BasePack {
             }
         }
 
-        afkTimer = Bukkit.getScheduler().runTaskTimer(TeaksTweaks.getInstance(), () -> {
-            afk.forEach((uuid, isAFK) -> {
+        runTaskTimer(() -> {
+            new HashMap<>(afk).forEach((uuid, isAFK) -> {
                 Player player = Bukkit.getOfflinePlayer(uuid).getPlayer();
                 if (!isAFK) {
                     if (player != null) {
@@ -93,21 +91,15 @@ public class AFKDisplay extends BasePack {
                     }
                 }
             });
-        }, 20L, 20L).getTaskId();
+        }, 20L, 20L);
     }
 
     public static void registerTeam() {
         Scoreboard sb = Bukkit.getScoreboardManager().getMainScoreboard();
-        if (sb.getTeam("AFK") == null) {
-            Team afk = sb.registerNewTeam("AFK");
-            String color = Config.getString("packs.afk-display.name-color");
-            if (color == null || !color.equals("none")) {
-                afkTeam = sb.getTeam("AFK");
-                return;
-            }
-            afk.setColor(getColor(color));
-        }
         afkTeam = sb.getTeam("AFK");
+        if (afkTeam == null) afkTeam = sb.registerNewTeam("AFK");
+        String color = Config.getString("packs.afk-display.name-color");
+        afkTeam.setColor(color == null || color.equals("none") ? ChatColor.RESET : getColor(color));
     }
 
     public static ChatColor getColor(String color) {
@@ -144,6 +136,8 @@ public class AFKDisplay extends BasePack {
     public void onLeave(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         unAFK(player);
+        afk.remove(player.getUniqueId());
+        lastMove.remove(player.getUniqueId());
     }
 
     @EventHandler
@@ -151,7 +145,7 @@ public class AFKDisplay extends BasePack {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         if (Bukkit.getScoreboardManager().getMainScoreboard().getTeam("AFK") == null) registerTeam();
-        if (afk.get(uuid) || afkTeam.getEntries().contains(player.getName())) {
+        if (Boolean.TRUE.equals(afk.get(uuid)) || afkTeam.getEntries().contains(player.getName())) {
             unAFK(player);
             return;
         }
@@ -161,28 +155,29 @@ public class AFKDisplay extends BasePack {
     @EventHandler
     public void chatEvent(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
-        if (afk.get(player.getUniqueId())) {
-            unAFK(player);
-        }
+        Bukkit.getScheduler().runTask(getPlugin(), () -> {
+            if (isRegistered() && isAFK(player)) unAFK(player);
+        });
     }
 
     public static void afk(Player player, boolean fromCommand) {
-        if (!fromCommand && lastMove.get(player.getUniqueId()) + (afkMinutes * 60 * 1000) > System.currentTimeMillis()) return;
+        if (afkTeam == null) return;
+        if (!fromCommand && lastMove.getOrDefault(player.getUniqueId(), System.currentTimeMillis()) + (afkMinutes * 60 * 1000) > System.currentTimeMillis()) return;
         afkTeam.addEntry(player.getName());
         afk.put(player.getUniqueId(), true);
         displayAFKMessage(player, true);
-        Bukkit.getScheduler().runTask(TeaksTweaks.getInstance(), () -> {
+        TTPack.AFK_DISPLAY.getPack().runTask(() -> {
             AFKStatusChangeEvent afkEvent = new AFKStatusChangeEvent(player, true);
             Bukkit.getPluginManager().callEvent(afkEvent);
         });
     }
 
     public static void unAFK(Player player) {
-        if (!afkTeam.getEntries().contains(player.getName())) return;
+        if (afkTeam == null || !afkTeam.getEntries().contains(player.getName())) return;
         afkTeam.removeEntry(player.getName());
         afk.put(player.getUniqueId(), false);
         displayAFKMessage(player, false);
-        Bukkit.getScheduler().runTask(TeaksTweaks.getInstance(), () -> {
+        TTPack.AFK_DISPLAY.getPack().runTask(() -> {
             AFKStatusChangeEvent afkEvent = new AFKStatusChangeEvent(player, false);
             Bukkit.getPluginManager().callEvent(afkEvent);
         });
@@ -221,9 +216,13 @@ public class AFKDisplay extends BasePack {
     }
 
     @Override
-    public void unregister() {
-        super.unregister();
-        Bukkit.getScheduler().cancelTask(afkTimer);
+    protected void onDisable() {
+        if (afkTeam != null) {
+            for (String entry : new java.util.ArrayList<>(afkTeam.getEntries())) afkTeam.removeEntry(entry);
+        }
+        afk.clear();
+        lastMove.clear();
+        afkTeam = null;
     }
 
     public static void uninstall() {

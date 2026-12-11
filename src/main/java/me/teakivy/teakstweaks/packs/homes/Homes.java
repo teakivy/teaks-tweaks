@@ -30,8 +30,8 @@ public class Homes extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
+        homes.clear();
         for (Player player : TeaksTweaks.getInstance().getServer().getOnlinePlayers()) {
             loadHomes(player);
         }

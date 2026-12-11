@@ -15,42 +15,27 @@ public class CoordsHud extends BasePack {
 
     public CoordsHud() {
         super(TTPack.COORDS_HUD, Material.OBSERVER);
-        startHUD();
-    }
-
-    static boolean running = false;
-    static int taskID = -1;
-
-    public static void startHUD() {
-        if (taskID != -1) return;
-        running = true;
-        CoordsHudDisplay.init();
-        new Thread(() -> {
-            taskID = Bukkit.getScheduler().runTaskTimer(TeaksTweaks.getInstance(), () -> {
-                for (Player player : Bukkit.getOnlinePlayers()) {
-                    if (!isEnabled(player)) continue;
-                    CoordsHudDisplay.showHud(player);
-                }
-                if (!running) {
-                    Bukkit.getScheduler().cancelTask(taskID);
-                    taskID = -1;
-                }
-            }, 1, 1).getTaskId();
-        }).start();
-    }
-
-    public static void stopHUD() {
-        running = false;
-        taskID = -1;
     }
 
     @Override
-    public void unregister() {
-        super.unregister();
-        stopHUD();
+    protected void onEnable() {
+        CoordsHudDisplay.init();
+        runTaskTimer(() -> {
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                if (isEnabled(player)) CoordsHudDisplay.showHud(player);
+            }
+        }, 1L, 1L);
+    }
+
+    @Override
+    protected void onDisable() {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (isEnabled(player)) player.sendActionBar(net.kyori.adventure.text.Component.empty());
+        }
     }
 
     public static boolean isEnabled(Player player) {
+        if (Config.getBoolean("packs.coords-hud.force-enable")) return true;
         PersistentDataContainer data = player.getPersistentDataContainer();
 
         if (data.has(Key.get("ch_enabled"), PersistentDataType.BOOLEAN)) {

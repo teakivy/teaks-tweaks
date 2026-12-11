@@ -72,7 +72,7 @@ public class ItemAverages extends BasePack {
             }
         }
         if (!shouldStop) {
-            Bukkit.getScheduler().runTaskLater(TeaksTweaks.getInstance(), () -> {
+            TTPack.ITEM_AVERAGES.getPack().runTaskLater(() -> {
                 trackItems(player);
             }, 1L);
             return;
@@ -120,14 +120,23 @@ public class ItemAverages extends BasePack {
         entity.setAI(false);
         entity.setInvulnerable(true);
         entity.addScoreboardTag("tracker");
+        TTPack.ITEM_AVERAGES.getPack().trackTemporaryEntity(entity);
         inUse = true;
         tracking = loc.getBlock().getLocation();
 
 
-        Bukkit.getScheduler().scheduleSyncDelayedTask(TeaksTweaks.getInstance(), () -> {
+        TTPack.ITEM_AVERAGES.getPack().runTaskLater(() -> {
             entity.remove();
             Logger.info(Component.translatable("item_averages.log_finish"));
             shouldStop = true;
         }, glowLength);
+    }
+    @Override
+    protected void onDisable() {
+        inUse = false;
+        shouldStop = false;
+        tracking = null;
+        itemsTracked.clear();
+        items.clear();
     }
 }

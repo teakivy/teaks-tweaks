@@ -14,6 +14,14 @@ public class ItemHandler {
         customItems.add(customItem);
     }
 
+    public static List<CustomItem> getCustomItems() {
+        return List.copyOf(customItems);
+    }
+
+    public static void removeCustomItem(CustomItem item) {
+        customItems.remove(item);
+    }
+
     public static CustomItem getCustomItem(String name) {
         for (CustomItem customItem : customItems) {
             if (customItem.getName().equals(name)) {
@@ -42,7 +50,7 @@ public class ItemHandler {
     public static ItemStack getItem(String name) {
         CustomItem customItem = getCustomItem(name);
         if (customItem == null) return null;
-        return customItem.getItem();
+        return customItem.getItem().clone();
     }
 
     public static List<String> getAllKeys() {

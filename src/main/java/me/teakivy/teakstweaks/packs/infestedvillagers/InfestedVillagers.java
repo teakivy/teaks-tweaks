@@ -40,7 +40,7 @@ public class InfestedVillagers extends BasePack {
             villager.zombify();
             return;
         }
-        Bukkit.getScheduler().runTaskLater(getPlugin(), () -> {
+        runTaskLater(() -> {
             if (villager.isDead()) return;
             villager.shakeHead();
             villager.removePotionEffect(PotionEffectType.INFESTED);

@@ -83,4 +83,10 @@ public class CustomMetrics {
         }));
     }
 
+    public static void removeCraftingTweakEnabled(String tweak) { enabledCraftingTweaks.remove(tweak); }
+
+    public static void removePackEnabled(String pack) {
+        enabledPacks.remove(pack);
+    }
+
 }

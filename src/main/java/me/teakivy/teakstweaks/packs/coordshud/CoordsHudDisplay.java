@@ -22,7 +22,6 @@ public class CoordsHudDisplay {
     }
 
     public static void showHud(Player player) {
-        Bukkit.getScheduler().runTaskAsynchronously(TeaksTweaks.getInstance(), () -> {
             Location loc = player.getLocation().getBlock().getLocation();
             if (Config.getBoolean("packs.coords-hud.use-player-position")) {
                 loc = player.getLocation();
@@ -40,7 +39,6 @@ public class CoordsHudDisplay {
                     Placeholder.parsed("z", loc.getBlockZ() + ""),
                     Placeholder.parsed("direction", directionAbbr),
                     Placeholder.parsed("world_time", worldTime)));
-        });
     }
 
     public static String getDirectionAbbr(float direction) {

@@ -202,8 +202,14 @@ public class TeaksTweaksCommand extends AbstractCommand {
     private int reload(CommandContext<CommandSourceStack> ctx) {
         CommandSender sender = ctx.getSource().getSender();
         sender.sendMessage(getText("reload.start"));
-        getPlugin().reloadConfig();
-        Register.reloadCraftingTweaks();
+        try {
+            Register.reloadAll();
+        } catch (RuntimeException e) {
+            getPlugin().getLogger().log(java.util.logging.Level.SEVERE, "Teak's Tweaks reload failed", e);
+            sender.sendMessage(Component.text("Reload failed. Check the server log before retrying.", net.kyori.adventure.text.format.NamedTextColor.RED));
+            Register.refreshClients();
+            return 0;
+        }
         sender.sendMessage(getText("reload.success"));
         return Command.SINGLE_SUCCESS;
     }

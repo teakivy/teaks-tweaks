@@ -63,7 +63,7 @@ public class SilenceMobs extends BasePack {
         }
 
         try {
-            Bukkit.getScheduler().scheduleSyncDelayedTask(TeaksTweaks.getInstance(), () -> {
+            runTaskLater(() -> {
                 Entity entity1 = getEntityByUniqueId(entity.getUniqueId());
                 if (entity1 == null) return;
                 if (entity1.customName() == null) return;
@@ -106,7 +106,7 @@ public class SilenceMobs extends BasePack {
         }
 
         try {
-            Bukkit.getScheduler().scheduleSyncDelayedTask(TeaksTweaks.getInstance(), () -> {
+            runTaskLater(() -> {
                 Entity entity1 = getEntityByUniqueId(entity.getUniqueId());
                 if (entity1 == null) return;
                 if (entity1.customName() == null) return;

@@ -33,8 +33,7 @@ public class MoreMobHeads extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
         headData = new HashMap<>();
         List<HeadEntry> heads = HeadDataLoader.loadHeadData();
         for (HeadEntry head : heads) {

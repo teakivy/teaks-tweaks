@@ -19,7 +19,10 @@ public class MiniBlockUtils {
 
     static List<MiniBlockTrade> miniBlocks = new ArrayList<>();
 
+    public static void invalidate() { miniBlocks.clear(); }
+
     public static void load() {
+        miniBlocks.clear();
         JsonManager.saveToFile(
                 JsonManager.updateJson(
                         JsonManager.getFromFile("data/mini_blocks.json"),

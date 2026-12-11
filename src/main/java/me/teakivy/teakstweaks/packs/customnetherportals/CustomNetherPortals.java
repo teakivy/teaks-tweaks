@@ -50,8 +50,7 @@ public class CustomNetherPortals extends BasePack {
         this.portalMaxHeight = getConfig().getInt("max-portal-height");
     }
 
-    public void init() {
-        super.init();
+    protected void onEnable() {
 
         this.portalFrameMaterials.add(Material.OBSIDIAN);
         if (getConfig().getBoolean("allow-crying-obsidian")) {
@@ -134,7 +133,7 @@ public class CustomNetherPortals extends BasePack {
 
                         }
 
-                        Bukkit.getScheduler().scheduleSyncDelayedTask(TeaksTweaks.getInstance(), () -> {
+                        finishLater(() -> {
                             for (Block portalBlock : portalBlocks) {
                                 portalBlock.setType(Material.NETHER_PORTAL);
                                 if (portalAxis.equals("z")) {

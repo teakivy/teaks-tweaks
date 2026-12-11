@@ -21,23 +21,21 @@ public class UnlockAllRecipes extends BasePack {
     public UnlockAllRecipes() {
         super(TTPack.UNLOCK_ALL_RECIPES, Material.KNOWLEDGE_BOOK);
 
-        recipes.clear();
+    }
+
+    public void grantAll(Player player) {
+        if (!Permission.UNLOCK_ALL_RECIPES.check(player)) return;
         Iterator<Recipe> it = TeaksTweaks.getInstance().getServer().recipeIterator();
         while (it.hasNext()) {
-            Recipe rec = it.next();
-            if (rec instanceof Keyed) {
-                recipes.add(((Keyed) rec).getKey());
+            if (it.next() instanceof Keyed keyed) {
+                NamespacedKey key = keyed.getKey();
+                if (!key.getNamespace().equals("bukkit") && !player.hasDiscoveredRecipe(key)) player.discoverRecipe(key);
             }
         }
     }
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        if (!Permission.UNLOCK_ALL_RECIPES.check(event.getPlayer())) return;
-        Player player = event.getPlayer();
-        for (NamespacedKey recipe : recipes) {
-            if (!player.hasDiscoveredRecipe(recipe) && !recipe.getNamespace().equals("bukkit")) player.discoverRecipe(recipe);
-        }
+        grantAll(event.getPlayer());
     }
-
 }

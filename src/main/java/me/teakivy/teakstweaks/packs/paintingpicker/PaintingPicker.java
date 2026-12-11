@@ -43,8 +43,7 @@ public class PaintingPicker extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
 
         Registry<@NotNull Art> registry = RegistryAccess.registryAccess().getRegistry(RegistryKey.PAINTING_VARIANT);
 

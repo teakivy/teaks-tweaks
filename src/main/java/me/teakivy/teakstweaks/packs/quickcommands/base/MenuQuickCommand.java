@@ -30,6 +30,9 @@ public class MenuQuickCommand extends AbstractCommand {
     }
 
     @Override
+    protected boolean isCommandEnabled() { return getPackConfig().getBoolean(commandName); }
+
+    @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {
         return Commands.literal(commandName)
                 .requires(perm(permission))

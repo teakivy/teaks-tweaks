@@ -36,6 +36,9 @@ public class ReplyQuickCommand {
         }
 
         @Override
+        protected boolean isCommandEnabled() { return getPackConfig().getBoolean("reply"); }
+
+        @Override
         public LiteralCommandNode<CommandSourceStack> getCommand() {
             return Commands.literal("message")
                     .then(Commands.argument("player", ArgumentTypes.player())
@@ -69,6 +72,9 @@ public class ReplyQuickCommand {
         public ReplyCommand() {
             super(TTPack.QUICK_COMMANDS, "quick_commands.reply", List.of("r"));
         }
+
+        @Override
+        protected boolean isCommandEnabled() { return getPackConfig().getBoolean("reply"); }
 
         @Override
         public LiteralCommandNode<CommandSourceStack> getCommand() {

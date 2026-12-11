@@ -13,8 +13,7 @@ public class MiniBlocks extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
         for (StonecuttingRecipe recipe : MiniBlockUtils.getAllStonecuttingRecipes()) {
             addRecipe(recipe);
         }

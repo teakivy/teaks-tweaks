@@ -57,11 +57,11 @@ public class FastLeafDecay extends BasePack {
             if (scheduledBlocks.contains(block)) continue;
             if (getConfig().getBoolean("one-by-one")) {
                 if (scheduledBlocks.isEmpty()) {
-                    TeaksTweaks.getInstance().getServer().getScheduler().runTaskLater(TeaksTweaks.getInstance(), this::decayOne, delay);
+                    runTaskLater(this::decayOne, delay);
                 }
                 scheduledBlocks.add(block);
             } else {
-                TeaksTweaks.getInstance().getServer().getScheduler().runTaskLater(TeaksTweaks.getInstance(), () -> decay(block), delay);
+                runTaskLater(() -> decay(block), delay);
             }
             scheduledBlocks.add(block);
         }
@@ -103,7 +103,7 @@ public class FastLeafDecay extends BasePack {
         if (!scheduledBlocks.isEmpty()) {
             long delay = getConfig().getLong("decay-delay");
             if (delay <= 0) delay = 1L;
-            TeaksTweaks.getInstance().getServer().getScheduler().runTaskLater(TeaksTweaks.getInstance(), this::decayOne, delay);
+            runTaskLater(this::decayOne, delay);
         }
     }
 }

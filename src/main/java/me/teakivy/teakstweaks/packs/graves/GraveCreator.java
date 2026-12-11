@@ -28,19 +28,19 @@ import java.util.Objects;
 
 public class GraveCreator {
 
-    public static ConfigurationSection config = Config.getPackConfig("graves");
+    private static ConfigurationSection config() { return Config.getPackConfig("graves"); }
 
     public static Location findGraveLocation(Location loc) {
         Location ogLoc = loc.clone();
 
         if (loc.getY() > loc.getWorld().getMaxHeight()) loc.setY(loc.getWorld().getMaxHeight());
         if (loc.getY() < loc.getWorld().getMinHeight()) {
-            if (!config.getBoolean("allow-void-graves")) return null;
+            if (!config().getBoolean("allow-void-graves")) return null;
             loc.setY(loc.getWorld().getMaxHeight());
         }
 
         if (getTopBlock(loc, loc.getWorld().getMaxHeight()) == null) {
-            if (!config.getBoolean("allow-void-graves")) return null;
+            if (!config().getBoolean("allow-void-graves")) return null;
             loc.setY(loc.getWorld().getMinHeight());
 
             loc.getBlock().setType(Material.GRASS_BLOCK);
@@ -52,7 +52,7 @@ public class GraveCreator {
         loc = getNextAir(loc);
 
         if (loc == null) {
-            if (!config.getBoolean("allow-void-graves")) return null;
+            if (!config().getBoolean("allow-void-graves")) return null;
             loc = new Location(ogLoc.getWorld(), ogLoc.getX(), ogLoc.getWorld().getMinHeight(), ogLoc.getZ());
         }
 
@@ -89,7 +89,7 @@ public class GraveCreator {
             data.set(key3, PersistentDataType.INTEGER, xp);
         }
 
-        if (!config.getBoolean("console-info")) return;
+        if (!config().getBoolean("console-info")) return;
 
         Logger.info(mm.deserialize(TranslationManager.getString(Config.getLanguage(), "graves.log.created")
                 .replace("\\<player>", player.getName())
@@ -171,7 +171,7 @@ public class GraveCreator {
         airTypes.add(Material.TORCH);
         airTypes.add(Material.COBWEB);
         airTypes.add(Material.SEA_PICKLE);
-        if (config.getBoolean("allow-water-graves")) {
+        if (config().getBoolean("allow-water-graves")) {
             airTypes.add(Material.WATER);
             airTypes.add(Material.BUBBLE_COLUMN);
         }
@@ -210,7 +210,7 @@ public class GraveCreator {
 
         ArrayList<ItemStack> toRemove = new ArrayList<>();
 
-        if (config.getBoolean("split-armored-elytra")) {
+        if (config().getBoolean("split-armored-elytra")) {
             for (ItemStack item : items) {
                 if (item == null) continue;
                 if (!item.getType().equals(Material.ELYTRA)) continue;

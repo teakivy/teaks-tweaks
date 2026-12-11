@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.packs.moremobheads.abstractions;
 
+import me.teakivy.teakstweaks.utils.register.TTPack;
+
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.moremobheads.MoreMobHeads;
 import org.bukkit.Material;
@@ -33,6 +35,6 @@ public class MaterialMobHead implements Listener {
     }
 
     protected void register() {
-        TeaksTweaks.getInstance().getServer().getPluginManager().registerEvents(this, TeaksTweaks.getInstance());
+        TTPack.MORE_MOB_HEADS.getPack().registerEvents(this);
     }
 }

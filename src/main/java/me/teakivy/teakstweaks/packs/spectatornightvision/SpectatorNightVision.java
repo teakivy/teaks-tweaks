@@ -17,28 +17,54 @@ public class SpectatorNightVision extends BasePack {
         super(TTPack.SPECTATOR_NIGHT_VISION, Material.ENDER_EYE);
     }
 
-    @EventHandler
-    public void changeGameMode(PlayerGameModeChangeEvent event) {
-        Player player = event.getPlayer();
-        if (player.getGameMode().equals(GameMode.SPECTATOR)) {
-            if (player.hasPotionEffect(PotionEffectType.NIGHT_VISION)) {
-                player.removePotionEffect(PotionEffectType.NIGHT_VISION);
-                player.sendMessage(getText("error.game_mode_changed"));
-            }
+    private static final PotionEffectType EFFECT = PotionEffectType.NIGHT_VISION;
+    private static org.bukkit.NamespacedKey ownershipKey() {
+        return me.teakivy.teakstweaks.utils.Key.get("spectatornightvision_effect");
+    }
+
+    public static void enableEffect(Player player) {
+        if (player.hasPotionEffect(EFFECT)) return;
+        if (player.addPotionEffect(new PotionEffect(EFFECT, PotionEffect.INFINITE_DURATION, 0, false, true))) {
+            player.getPersistentDataContainer().set(ownershipKey(), org.bukkit.persistence.PersistentDataType.BOOLEAN, true);
         }
+    }
 
-        if (!getConfig().getBoolean("auto-enable")) return;
-        if (!event.getNewGameMode().equals(GameMode.SPECTATOR)) return;
+    public static void disableEffect(Player player) {
+        var data = player.getPersistentDataContainer();
+        if (!data.has(ownershipKey())) return;
+        PotionEffect effect = player.getPotionEffect(EFFECT);
+        if (effect != null && effect.getDuration() == PotionEffect.INFINITE_DURATION && effect.getAmplifier() == 0)
+            player.removePotionEffect(EFFECT);
+        data.remove(ownershipKey());
+    }
 
-        player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, PotionEffect.INFINITE_DURATION, 0, false, true));
+    @Override
+    protected void onEnable() {
+        for (Player player : org.bukkit.Bukkit.getOnlinePlayers()) applySetting(player);
+    }
+
+    @Override
+    protected void onDisable() {
+        for (Player player : org.bukkit.Bukkit.getOnlinePlayers()) disableEffect(player);
+    }
+
+    private void applySetting(Player player) {
+        if (getConfig().getBoolean("auto-enable") && player.getGameMode() == GameMode.SPECTATOR) enableEffect(player);
+        else disableEffect(player);
+    }
+
+    @EventHandler(ignoreCancelled = true, priority = org.bukkit.event.EventPriority.MONITOR)
+    public void changeGameMode(PlayerGameModeChangeEvent event) {
+        runTask(() -> applySetting(event.getPlayer()));
     }
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        if (!getConfig().getBoolean("auto-enable")) return;
-        Player player = event.getPlayer();
-        if (!player.getGameMode().equals(GameMode.SPECTATOR)) return;
+        applySetting(event.getPlayer());
+    }
 
-        player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, PotionEffect.INFINITE_DURATION, 0, false, true));
+    @EventHandler
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        disableEffect(event.getPlayer());
     }
 }

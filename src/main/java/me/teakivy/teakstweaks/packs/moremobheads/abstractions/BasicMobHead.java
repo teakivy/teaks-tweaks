@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.packs.moremobheads.abstractions;
 
+import me.teakivy.teakstweaks.utils.register.TTPack;
+
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.moremobheads.MoreMobHeads;
 import me.teakivy.teakstweaks.packs.moremobheads.types.HeadEntry;
@@ -54,7 +56,7 @@ public class BasicMobHead implements Listener {
     }
 
     protected void register() {
-        TeaksTweaks.getInstance().getServer().getPluginManager().registerEvents(this, TeaksTweaks.getInstance());
+        TTPack.MORE_MOB_HEADS.getPack().registerEvents(this);
         new CustomItem(key + "_head", getHead()).register();
     }
 }

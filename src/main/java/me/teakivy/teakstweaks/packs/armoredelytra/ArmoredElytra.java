@@ -48,7 +48,7 @@ public class ArmoredElytra extends BasePack {
 
         if (!isChestplate(itemDrop.getItemStack().getType())) return;
 
-        new BukkitRunnable() {
+        runTaskTimer(new BukkitRunnable() {
             @Override
             public void run() {
                 if (itemDrop.isDead() || !itemDrop.isValid()) {
@@ -86,7 +86,7 @@ public class ArmoredElytra extends BasePack {
                     return;
                 }
             }
-        }.runTaskTimer(TeaksTweaks.getInstance(), 1L, 20L);
+        }, 1L, 20L);
     }
 
     private Material getBlockBelow(Location location) {
@@ -101,7 +101,7 @@ public class ArmoredElytra extends BasePack {
         Player player = event.getPlayer();
         if (!isArmoredElytra(itemDrop.getItemStack())) return;
 
-        new BukkitRunnable() {
+        runTaskTimer(new BukkitRunnable() {
             @Override
             public void run() {
                 if (itemDrop.isDead() || !itemDrop.isValid()) {
@@ -124,7 +124,7 @@ public class ArmoredElytra extends BasePack {
 
                 this.cancel();
             }
-        }.runTaskTimer(TeaksTweaks.getInstance(), 1L, 20L);
+        }, 1L, 20L);
     }
 
     @EventHandler(ignoreCancelled = true)

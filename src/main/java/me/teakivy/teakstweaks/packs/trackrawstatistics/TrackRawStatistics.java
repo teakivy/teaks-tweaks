@@ -16,8 +16,7 @@ public class TrackRawStatistics extends BasePack {
         super(TTPack.TRACK_RAW_STATISTICS, Material.PAPER);
     }
 
-    public void init() {
-        super.init();
+    protected void onEnable() {
         if (sb == null) sb = Objects.requireNonNull(Bukkit.getScoreboardManager()).getMainScoreboard();
         registerStat( "ts_Deaths", "deathCount", "Deaths");
         registerStat( "ts_KillCount", "playerKillCount", "Kill Count");

@@ -54,7 +54,7 @@ public class CollectibleBlocks extends BasePack {
         if (includeAlwaysDropBlocks && alwaysDropBlocks.contains(event.getBlock().getType())) {
             event.setCancelled(true);
             event.getBlock().setType(Material.AIR);
-            Bukkit.getScheduler().runTaskLater(TeaksTweaks.getInstance(), () -> {
+            finishLater(() -> {
                 event.getBlock().getWorld().dropItemNaturally(event.getBlock().getLocation().add(0.5, 0.5, 0.5), new ItemStack(blockType));
             }, 1L);
             return;
@@ -65,7 +65,7 @@ public class CollectibleBlocks extends BasePack {
             if (handItem.containsEnchantment(Enchantment.SILK_TOUCH)) {
                 event.setCancelled(true);
                 event.getBlock().setType(Material.AIR);
-                Bukkit.getScheduler().runTaskLater(TeaksTweaks.getInstance(), () -> {
+                finishLater(() -> {
                     event.getBlock().getWorld().dropItemNaturally(event.getBlock().getLocation().add(0.5, 0.5, 0.5), new ItemStack(blockType));
                 }, 1L);
             }

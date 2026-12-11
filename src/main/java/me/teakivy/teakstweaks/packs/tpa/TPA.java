@@ -9,4 +9,8 @@ public class TPA extends BasePack {
     public TPA() {
         super(TTPack.TPA, Material.BEACON);
     }
+    @Override
+    protected void onDisable() {
+        TPAHandler.clearRequests();
+    }
 }

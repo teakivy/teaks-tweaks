@@ -25,8 +25,7 @@ public class TrackStatistics extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
 
         sb = Objects.requireNonNull(Bukkit.getScoreboardManager()).getMainScoreboard();
         if (playTimeMinutes == null) {

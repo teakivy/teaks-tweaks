@@ -3,6 +3,7 @@ package me.teakivy.teakstweaks.craftingtweaks.recipes;
 import me.teakivy.teakstweaks.craftingtweaks.AbstractCraftingTweak;
 import me.teakivy.teakstweaks.utils.Key;
 import me.teakivy.teakstweaks.utils.log.Logger;
+import me.teakivy.teakstweaks.utils.recipe.RecipeManager;
 import me.teakivy.teakstweaks.utils.register.TTCraftingTweak;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -46,7 +47,7 @@ public class CheaperArmorTrimTemplates extends AbstractCraftingTweak {
         try {
             NamespacedKey armorTrimKeyOriginal = NamespacedKey.minecraft(lowerCaseKey);
 
-            Recipe recipe = Bukkit.getRecipe(armorTrimKeyOriginal);
+            Recipe recipe = RecipeManager.getRecipe(armorTrimKeyOriginal);
             if(recipe instanceof ShapedRecipe originalRecipe) {
                 Map<Character, RecipeChoice> originalChoiceMap = originalRecipe.getChoiceMap();
 

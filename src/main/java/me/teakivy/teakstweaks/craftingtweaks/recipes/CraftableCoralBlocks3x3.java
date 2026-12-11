@@ -30,7 +30,7 @@ public class CraftableCoralBlocks3x3 extends AbstractCraftingTweak {
                 Material.matchMaterial(type + "_CORAL"),
                 Material.matchMaterial(type + "_CORAL_FAN")));
 
-        ShapedRecipe recipe = new ShapedRecipe(Key.get(type.toLowerCase() + "_coral_2x2"),
+        ShapedRecipe recipe = new ShapedRecipe(Key.get(type.toLowerCase() + "_coral_3x3"),
                 new ItemStack(Material.matchMaterial(type.toUpperCase() + "_CORAL_BLOCK")));
         recipe.shape("xxx", "xxx", "xxx");
         recipe.setIngredient('x', choice);

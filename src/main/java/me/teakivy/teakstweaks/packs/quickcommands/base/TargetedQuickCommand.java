@@ -27,6 +27,9 @@ public class TargetedQuickCommand extends AbstractCommand {
     }
 
     @Override
+    protected boolean isCommandEnabled() { return getPackConfig().getBoolean(commandName.matches("gms|gmc|gma|gmsp") ? "gamemode" : commandName); }
+
+    @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {
         return Commands.literal(commandName)
                 .requires(perm(permission))

@@ -47,9 +47,10 @@ public class Elevators extends BasePack {
         if (event.getItemDrop().getItemStack().getAmount() != 1) return;
         if (isElevator(event.getItemDrop().getLocation().add(0, -1, 0).getBlock())) return;
 
-        new BukkitRunnable() {
+        runTaskTimer(new BukkitRunnable() {
             @Override
             public void run() {
+                if (!event.getItemDrop().isValid() || event.getItemDrop().isDead()) { this.cancel(); return; }
                 if (!elevatorBlocks.contains(event.getItemDrop().getLocation().add(0, -1, 0).getBlock().getType())) return;
                 if (event.getItemDrop().getItemStack().getAmount() != 1) return;
 
@@ -58,7 +59,7 @@ public class Elevators extends BasePack {
 
                 if (event.getItemDrop().isDead()) this.cancel();
             }
-        }.runTaskTimer(getPlugin(), 0, 20L);
+        }, 0, 20L);
     }
 
     @EventHandler
@@ -113,7 +114,7 @@ public class Elevators extends BasePack {
         Block elevatorSpot = findNextElevatorUp(standingBlock);
         if (elevatorSpot == null) return;
 
-        Bukkit.getScheduler().scheduleSyncDelayedTask(getPlugin(), () -> {
+        runTaskLater(() -> {
             player.teleportAsync(new Location(loc.getWorld(), loc.getX(), elevatorSpot.getY() + 1, loc.getZ(), loc.getYaw(), loc.getPitch()));
             player.getWorld().spawnParticle(Particle.PORTAL, player.getLocation().add(0, 1, 0), 20, -.5, -.5, -.5, 4);
 

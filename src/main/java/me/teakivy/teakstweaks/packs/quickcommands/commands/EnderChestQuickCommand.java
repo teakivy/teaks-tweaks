@@ -19,6 +19,9 @@ public class EnderChestQuickCommand extends AbstractCommand {
     }
 
     @Override
+    protected boolean isCommandEnabled() { return getPackConfig().getBoolean("enderchest"); }
+
+    @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {
         return Commands.literal("enderchest")
                 .requires(perm(Permission.COMMAND_ENDERCHEST))

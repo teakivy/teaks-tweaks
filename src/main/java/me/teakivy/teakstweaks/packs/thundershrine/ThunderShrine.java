@@ -26,27 +26,25 @@ import java.util.List;
 import java.util.Objects;
 
 public class ThunderShrine extends BasePack {
-    private int particleTask = -1;
 
     public ThunderShrine() {
         super(TTPack.THUNDER_SHRINE, Material.NETHER_STAR);
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
         register();
     }
 
     public void register() {
-        if (!getConfig().getBoolean("idle-particles")) particleTask = -1;
+        if (!getConfig().getBoolean("idle-particles")) return;
 
-        particleTask = new BukkitRunnable() {
+        runTaskTimer(new BukkitRunnable() {
             @Override
             public void run() {
                 runParticles();
             }
-        }.runTaskTimer(TeaksTweaks.getInstance(), 0, 3L).getTaskId();
+        }, 0, 3L);
     }
 
     public static void runParticles() {
@@ -61,16 +59,17 @@ public class ThunderShrine extends BasePack {
         if (!Permission.THUNDER_SHRINE_USE.check(event.getPlayer())) return;
         if (item.getType() != Material.getMaterial(getConfig().getString("summoning.summoning-item"))) return;
 
-        new BukkitRunnable() {
+        runTaskTimer(new BukkitRunnable() {
             @Override
             public void run() {
+                if (!event.getItemDrop().isValid() || event.getItemDrop().getItemStack().getAmount() != 1) { this.cancel(); return; }
                 if (isNearShrine(event.getItemDrop().getLocation())) {
                     event.getItemDrop().remove();
                     startThunder(event.getPlayer(), event.getItemDrop().getLocation());
                 }
                 if (event.getItemDrop().isDead() || event.getItemDrop().getItemStack().getAmount() != 1) this.cancel();
             }
-        }.runTaskTimer(TeaksTweaks.getInstance(), 0, 20L);
+        }, 0, 20L);
     }
 
     public static void startThunder(Player player, Location loc) {
@@ -126,12 +125,5 @@ public class ThunderShrine extends BasePack {
         container.set(Key.get("thunder-shrine"), PersistentDataType.BOOLEAN, true);
     }
 
-    @Override
-    public void unregister() {
-        super.unregister();
-        if (particleTask != -1) {
-            Bukkit.getScheduler().cancelTask(particleTask);
-        }
-    }
 
 }

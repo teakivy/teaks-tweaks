@@ -31,6 +31,7 @@ public class UpdateJoinAlert implements Listener {
             if (latestVersion == null) return;
             
             Bukkit.getScheduler().runTask(TeaksTweaks.getInstance(), () -> {
+                if (!player.isOnline() || Config.getBoolean("settings.disable-update-checker") || !Config.getBoolean("settings.alert-on-new-version")) return;
                 String message = TranslationManager.getString(player.getClientOption(ClientOption.LOCALE), "startup.update.join_alert");
                 message = "<hover:show_text:\"" + TranslationManager.getString(player.getClientOption(ClientOption.LOCALE), "startup.update.join_alert.hover") + "\">" + message;
                 message = "<click:open_url:\"" + latestVersion.getUrl() + "\">" + message;

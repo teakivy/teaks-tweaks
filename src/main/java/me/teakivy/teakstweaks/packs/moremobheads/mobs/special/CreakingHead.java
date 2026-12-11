@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.packs.moremobheads.mobs.special;
 
+import me.teakivy.teakstweaks.utils.register.TTPack;
+
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.moremobheads.MoreMobHeads;
 import me.teakivy.teakstweaks.packs.moremobheads.abstractions.SpecialMobHead;
@@ -22,7 +24,7 @@ import java.util.List;
 public class CreakingHead extends SpecialMobHead {
 
     public CreakingHead() {
-        TeaksTweaks.getInstance().getServer().getPluginManager().registerEvents(this, TeaksTweaks.getInstance());
+        TTPack.MORE_MOB_HEADS.getPack().registerEvents(this);
     }
 
     @Override
@@ -47,7 +49,7 @@ public class CreakingHead extends SpecialMobHead {
         if (creaking == null) return;
 
         Creaking finalCreaking = creaking;
-        Bukkit.getScheduler().runTaskLater(TeaksTweaks.getInstance(), () -> {
+        TTPack.MORE_MOB_HEADS.getPack().runTaskLater(() -> {
             if (!MoreMobHeads.shouldDrop(event.getPlayer(), "creaking")) return;
             ItemStack headItem = MoreMobHeads.getHeadItem("creaking", Sound.BLOCK_CREAKING_HEART_SPAWN);
             finalCreaking.getWorld().dropItemNaturally(finalCreaking.getLocation(), headItem);

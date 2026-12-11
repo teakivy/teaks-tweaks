@@ -61,8 +61,8 @@ public class StairChairs extends BasePack {
         if (!isChair(event.getBlock().getLocation())) return;
         Location loc = event.getBlock().getLocation();
         for (Object o : loc.getBlock().getWorld().getNearbyEntities(loc, 1, 1, 1).stream().toArray()) {
-            if (o instanceof Marker) {
-                ((Marker) o).remove();
+            if (o instanceof Marker marker && marker.getScoreboardTags().contains("chair")) {
+                marker.remove();
             }
         }
         event.getBlock().getWorld().dropItem(loc.add(.5, .5, .5), new ItemStack(Material.SADDLE));
@@ -81,6 +81,7 @@ public class StairChairs extends BasePack {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         if (block.getLocation().add(0, 1, 0).getBlock().getType() != Material.AIR) return;
         ItemDisplay seat = (ItemDisplay) block.getWorld().spawnEntity(block.getLocation().add(.5, .5, .5), EntityType.ITEM_DISPLAY);
+        trackTemporaryEntity(seat);
         seat.setRotation(0, 90);
         seat.addScoreboardTag("chair-rider");
         seat.setInvulnerable(true);

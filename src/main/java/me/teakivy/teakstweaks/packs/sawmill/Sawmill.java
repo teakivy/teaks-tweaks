@@ -16,8 +16,7 @@ public class Sawmill extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
 
         BaseSawmillRecipe[] sawmillRecipes = new BaseSawmillRecipe[] {
                 new AcaciaSawmill(),

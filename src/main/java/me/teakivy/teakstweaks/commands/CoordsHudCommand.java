@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.utils.register.TTPack;
+
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -25,7 +27,7 @@ public class CoordsHudCommand extends AbstractCommand {
     @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {
         return Commands.literal("coordshud")
-                .requires(sender -> sender.getSender().hasPermission(Permission.COMMAND_AFK.getPermission()) && !getPackConfig().getBoolean("force-enable"))
+                .requires(sender -> sender.getSender().hasPermission(Permission.COMMAND_COORDSHUD.getPermission()) && !getPackConfig().getBoolean("force-enable"))
                 .executes(playerOnly(this::coordshud))
                 .build();
     }
@@ -33,7 +35,7 @@ public class CoordsHudCommand extends AbstractCommand {
     private int coordshud(CommandContext<CommandSourceStack> context) {
         Player player = (Player) context.getSource().getSender();
         CoordsHud.setEnabled(player, !CoordsHud.isEnabled(player));
-        Bukkit.getScheduler().runTaskLater(TeaksTweaks.getInstance(), () -> {
+        TTPack.COORDS_HUD.getPack().runTaskLater(() -> {
             player.sendActionBar(Component.empty());
         }, 2L);
 

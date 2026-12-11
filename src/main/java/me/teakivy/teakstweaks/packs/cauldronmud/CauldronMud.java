@@ -31,7 +31,7 @@ public class CauldronMud extends BasePack {
         Levelled levelled = (Levelled) event.getClickedBlock().getBlockData();
         if (levelled.getLevel() == 1 && getConfig().getBoolean("drops-water-level")) {
             event.getClickedBlock().setType(Material.BARRIER);
-            Bukkit.getScheduler().runTaskLater(TeaksTweaks.getInstance(), () -> event.getClickedBlock().setType(Material.CAULDRON), 1L);
+            finishLater(() -> event.getClickedBlock().setType(Material.CAULDRON), 1L);
         }
 
         event.setCancelled(true);

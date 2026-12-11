@@ -27,8 +27,7 @@ public class MusicDiscEngraver extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
         List<Material> discTypes = new java.util.ArrayList<>();
 
         for (Material material : Material.values()) {

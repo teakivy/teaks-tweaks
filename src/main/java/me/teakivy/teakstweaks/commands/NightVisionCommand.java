@@ -36,11 +36,12 @@ public class NightVisionCommand extends AbstractCommand {
 
         player.sendMessage(getText("toggled"));
         if (player.hasPotionEffect(PotionEffectType.NIGHT_VISION)) {
-            player.removePotionEffect(PotionEffectType.NIGHT_VISION);
+            me.teakivy.teakstweaks.packs.spectatornightvision.SpectatorNightVision.disableEffect(player);
+            if (player.hasPotionEffect(PotionEffectType.NIGHT_VISION)) player.removePotionEffect(PotionEffectType.NIGHT_VISION);
             return Command.SINGLE_SUCCESS;
         }
 
-        player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, PotionEffect.INFINITE_DURATION, 0, false, true));
+        me.teakivy.teakstweaks.packs.spectatornightvision.SpectatorNightVision.enableEffect(player);
         return Command.SINGLE_SUCCESS;
     }
 }

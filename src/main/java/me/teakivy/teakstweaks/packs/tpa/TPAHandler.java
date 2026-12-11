@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.packs.tpa;
 
+import me.teakivy.teakstweaks.utils.register.TTPack;
+
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.utils.config.Config;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
@@ -14,6 +16,10 @@ import java.util.List;
 
 public class TPAHandler {
     private static final List<TPARequest> tpaRequests = new ArrayList<>();
+
+    public static void clearRequests() {
+        for (TPARequest request : new ArrayList<>(tpaRequests)) cancelRequest(request);
+    }
 
     public static List<TPARequest> getRequests() {
         return tpaRequests;
@@ -77,8 +83,8 @@ public class TPAHandler {
         Component senderMessage = MiniMessage.miniMessage().deserialize(getString(request.getType().getKey() + ".request_sent"), Placeholder.unparsed("player", target.getName()));
         sender.sendMessage(senderMessage);
 
-        Bukkit.getScheduler().scheduleSyncDelayedTask(TeaksTweaks.getInstance(), () -> {
-            if (request.isAccepted()) return;
+        TTPack.TPA.getPack().runTaskLater(() -> {
+            if (request.isAccepted() || !tpaRequests.contains(request)) return;
 
             expireRequest(request);
         }, 60 * 20L);

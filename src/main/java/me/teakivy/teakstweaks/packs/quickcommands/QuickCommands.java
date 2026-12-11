@@ -22,30 +22,26 @@ public class QuickCommands extends BasePack {
         super(TTPack.QUICK_COMMANDS, Material.COMMAND_BLOCK);
     }
 
-    @Override
-    public void init() {
-        super.init();
+    public static void registerCommands() {
 
-        if (getConfig().getBoolean("gamemode")) {
-            registerGamemodeCommand("gms", GameMode.SURVIVAL, Permission.COMMAND_GMS);
-            registerGamemodeCommand("gmc", GameMode.CREATIVE, Permission.COMMAND_GMC);
-            registerGamemodeCommand("gma", GameMode.ADVENTURE, Permission.COMMAND_GMA);
-            registerGamemodeCommand("gmsp", GameMode.SPECTATOR, Permission.COMMAND_GMSP);
-        }
+        registerGamemodeCommand("gms", GameMode.SURVIVAL, Permission.COMMAND_GMS);
+        registerGamemodeCommand("gmc", GameMode.CREATIVE, Permission.COMMAND_GMC);
+        registerGamemodeCommand("gma", GameMode.ADVENTURE, Permission.COMMAND_GMA);
+        registerGamemodeCommand("gmsp", GameMode.SPECTATOR, Permission.COMMAND_GMSP);
 
-        if (getConfig().getBoolean("reply")) new ReplyQuickCommand().register();
-        if (getConfig().getBoolean("enderchest")) new EnderChestQuickCommand().register();
+        new ReplyQuickCommand().register();
+        new EnderChestQuickCommand().register();
 
-        registerIfEnabled("feed", Permission.COMMAND_FEED, p -> {
+        registerTargetedCommand("feed", Permission.COMMAND_FEED, p -> {
             p.setFoodLevel(20);
             p.setSaturation(20);
         });
 
-        registerIfEnabled("heal", Permission.COMMAND_HEAL, p -> {
+        registerTargetedCommand("heal", Permission.COMMAND_HEAL, p -> {
             p.setHealth(p.getHealthScale());
         });
 
-        registerIfEnabled("fly", Permission.COMMAND_FLY, p -> {
+        registerTargetedCommand("fly", Permission.COMMAND_FLY, p -> {
             p.setAllowFlight(!p.getAllowFlight());
         });
 
@@ -60,23 +56,19 @@ public class QuickCommands extends BasePack {
         ));
     }
 
-    private void registerGamemodeCommand(String name, GameMode mode, Permission permission) {
+    private static void registerGamemodeCommand(String name, GameMode mode, Permission permission) {
         new TargetedQuickCommand(name, permission, player -> player.setGameMode(mode)).register();
     }
 
-    private void registerIfEnabled(String key, Permission permission, Consumer<Player> action) {
-        if (getConfig().getBoolean(key)) {
-            new TargetedQuickCommand(key, permission, action).register();
-        }
+    private static void registerTargetedCommand(String key, Permission permission, Consumer<Player> action) {
+        new TargetedQuickCommand(key, permission, action).register();
     }
 
-    private void registerMenuCommands(Map<String, MenuMeta> commands) {
+    private static void registerMenuCommands(Map<String, MenuMeta> commands) {
         for (Map.Entry<String, MenuMeta> entry : commands.entrySet()) {
             String key = entry.getKey();
             MenuMeta meta = entry.getValue();
-            if (getConfig().getBoolean(key)) {
-                new MenuQuickCommand(key, meta.aliases(), meta.permission(), meta.menuType()).register();
-            }
+            new MenuQuickCommand(key, meta.aliases(), meta.permission(), meta.menuType()).register();
         }
     }
 

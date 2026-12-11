@@ -21,8 +21,7 @@ public class HarderEndProgression extends BasePack {
         super(TTPack.HARDER_END_PROGRESSION, Material.ENDER_EYE);
     }
 
-	public void init() {
-		super.init();
+	protected void onEnable() {
 		setEyeOfEnderRecipe();
 	}
 
@@ -49,7 +48,7 @@ public class HarderEndProgression extends BasePack {
 
 	public ShapelessRecipe generateNewEmptyRecipe(){
 		Material eyeOfEnder = Material.ENDER_EYE;
-		Bukkit.removeRecipe(NamespacedKey.minecraft(eyeOfEnder.toString().toLowerCase()));
+		removeRecipe(NamespacedKey.minecraft(eyeOfEnder.toString().toLowerCase()));
         return new ShapelessRecipe(Key.get(eyeOfEnder.name().toLowerCase()), new ItemStack(eyeOfEnder, 1));
 	}
 

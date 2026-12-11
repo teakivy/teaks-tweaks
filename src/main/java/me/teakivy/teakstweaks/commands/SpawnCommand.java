@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.utils.register.TTPack;
+
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -64,7 +66,7 @@ public class SpawnCommand extends AbstractCommand {
         int x = player.getLocation().getBlockX();
         int y = player.getLocation().getBlockY();
         int z = player.getLocation().getBlockZ();
-        Bukkit.getScheduler().runTaskLater(TeaksTweaks.getInstance(), () -> {
+        TTPack.SPAWN.getPack().runTaskLater(() -> {
             if (x != player.getLocation().getBlockX() || y != player.getLocation().getBlockY() || z != player.getLocation().getBlockZ()) {
                 player.sendMessage(getError("teleport_moved"));
                 resetCooldown(player);

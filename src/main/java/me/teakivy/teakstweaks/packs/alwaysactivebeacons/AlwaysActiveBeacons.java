@@ -18,13 +18,12 @@ public class AlwaysActiveBeacons extends BasePack {
         super(TTPack.ALWAYS_ACTIVE_BEACONS, Material.BEACON);
     }
 
-    public void init() {
-        super.init();
+    protected void onEnable() {
         start();
     }
 
     public void start() {
-        new BukkitRunnable() {
+        runTaskTimer(new BukkitRunnable() {
             @Override
             public void run() {
                 for (World world : Bukkit.getWorlds()) {
@@ -53,6 +52,6 @@ public class AlwaysActiveBeacons extends BasePack {
                     }
                 }
             }
-        }.runTaskTimer(TeaksTweaks.getInstance(), 0L, 100L); // every 5 seconds
+        }, 0L, 100L); // every 5 seconds
     }
 }

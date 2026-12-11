@@ -21,8 +21,7 @@ public class SpawningSpheres extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
 
         LinkedHashMap<String, Object> json = getJson();
 
@@ -72,8 +71,8 @@ public class SpawningSpheres extends BasePack {
 
         executor.teleportAsync(sphere.getCenter());
 
-        Bukkit.getScheduler().runTaskLater(TeaksTweaks.getInstance(), sphere::removeSphere, 20L);
-        Bukkit.getScheduler().runTaskLater(TeaksTweaks.getInstance(), () -> {
+        TTPack.SPAWNING_SPHERES.getPack().finishLater(() -> { sphere.removeSphere(); save(); }, 20L);
+        TTPack.SPAWNING_SPHERES.getPack().finishLater(() -> {
             executor.teleportAsync(location);
             save();
         }, 20L * 3);

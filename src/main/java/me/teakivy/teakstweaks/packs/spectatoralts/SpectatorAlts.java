@@ -26,8 +26,7 @@ public class SpectatorAlts extends BasePack {
     }
 
     @Override
-    public void init() {
-        super.init();
+    protected void onEnable() {
 
         LinkedHashMap<String, Object> map = JsonManager.getFromFile("data/alts.json");
         if (map == null) {
@@ -42,7 +41,9 @@ public class SpectatorAlts extends BasePack {
                 SpectatorAlts.alts.put(UUID.fromString(alt), UUID.fromString(owner));
             }
         }
-
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (getConfig().getBoolean("force-gamemode") && isAlt(player.getUniqueId())) player.setGameMode(getGameMode());
+        }
     }
 
     public static List<UUID> getAlts(UUID owner) {

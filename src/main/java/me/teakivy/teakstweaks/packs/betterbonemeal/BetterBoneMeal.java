@@ -73,7 +73,7 @@ public class BetterBoneMeal extends BasePack {
             item.subtract(player.getGameMode() != GameMode.CREATIVE ? 1 : 0);
             boneMealInteractions.add(player.getUniqueId());
 
-            Bukkit.getScheduler().runTaskLater(getPlugin(), () -> boneMealInteractions.remove(player.getUniqueId()), 1L);
+            runTaskLater(() -> boneMealInteractions.remove(player.getUniqueId()), 1L);
         }
 
     }
@@ -94,7 +94,7 @@ public class BetterBoneMeal extends BasePack {
             event.setCancelled(true);
             doBoneMealAnimation(block);
 
-            Bukkit.getScheduler().runTaskLater(getPlugin(), () -> {
+            finishLater(() -> {
                 removeBoneMealFromDispenser(dispenserBlock);
             }, 1L);
         }
