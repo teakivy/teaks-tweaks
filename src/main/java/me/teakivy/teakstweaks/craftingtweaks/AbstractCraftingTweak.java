@@ -3,7 +3,7 @@ package me.teakivy.teakstweaks.craftingtweaks;
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import me.teakivy.teakstweaks.utils.log.Logger;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.metrics.CustomMetrics;
 import me.teakivy.teakstweaks.utils.recipe.RecipeManager;
 import me.teakivy.teakstweaks.utils.register.TTCraftingTweak;
@@ -38,17 +38,17 @@ public abstract class AbstractCraftingTweak {
         this.craftingTweak = craftingTweak;
         this.path = craftingTweak.getKey();
         String langKey = path.replaceAll("-", "_");
-        this.name = TranslationManager.getString(Config.getLanguage(), langKey + ".name");
+        this.name = TranslationManager.getString(LegacyConfig.getLanguage(), langKey + ".name");
 
         this.material = material;
-        this.description = TranslationManager.getString(Config.getLanguage(), langKey + ".description");
+        this.description = TranslationManager.getString(LegacyConfig.getLanguage(), langKey + ".description");
     }
 
     /**
      * Initialize all recipes for the pack
      */
     public void init() {
-        Logger.info(Component.text(TranslationManager.getString(Config.getLanguage(), "startup.register.crafting_tweak").replace("\\<name>", name)));
+        Logger.info(Component.text(TranslationManager.getString(LegacyConfig.getLanguage(), "startup.register.crafting_tweak").replace("\\<name>", name)));
         TeaksTweaks.getInstance().addCraftingTweaks(this.name);
         this.registerRecipes();
 
@@ -81,7 +81,7 @@ public abstract class AbstractCraftingTweak {
      * Register the pack
      */
     public void register() {
-        if (Config.isCraftingTweakEnabled(path) || Config.isDevMode()) init();
+        if (LegacyConfig.isCraftingTweakEnabled(path) || LegacyConfig.isDevMode()) init();
     }
 
     public void unregister() {

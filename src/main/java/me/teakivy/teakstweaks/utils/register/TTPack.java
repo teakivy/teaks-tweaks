@@ -83,7 +83,7 @@ import me.teakivy.teakstweaks.packs.wanderingtraderannouncements.WanderingTrader
 import me.teakivy.teakstweaks.packs.wanderingtrades.WanderingTrades;
 import me.teakivy.teakstweaks.packs.workstationhighlights.WorkstationHighlights;
 import me.teakivy.teakstweaks.packs.xpmanagement.XPManagement;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 
@@ -210,7 +210,7 @@ public enum TTPack {
     }
 
     public ConfigurationSection getConfig() {
-        return Config.getPackConfig(key);
+        return LegacyConfig.getPackConfig(key);
     }
 
     public void register() {
@@ -220,7 +220,7 @@ public enum TTPack {
     }
 
     public boolean isEnabled() {
-        return getConfig().getBoolean("enabled", false) || Config.isDevMode();
+        return getConfig().getBoolean("enabled", false) || LegacyConfig.isDevMode();
     }
 
     public ItemStack getItem() {

@@ -17,7 +17,7 @@ import me.teakivy.teakstweaks.utils.ErrorType;
 import me.teakivy.teakstweaks.utils.URLUtils;
 import me.teakivy.teakstweaks.utils.Wiki;
 import me.teakivy.teakstweaks.utils.command.AbstractCommand;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.customitems.ItemHandler;
 import me.teakivy.teakstweaks.utils.log.PasteManager;
 import me.teakivy.teakstweaks.utils.log.PasteUploader;
@@ -64,7 +64,7 @@ public class TeaksTweaksCommand extends AbstractCommand {
                         .requires(perm(Permission.COMMAND_TEAKSTWEAKS_PASTE))
                         .then(Commands.argument("include logs", BoolArgumentType.bool())
                                 .executes(this::paste))
-                        .executes(ctx -> paste(ctx, Config.getBoolean("settings.send-log-in-paste"))))
+                        .executes(ctx -> paste(ctx, LegacyConfig.getBoolean("settings.send-log-in-paste"))))
                 .then(Commands.literal("give")
                         .requires(perm(Permission.COMMAND_TEAKSTWEAKS_GIVE))
                         .then(Commands.argument("targets", ArgumentTypes.players())
@@ -90,9 +90,9 @@ public class TeaksTweaksCommand extends AbstractCommand {
         components.add(getText("info.title", insert("version", getPlugin().getDescription().getVersion())));
         components.add(Component.empty());
         components.add(getText("info.author", insert("author", get("plugin.author"))));
-        components.add(getText("info.config_version", insert("config_version", Config.getVersion())));
-        components.add(getText("info.config_generated", insert("config_generated", Config.getCreatedVersion())));
-        if (Config.isDevMode()) {
+        components.add(getText("info.config_version", insert("config_version", LegacyConfig.getVersion())));
+        components.add(getText("info.config_generated", insert("config_generated", LegacyConfig.getCreatedVersion())));
+        if (LegacyConfig.isDevMode()) {
             components.add(getText("info.dev_mode_enabled"));
         }
         components.add(getText("info.support", insert("discord", URLUtils.clickable(URLUtils.getDiscord()))));

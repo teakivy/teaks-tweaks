@@ -1,9 +1,8 @@
 package me.teakivy.teakstweaks.packs.thundershrine;
 
-import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.BasePack;
 import me.teakivy.teakstweaks.utils.Key;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
@@ -73,7 +72,7 @@ public class ThunderShrine extends BasePack {
     }
 
     public static void startThunder(Player player, Location loc) {
-        ConfigurationSection config = Config.get().getConfigurationSection("packs.thunder-shrine");
+        ConfigurationSection config = LegacyConfig.get().getConfigurationSection("packs.thunder-shrine");
         World world = player.getWorld();
         if (config.getBoolean("summoning.strike-lightning")) {
             world.strikeLightning(loc.add(0, +1, 0));

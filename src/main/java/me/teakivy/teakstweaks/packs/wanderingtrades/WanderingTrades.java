@@ -1,9 +1,8 @@
 package me.teakivy.teakstweaks.packs.wanderingtrades;
 
-import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.BasePack;
 import me.teakivy.teakstweaks.utils.UUIDUtils;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -40,7 +39,7 @@ public class WanderingTrades extends BasePack {
     public void traderSpawn(EntitySpawnEvent event) {
         if (event.getEntityType() == EntityType.WANDERING_TRADER) {
             Location location = event.getLocation().clone();
-            if (Config.isPackEnabled("wandering-trader-announcements")) {
+            if (LegacyConfig.isPackEnabled("wandering-trader-announcements")) {
                 runAnnouncement(location);
             }
 
@@ -72,7 +71,7 @@ public class WanderingTrades extends BasePack {
     }
 
     private void runAnnouncement(Location location) {
-        ConfigurationSection config = Config.getPackConfig("wandering-trader-announcements");
+        ConfigurationSection config = LegacyConfig.getPackConfig("wandering-trader-announcements");
         int radius = config.getInt("radius");
         if (radius < 0) {
             for (Player player : Bukkit.getOnlinePlayers()) {
@@ -103,7 +102,7 @@ public class WanderingTrades extends BasePack {
             Set<String> headNames = new HashSet<>();
             Random rand = new Random();
 
-            if (Config.isDevMode()) {
+            if (LegacyConfig.isDevMode()) {
                 // In dev mode, create a recipe for each player
                 for (String player : playerNames) {
                     futures.add(newHeadRecipe(player)

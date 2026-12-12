@@ -1,12 +1,11 @@
 package me.teakivy.teakstweaks.packs.armoredelytra;
 
 import io.papermc.paper.datacomponent.DataComponentTypes;
-import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.BasePack;
 import me.teakivy.teakstweaks.utils.Base64Serializer;
 import me.teakivy.teakstweaks.utils.ItemSerializer;
 import me.teakivy.teakstweaks.utils.Key;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
@@ -171,7 +170,7 @@ public class ArmoredElytra extends BasePack {
 
         HashMap<Enchantment, Integer> enchantmentStorage = new HashMap<>();
 
-        Component name = MiniMessage.miniMessage().deserialize(TranslationManager.getString(Config.getLanguage(), "armored_elytra.item_name"));
+        Component name = MiniMessage.miniMessage().deserialize(TranslationManager.getString(LegacyConfig.getLanguage(), "armored_elytra.item_name"));
         if (chestplate.hasItemMeta()) {
             if (chestplate.getItemMeta().hasDisplayName()) {
                 name = chestplate.getItemMeta().displayName();

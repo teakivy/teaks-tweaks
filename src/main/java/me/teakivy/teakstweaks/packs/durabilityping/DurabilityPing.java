@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.packs.durabilityping;
 
 import me.teakivy.teakstweaks.packs.BasePack;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
@@ -92,7 +92,7 @@ public class DurabilityPing extends BasePack {
                     pingPlayer(player, item, durability);
                 }
             }
-            pingCooldown.put(player.getUniqueId(), System.currentTimeMillis() + (Config.getInt("packs.durability-ping.ping-cooldown") * 1000L));
+            pingCooldown.put(player.getUniqueId(), System.currentTimeMillis() + (LegacyConfig.getInt("packs.durability-ping.ping-cooldown") * 1000L));
         }
     }
 

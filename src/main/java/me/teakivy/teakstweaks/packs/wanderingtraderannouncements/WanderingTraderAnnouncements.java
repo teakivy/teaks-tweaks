@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.packs.wanderingtraderannouncements;
 
 import me.teakivy.teakstweaks.packs.BasePack;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -24,7 +24,7 @@ public class WanderingTraderAnnouncements extends BasePack {
     @EventHandler
     public void onWanderingTraderSpawn(EntitySpawnEvent event) {
         if (event.getEntity().getType() != EntityType.WANDERING_TRADER) return;
-        if (Config.isPackEnabled("wandering-trades")) return;
+        if (LegacyConfig.isPackEnabled("wandering-trades")) return;
 
         int radius = getConfig().getInt("radius");
         if (radius < 0) {

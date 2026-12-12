@@ -3,7 +3,7 @@ package me.teakivy.teakstweaks.packs.homes;
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.BasePack;
 import me.teakivy.teakstweaks.utils.Key;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -96,7 +96,7 @@ public class Homes extends BasePack {
     }
 
     public static int getCooldown(Player player) {
-        long cooldownTime = Config.getInt("packs.homes.teleport-cooldown") * 1000L;
+        long cooldownTime = LegacyConfig.getInt("packs.homes.teleport-cooldown") * 1000L;
         if (!cooldowns.containsKey(player.getUniqueId())) {
             return 0;
         }

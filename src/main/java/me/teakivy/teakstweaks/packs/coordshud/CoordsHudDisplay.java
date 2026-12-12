@@ -1,7 +1,6 @@
 package me.teakivy.teakstweaks.packs.coordshud;
 
-import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
@@ -16,14 +15,14 @@ public class CoordsHudDisplay {
     static String hudMessage;
 
     public static void init() {
-        hudMessage = Config.getPackConfig("coords-hud").getString("hud-message");
-        world =  Bukkit.getWorld(Config.getString("packs.coords-hud.time-world"));
+        hudMessage = LegacyConfig.getPackConfig("coords-hud").getString("hud-message");
+        world =  Bukkit.getWorld(LegacyConfig.getString("packs.coords-hud.time-world"));
         if (world == null) world = Bukkit.getWorlds().get(0);
     }
 
     public static void showHud(Player player) {
             Location loc = player.getLocation().getBlock().getLocation();
-            if (Config.getBoolean("packs.coords-hud.use-player-position")) {
+            if (LegacyConfig.getBoolean("packs.coords-hud.use-player-position")) {
                 loc = player.getLocation();
             }
 

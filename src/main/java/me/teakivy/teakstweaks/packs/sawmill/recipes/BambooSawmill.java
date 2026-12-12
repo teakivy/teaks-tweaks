@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.packs.sawmill.recipes;
 
 import me.teakivy.teakstweaks.packs.sawmill.BaseSawmillRecipe;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import org.bukkit.Material;
 import org.bukkit.inventory.Recipe;
 
@@ -70,7 +70,7 @@ public class BambooSawmill extends BaseSawmillRecipe {
         recipes.add(getRecipe(material, fenceGate, 2));
         recipes.add(getRecipe(material, door, 2));
         int trapdoorAmount = 2;
-        if (Config.isCraftingTweakEnabled("more-trapdoors")) trapdoorAmount = 8;
+        if (LegacyConfig.isCraftingTweakEnabled("more-trapdoors")) trapdoorAmount = 8;
         recipes.add(getRecipe(material, trapdoor, trapdoorAmount));
         recipes.add(getRecipe(material, pressurePlate, 4));
         recipes.add(getRecipe(material, button, 4));
@@ -89,7 +89,7 @@ public class BambooSawmill extends BaseSawmillRecipe {
         recipes.add(getRecipe(material, slabs, 2));
         recipes.add(getRecipe(material, mosaicSlabs, 2));
         int trapdoorAmount = 3;
-        if (Config.isCraftingTweakEnabled("more-trapdoors")) {
+        if (LegacyConfig.isCraftingTweakEnabled("more-trapdoors")) {
             recipes.add(getRecipe(material, trapdoor, trapdoorAmount));
         }
         recipes.add(getRecipe(material, pressurePlate, 1));

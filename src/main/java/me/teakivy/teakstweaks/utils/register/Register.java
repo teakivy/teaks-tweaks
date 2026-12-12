@@ -1,5 +1,6 @@
 package me.teakivy.teakstweaks.utils.register;
 
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.recipe.RecipeManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -144,7 +145,7 @@ public class Register {
         }
 
         String oldLanguage =
-                me.teakivy.teakstweaks.utils.config.Config.getLanguage();
+                LegacyConfig.getLanguage();
 
         RecipeManager.beginBatch();
 
@@ -157,7 +158,7 @@ public class Register {
 
             if (!java.util.Objects.equals(
                     oldLanguage,
-                    me.teakivy.teakstweaks.utils.config.Config.getLanguage())) {
+                    LegacyConfig.getLanguage())) {
 
                 for (TTCraftingTweak tweak : TTCraftingTweak.values()) {
                     tweak.unregister();

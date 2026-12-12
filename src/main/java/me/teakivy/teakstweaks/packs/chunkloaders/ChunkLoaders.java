@@ -1,14 +1,13 @@
 package me.teakivy.teakstweaks.packs.chunkloaders;
 
 import me.teakivy.teakstweaks.packs.BasePack;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Material;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.World;
-import org.bukkit.Location;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.world.WorldLoadEvent;
 import java.io.File;
@@ -159,7 +158,7 @@ public class ChunkLoaders extends BasePack {
                     throw failure;
                 }
 
-                if (Config.getBoolean("packs.chunk-loaders.show-particles")) {
+                if (LegacyConfig.getBoolean("packs.chunk-loaders.show-particles")) {
                     marker.getWorld().spawnParticle(Particle.FLAME, item.getLocation(), 100, 0, 0, 0, .5);
                 }
 

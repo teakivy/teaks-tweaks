@@ -20,7 +20,8 @@ import java.util.stream.Collectors;
  * If a key has an attached comment above it, it is written first.
  * @author tchristofferson
  */
-public class ConfigUpdater {
+@Deprecated(forRemoval = true)
+public class LegacyConfigUpdater {
 
     // CREDIT: https://github.com/tchristofferson/Config-Updater
     // Modified update() in order to update config.version

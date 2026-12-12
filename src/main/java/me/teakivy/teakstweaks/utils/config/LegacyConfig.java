@@ -8,9 +8,9 @@ import org.bukkit.configuration.ConfigurationSection;
 import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
-import java.util.Objects;
 
-public class Config {
+@Deprecated(forRemoval = true)
+public class LegacyConfig {
     public static void init() {
         TeaksTweaks.getInstance().saveDefaultConfig();
         updateConfig();
@@ -44,9 +44,10 @@ public class Config {
         return getString("config.created-version");
     }
 
+    @Deprecated(forRemoval = true)
     private static void updateConfig() {
         try {
-            ConfigUpdater.update(TeaksTweaks.getInstance(), "config.yml", new File(TeaksTweaks.getInstance().getDataFolder(), "config.yml"), Collections.emptyList(), true);
+            LegacyConfigUpdater.update(TeaksTweaks.getInstance(), "config.yml", new File(TeaksTweaks.getInstance().getDataFolder(), "config.yml"), Collections.emptyList(), true);
         } catch (IOException ignored) {}
 
         Logger.info(MiniMessage.miniMessage().deserialize("<yellow>Updated Plugin Config"));

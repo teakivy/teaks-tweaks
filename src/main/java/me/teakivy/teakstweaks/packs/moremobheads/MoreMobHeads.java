@@ -1,12 +1,11 @@
 package me.teakivy.teakstweaks.packs.moremobheads;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
-import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.BasePack;
 import me.teakivy.teakstweaks.packs.moremobheads.types.HeadDataLoader;
 import me.teakivy.teakstweaks.packs.moremobheads.types.HeadEntry;
 import me.teakivy.teakstweaks.packs.moremobheads.types.TexturedHead;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -52,7 +51,7 @@ public class MoreMobHeads extends BasePack {
     }
 
     public static boolean shouldDrop(Player player, String key) {
-        if (Config.isDevMode()) return true;
+        if (LegacyConfig.isDevMode()) return true;
         HeadEntry entry = getHead(key);
         if (entry == null) {
             throw new IllegalArgumentException("No head found for key: " + key);

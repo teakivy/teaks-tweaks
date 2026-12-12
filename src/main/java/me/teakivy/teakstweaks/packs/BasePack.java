@@ -4,7 +4,7 @@ import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.utils.customitems.CustomItem;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import me.teakivy.teakstweaks.utils.log.Logger;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.metrics.CustomMetrics;
 import me.teakivy.teakstweaks.utils.recipe.RecipeManager;
 import me.teakivy.teakstweaks.utils.register.TTPack;
@@ -59,9 +59,9 @@ public class BasePack implements Listener {
 		this.pack = pack;
 		this.path = pack.getKey();
 		this.translatableKey = this.path.replaceAll("-", "_");
-        this.name = TranslationManager.getString(Config.getLanguage(), this.translatableKey + ".name");
+        this.name = TranslationManager.getString(LegacyConfig.getLanguage(), this.translatableKey + ".name");
 
-		String[] description = TranslationManager.getString(Config.getLanguage(), this.translatableKey + ".description").split("<newline>");
+		String[] description = TranslationManager.getString(LegacyConfig.getLanguage(), this.translatableKey + ".description").split("<newline>");
 
 		item = new ItemStack(material);
 
@@ -125,7 +125,7 @@ public class BasePack implements Listener {
 		}
 
 		getPlugin().addPack(name);
-		Logger.info(Component.text(TranslationManager.getString(Config.getLanguage(), "startup.register.pack").replace("\\<name>", name)));
+		Logger.info(Component.text(TranslationManager.getString(LegacyConfig.getLanguage(), "startup.register.pack").replace("\\<name>", name)));
 
 		CustomMetrics.addPackEnabled(name);
             onEnable();
@@ -285,7 +285,7 @@ public class BasePack implements Listener {
 	 * @return config.packs.[pack]
 	 */
 	public ConfigurationSection getConfig() {
-		return Config.getPackConfig(path);
+		return LegacyConfig.getPackConfig(path);
 	}
 
 	/**
@@ -323,7 +323,7 @@ public class BasePack implements Listener {
 	 * @return Translated & colored string
 	 */
 	protected String getString(String key) {
-		return TranslationManager.getString(Config.getLanguage(), translatableKey + "." + key);
+		return TranslationManager.getString(LegacyConfig.getLanguage(), translatableKey + "." + key);
 	}
 
 	protected Component getText(String key, ComponentLike... resolvers) {

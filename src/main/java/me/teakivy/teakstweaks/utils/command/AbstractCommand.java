@@ -9,7 +9,7 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.utils.ErrorType;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import me.teakivy.teakstweaks.utils.register.TTCommand;
@@ -137,7 +137,7 @@ public abstract class AbstractCommand {
      * @return The config section
      */
     public ConfigurationSection getPackConfig() {
-        return Config.getPackConfig(parentPack.getKey());
+        return LegacyConfig.getPackConfig(parentPack.getKey());
     }
 
     /**
@@ -145,7 +145,7 @@ public abstract class AbstractCommand {
      * @return The main config section
      */
     public ConfigurationSection getConfig() {
-        return Config.get();
+        return LegacyConfig.get();
     }
 
     /**

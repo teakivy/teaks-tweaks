@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.utils.log;
 
 import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
@@ -29,9 +29,9 @@ public class PasteManager {
         str.append("\n\n");
 
         str.append("Config: ").append(uploadConfig(playerName)).append("\n");
-        str.append("Config Version: ").append(Config.getVersion()).append("\n");
-        str.append("Config Generated: ").append(Config.getCreatedVersion()).append("\n");
-        str.append("Dev Mode: ").append(Config.isDevMode()).append("\n");
+        str.append("Config Version: ").append(LegacyConfig.getVersion()).append("\n");
+        str.append("Config Generated: ").append(LegacyConfig.getCreatedVersion()).append("\n");
+        str.append("Dev Mode: ").append(LegacyConfig.isDevMode()).append("\n");
 
         str.append("\n\n");
         String uuid = "CONSOLE";

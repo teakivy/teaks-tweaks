@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.utils.miniblock;
 
 import me.teakivy.teakstweaks.utils.Key;
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.customitems.CustomItem;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -34,7 +34,7 @@ public class MiniBlockTrade {
     }
 
     public MerchantRecipe getMerchantTrade() {
-        MerchantRecipe recipe = new MerchantRecipe(getSkull(Config.getInt("packs.wandering-trades.mini-blocks.per-trade")), Config.getInt("packs.wandering-trades.mini-blocks.amount-of-trades"));
+        MerchantRecipe recipe = new MerchantRecipe(getSkull(LegacyConfig.getInt("packs.wandering-trades.mini-blocks.per-trade")), LegacyConfig.getInt("packs.wandering-trades.mini-blocks.amount-of-trades"));
 
         recipe.addIngredient(new ItemStack(Material.EMERALD, 1));
         recipe.addIngredient(new ItemStack(material));
@@ -44,7 +44,7 @@ public class MiniBlockTrade {
 
     public StonecuttingRecipe getStonecuttingRecipe() {
         String n = name.toLowerCase().replaceAll(" ", "_");
-        return new StonecuttingRecipe(Key.get("sc_mini_blocks_" + n), getSkull(Config.getInt("packs.mini-blocks.per-cut")), material);
+        return new StonecuttingRecipe(Key.get("sc_mini_blocks_" + n), getSkull(LegacyConfig.getInt("packs.mini-blocks.per-cut")), material);
     }
 
     public ItemStack getSkull(int amount) {

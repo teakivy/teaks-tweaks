@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.utils.metrics;
 
-import me.teakivy.teakstweaks.utils.config.Config;
+import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -28,7 +28,7 @@ public class CustomMetrics {
             @Override
             public Map<String, Integer> call() throws Exception {
                 Map<String, Integer> valueMap = new HashMap<>();
-                String languageCode = Config.getLanguage();
+                String languageCode = LegacyConfig.getLanguage();
                 String language = "Unknown";
                 valueMap.put(language + " ( " + languageCode + " )", 1);
 
@@ -60,7 +60,7 @@ public class CustomMetrics {
             @Override
             public Map<String, Integer> call() throws Exception {
                 Map<String, Integer> valueMap = new HashMap<>();
-                valueMap.put(Config.getCreatedVersion(), 1);
+                valueMap.put(LegacyConfig.getCreatedVersion(), 1);
 
                 return valueMap;
             }
@@ -72,7 +72,7 @@ public class CustomMetrics {
             @Override
             public Map<String, Integer> call() throws Exception {
                 Map<String, Integer> valueMap = new HashMap<>();
-                if (Config.isDevMode()) {
+                if (LegacyConfig.isDevMode()) {
                     valueMap.put("Enabled", 1);
                 } else {
                     valueMap.put("Disabled", 1);
