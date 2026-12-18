@@ -1,12 +1,12 @@
 package me.teakivy.teakstweaks.utils.register;
 
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
+import me.teakivy.teakstweaks.utils.config.gen.ConfigurationLoader;
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import me.teakivy.teakstweaks.utils.recipe.RecipeManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.packs.quickcommands.QuickCommands;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -133,32 +133,25 @@ public class Register {
                     "Reload must run on the server thread");
         }
 
-        try {
-            new org.bukkit.configuration.file.YamlConfiguration().load(
-                    new java.io.File(
-                            TeaksTweaks.getInstance().getDataFolder(),
-                            "config.yml"));
-        } catch (java.io.IOException |
-                 org.bukkit.configuration.InvalidConfigurationException e) {
-            throw new IllegalStateException(
-                    "Invalid config.yml; existing configuration was not changed", e);
-        }
+        // Preflight every file before unregistering anything. Invalid edits leave the
+        // current packs, commands and config handles untouched.
+        ConfigurationLoader.Prepared prepared = ConfigurationLoader.prepare();
+        prepared.save();
 
-        String oldLanguage =
-                LegacyConfig.getLanguage();
+        String oldLanguage = MainConfig.settings().serverLanguage();
 
         RecipeManager.beginBatch();
 
         try {
             unregisterPacks();
 
-            TeaksTweaks.getInstance().reloadConfig();
+            prepared.apply();
             TeaksTweaks.getTranslationManager().loadTranslations();
             TeaksTweaks.getInstance().reloadUpdateChecker();
 
             if (!java.util.Objects.equals(
                     oldLanguage,
-                    LegacyConfig.getLanguage())) {
+                    MainConfig.settings().serverLanguage())) {
 
                 for (TTCraftingTweak tweak : TTCraftingTweak.values()) {
                     tweak.unregister();

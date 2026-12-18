@@ -1,9 +1,8 @@
 package me.teakivy.teakstweaks.packs.homes;
 
 import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.Key;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -14,13 +13,12 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
-public class Homes extends BasePack {
+public class Homes extends ConfigurablePack<HomesConfig> {
 
     private static final List<Home> homes = new ArrayList<>();
     private static final HashMap<UUID, Long> cooldowns = new HashMap<>();
@@ -96,7 +94,7 @@ public class Homes extends BasePack {
     }
 
     public static int getCooldown(Player player) {
-        long cooldownTime = LegacyConfig.getInt("packs.homes.teleport-cooldown") * 1000L;
+        long cooldownTime = ConfigurablePack.config(HomesConfig.class).teleportCooldown() * 1000L;
         if (!cooldowns.containsKey(player.getUniqueId())) {
             return 0;
         }

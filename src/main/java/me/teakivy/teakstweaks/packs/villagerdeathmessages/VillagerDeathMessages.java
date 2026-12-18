@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.villagerdeathmessages;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.log.Logger;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
@@ -11,7 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDeathEvent;
 
-public class VillagerDeathMessages extends BasePack {
+public class VillagerDeathMessages extends ConfigurablePack<VillagerDeathMessagesConfig> {
 
     public VillagerDeathMessages() {
         super(TTPack.VILLAGER_DEATH_MESSAGES, Material.TORCH);
@@ -28,7 +28,7 @@ public class VillagerDeathMessages extends BasePack {
                         insert("z", loc.getBlockZ()),
                         insert("world", getWorldName(loc)));
 
-                if (getConfig().getBoolean("show-in-chat")) {
+                if (config().showInChat()) {
                     for (Player player : Bukkit.getOnlinePlayers()) {
                         player.sendMessage(deathMessage);
                     }

@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.xpmanagement;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.Key;
 import me.teakivy.teakstweaks.utils.XPUtils;
 import me.teakivy.teakstweaks.utils.permission.Permission;
@@ -22,11 +22,10 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-
 import java.util.ArrayList;
 import java.util.List;
 
-public class XPManagement extends BasePack {
+public class XPManagement extends ConfigurablePack<XPManagementConfig> {
 
     public XPManagement() {
         super(TTPack.XP_MANAGEMENT, Material.EXPERIENCE_BOTTLE);
@@ -38,9 +37,9 @@ public class XPManagement extends BasePack {
     }
 
     public void registerRecipe() {
-        if (!getConfig().getBoolean("allow-smelting")) return;
+        if (!config().allowSmelting()) return;
 
-        FurnaceRecipe recipe = new FurnaceRecipe(Key.get("smeltable_xp_bottle"), new ItemStack(Material.GLASS_BOTTLE), Material.EXPERIENCE_BOTTLE, getConfig().getInt("take-xp-amount"), 100);
+        FurnaceRecipe recipe = new FurnaceRecipe(Key.get("smeltable_xp_bottle"), new ItemStack(Material.GLASS_BOTTLE), Material.EXPERIENCE_BOTTLE, config().takeXpAmount(), 100);
         addRecipe(recipe);
     }
 
@@ -83,12 +82,12 @@ public class XPManagement extends BasePack {
         if (item == null) return;
         if (item.getType() != Material.GLASS_BOTTLE) return;
 
-        if (XPUtils.getPlayerExp(player) <= getConfig().getInt("take-xp-amount")) return;
+        if (XPUtils.getPlayerExp(player) <= config().takeXpAmount()) return;
 
-        final int takeXPAmount = getConfig().getInt("take-xp-amount");
+        final int takeXPAmount = config().takeXpAmount();
         int finalXPAmount = takeXPAmount;
         int timesToBottle = 1;
-        if (player.isSneaking() && getConfig().getBoolean("sneak-to-bottle-all")) {
+        if (player.isSneaking() && config().sneakToBottleAll()) {
             if (XPUtils.getPlayerExp(player) >= item.getAmount() * takeXPAmount) {
                 timesToBottle = item.getAmount();
                 finalXPAmount = item.getAmount() * takeXPAmount;
@@ -117,10 +116,10 @@ public class XPManagement extends BasePack {
         ItemStack xpBottle = new ItemStack(Material.EXPERIENCE_BOTTLE, 1);
         ItemMeta xpMeta = xpBottle.getItemMeta();
 
-        if (getConfig().getBoolean("display-amount")) {
+        if (config().displayAmount()) {
             List<Component> lore = new ArrayList<>();
             Component xpAmountText = Component.text(getString("bottle_contains")
-                            .replace("\\<return_amount>", String.valueOf(getConfig().getInt("return-xp-amount")))
+                            .replace("\\<return_amount>", String.valueOf(config().returnXpAmount()))
                             .replace("<gold>", ""))
                     .color(TextColor.fromHexString("#FFAA00"));
             lore.add(xpAmountText);
@@ -128,11 +127,11 @@ public class XPManagement extends BasePack {
         }
 
         PersistentDataContainer data = xpMeta.getPersistentDataContainer();
-        data.set(Key.get("xp_amount"), PersistentDataType.INTEGER, getConfig().getInt("return-xp-amount"));
-        data.set(Key.get("xp_smelt_amount"), PersistentDataType.INTEGER, getConfig().getInt("take-xp-amount"));
+        data.set(Key.get("xp_amount"), PersistentDataType.INTEGER, config().returnXpAmount());
+        data.set(Key.get("xp_smelt_amount"), PersistentDataType.INTEGER, config().takeXpAmount());
         xpBottle.setItemMeta(xpMeta);
 
-        if (getConfig().getBoolean("sneak-to-bottle-all") && player.isSneaking()) {
+        if (config().sneakToBottleAll() && player.isSneaking()) {
             for (int i = 0; i < timesToBottle; i++) {
                 player.getInventory().addItem(xpBottle);
             }

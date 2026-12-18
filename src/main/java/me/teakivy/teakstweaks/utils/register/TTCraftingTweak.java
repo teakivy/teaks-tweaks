@@ -1,10 +1,9 @@
 package me.teakivy.teakstweaks.utils.register;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import me.teakivy.teakstweaks.craftingtweaks.AbstractCraftingTweak;
 import me.teakivy.teakstweaks.craftingtweaks.recipes.*;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import org.bukkit.inventory.ItemStack;
-
 import java.lang.reflect.Constructor;
 
 public enum TTCraftingTweak {
@@ -109,7 +108,7 @@ public enum TTCraftingTweak {
     }
 
     public boolean isEnabled() {
-        return LegacyConfig.isCraftingTweakEnabled(key) || LegacyConfig.isDevMode();
+        return MainConfig.isCraftingTweakEnabled(key) || MainConfig.internal().devMode();
     }
 
     public ItemStack getItem() {

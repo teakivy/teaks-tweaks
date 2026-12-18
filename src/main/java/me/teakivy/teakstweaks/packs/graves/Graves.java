@@ -1,9 +1,9 @@
 package me.teakivy.teakstweaks.packs.graves;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.Key;
 import me.teakivy.teakstweaks.utils.XPUtils;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.customitems.CustomItem;
 import me.teakivy.teakstweaks.utils.customitems.TItem;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
@@ -26,13 +26,12 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class Graves extends BasePack {
+public class Graves extends ConfigurablePack<GravesConfig> {
 
     public Graves() {
         super(TTPack.GRAVES, Material.STONE_BRICK_WALL);
@@ -45,11 +44,11 @@ public class Graves extends BasePack {
         ItemStack graveKey = new ItemStack(Material.TRIPWIRE_HOOK);
         ItemMeta keyMeta = graveKey.getItemMeta();
         MiniMessage mm = MiniMessage.miniMessage();
-        keyMeta.displayName(mm.deserialize(TranslationManager.getString(LegacyConfig.getLanguage(), "graves.key.item_name")));
+        keyMeta.displayName(mm.deserialize(TranslationManager.getString(MainConfig.settings().serverLanguage(), "graves.key.item_name")));
         graveKey.addUnsafeEnchantment(Enchantment.CHANNELING, 1);
         keyMeta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
         List<Component> lore = new ArrayList<>();
-        lore.add(mm.deserialize(TranslationManager.getString(LegacyConfig.getLanguage(), "graves.key.item_lore")));
+        lore.add(mm.deserialize(TranslationManager.getString(MainConfig.settings().serverLanguage(), "graves.key.item_lore")));
         keyMeta.lore(lore);
         graveKey.setItemMeta(keyMeta);
 
@@ -91,9 +90,9 @@ public class Graves extends BasePack {
             return;
         } else {
             event.setCancelled(true);
-            if (getConfig().getBoolean("allow-robbing") || holdingKey(event.getPlayer())) {
+            if (config().allowRobbing() || holdingKey(event.getPlayer())) {
                 entity.remove();
-                if (holdingKey(event.getPlayer()) && !getConfig().getBoolean("allow-robbing") && event.getPlayer().getGameMode() != GameMode.CREATIVE) {
+                if (holdingKey(event.getPlayer()) && !config().allowRobbing() && event.getPlayer().getGameMode() != GameMode.CREATIVE) {
                     event.getPlayer().getInventory().remove(TItem.GRAVE_KEY.getItem());
                 }
                 PersistentDataContainer data = entity.getPersistentDataContainer();
@@ -138,7 +137,7 @@ public class Graves extends BasePack {
 
     @EventHandler
     public void onDeath(PlayerDeathEvent event) throws IOException {
-        if (!getConfig().getBoolean("generate-in-lava")) {
+        if (!config().generateInLava()) {
             if (event.getEntity().getLocation().getBlock().getType() == Material.LAVA || event.getEntity().getLocation().getBlock().getType() == Material.LAVA_CAULDRON) {
                 return;
             }
@@ -147,9 +146,9 @@ public class Graves extends BasePack {
 
         Player player = event.getEntity();
 
-        if (player.getLevel() < getConfig().getInt("level-threshold")) return;
+        if (player.getLevel() < config().levelThreshold()) return;
 
-        if (!getConfig().getBoolean("creative-drops")) {
+        if (!config().creativeDrops()) {
             if (event.getEntity().getGameMode() == GameMode.CREATIVE) {
                 event.getEntity().getInventory().clear();
                 event.getEntity().setExp(0);
@@ -157,11 +156,11 @@ public class Graves extends BasePack {
             }
         }
 
-        if (!getConfig().getBoolean("allow-empty-graves")) {
+        if (!config().allowEmptyGraves()) {
             if (event.getDrops().isEmpty()) return;
         }
 
-        if (!getConfig().getBoolean("creative-graves")) {
+        if (!config().creativeGraves()) {
             if (event.getEntity().getGameMode() == GameMode.CREATIVE) return;
         }
 
@@ -172,15 +171,15 @@ public class Graves extends BasePack {
             loc = GraveCreator.findGraveLocation(loc);
         }
         int xp = 0;
-        if (getConfig().getBoolean("hold-xp")) {
-            xp = getConfig().getBoolean("keep-all-xp") ?
+        if (config().holdXp()) {
+            xp = config().keepAllXp() ?
                     XPUtils.getPlayerExp(player) :
                     event.getDroppedExp();
         }
 
         GraveCreator.createGrave(loc, player, xp);
 
-        if (getConfig().getBoolean("locatable")) {
+        if (config().locatable()) {
             Component lastGrave = getText("last_grave",
                             insert("x", (int) Math.floor(loc.getX())),
                             insert("y", (int) Math.floor(loc.getY())),
@@ -190,7 +189,7 @@ public class Graves extends BasePack {
             PersistentDataContainer playerData = player.getPersistentDataContainer();
             playerData.set(Key.get("graves_last"), PersistentDataType.STRING, (int) Math.floor(loc.getX()) + "," + (int) Math.floor(loc.getY()) + "," + (int) Math.floor(loc.getZ()) + "," + loc.getWorld().getName());
         }
-        if (getConfig().getBoolean("hold-xp")) {
+        if (config().holdXp()) {
             event.setDroppedExp(0);
         }
         event.getDrops().clear();

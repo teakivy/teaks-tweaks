@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.easieraxolotlbreeding;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -11,7 +11,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 
 
-public class EasierAxolotlBreeding extends BasePack {
+public class EasierAxolotlBreeding extends ConfigurablePack<EasierAxolotlBreedingConfig> {
 
     public EasierAxolotlBreeding() {
         super(TTPack.EASIER_AXOLOTL_BREEDING, Material.TROPICAL_FISH);
@@ -28,7 +28,7 @@ public class EasierAxolotlBreeding extends BasePack {
         Player player = event.getPlayer();
         Material materialInHand = player.getInventory().getItemInMainHand().getType();
 
-        if (materialInHand == Material.TROPICAL_FISH_BUCKET && !getConfig().getBoolean("allow-buckets")) {
+        if (materialInHand == Material.TROPICAL_FISH_BUCKET && !config().allowBuckets()) {
             event.setCancelled(true);
             return;
         }

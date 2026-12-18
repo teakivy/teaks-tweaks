@@ -2,7 +2,8 @@ package me.teakivy.teakstweaks;
 
 import com.google.gson.Gson;
 import me.teakivy.teakstweaks.utils.*;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
+import me.teakivy.teakstweaks.utils.config.gen.ConfigurationLoader;
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import me.teakivy.teakstweaks.utils.gui.GUIListener;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import me.teakivy.teakstweaks.utils.log.Logger;
@@ -19,11 +20,9 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
-
 import static me.teakivy.teakstweaks.utils.metrics.CustomMetrics.registerCustomMetrics;
 
 public final class TeaksTweaks extends JavaPlugin implements Listener {
@@ -49,7 +48,7 @@ public final class TeaksTweaks extends JavaPlugin implements Listener {
         PermissionManager.init();
 
         // Initialize & Update Config
-        LegacyConfig.init();
+        ConfigurationLoader.load();
 
         translationManager = new TranslationManager(getDataFolder());
         translationManager.initialize();
@@ -61,16 +60,13 @@ public final class TeaksTweaks extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(new RecipeManager(), this);
 
         Bukkit.getScheduler().runTaskLater(this, () -> {
-            if (!LegacyConfig.getBoolean("settings.disable-update-checker")) UpdateChecker.sendUpdateMessage();
+            if (!MainConfig.settings().disableUpdateChecker()) UpdateChecker.sendUpdateMessage();
         }, 20L * 3);
-
-
-        // Commands
         Register.registerAll();
 
         // Plugin startup logic
         Logger.info(newText(" "));
-        Logger.info(Component.text(TranslationManager.getString(LegacyConfig.getLanguage(), "startup.plugin.started").replace("\\<version>", this.getPluginMeta().getVersion())));
+        Logger.info(Component.text(TranslationManager.getString(MainConfig.settings().serverLanguage(), "startup.plugin.started").replace("\\<version>", this.getPluginMeta().getVersion())));
         Logger.info(newText(" "));
 
 
@@ -90,7 +86,7 @@ public final class TeaksTweaks extends JavaPlugin implements Listener {
 
     public void reloadUpdateChecker() {
         org.bukkit.event.HandlerList.unregisterAll(updateJoinAlert);
-        if (LegacyConfig.getBoolean("settings.disable-update-checker")) {
+        if (MainConfig.settings().disableUpdateChecker()) {
             Logger.info(Component.translatable("startup.update.disabled"));
         } else {
             getServer().getPluginManager().registerEvents(updateJoinAlert, this);

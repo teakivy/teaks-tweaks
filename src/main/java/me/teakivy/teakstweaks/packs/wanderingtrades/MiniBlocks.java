@@ -1,21 +1,21 @@
 package me.teakivy.teakstweaks.packs.wanderingtrades;
 
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.miniblock.MiniBlockUtils;
 import org.bukkit.inventory.MerchantRecipe;
-
 import java.util.*;
 
 public class MiniBlocks {
 
     public static List<MerchantRecipe> getBlockTrades() {
         List<MerchantRecipe> recipes = new ArrayList<>();
-        int amount = LegacyConfig.getInt("packs.wandering-trades.mini-blocks.amount-of-trades");
+        int amount = ConfigurablePack.config(WanderingTradesConfig.class).miniBlocks().amountOfTrades();
         List<Integer> numbers = new ArrayList<>();
 
-        if (!LegacyConfig.getBoolean("packs.wandering-trades.mini-blocks.has-mini-blocks")) return recipes;
+        if (!ConfigurablePack.config(WanderingTradesConfig.class).miniBlocks().hasMiniBlocks()) return recipes;
 
-        if (LegacyConfig.isDevMode()) {
+        if (MainConfig.internal().devMode()) {
             recipes.addAll(MiniBlockUtils.getAllMerchantRecipes());
 
             return recipes;

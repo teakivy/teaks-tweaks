@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.harderendprogression;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.Key;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Bukkit;
@@ -12,10 +12,9 @@ import org.bukkit.event.entity.EntitySpawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
-
 import java.util.Random;
 
-public class HarderEndProgression extends BasePack {
+public class HarderEndProgression extends ConfigurablePack<HarderEndProgressionConfig> {
 
 	public HarderEndProgression() {
         super(TTPack.HARDER_END_PROGRESSION, Material.ENDER_EYE);
@@ -28,13 +27,13 @@ public class HarderEndProgression extends BasePack {
 	@EventHandler
 	public void changeEyePosition(EntitySpawnEvent event) {
 		if (event.getEntity() instanceof EnderSignal enderSignal) {
-			int breakChance = getConfig().getInt("break-chance");
+			int breakChance = config().breakChance();
 			enderSignal.setDropItem(breakChance <= new Random().nextInt(101));
 		}
 	}
 
 	public void setEyeOfEnderRecipe() {
-		int difficultyLevel = getConfig().getInt("difficulty-level");
+		int difficultyLevel = config().difficultyLevel();
         ShapelessRecipe recipe = switch (difficultyLevel) {
             case 3 -> levelThreeRecipe();
             case 2 -> levelTwoRecipe();

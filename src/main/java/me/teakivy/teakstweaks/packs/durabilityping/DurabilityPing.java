@@ -1,7 +1,6 @@
 package me.teakivy.teakstweaks.packs.durabilityping;
 
-import me.teakivy.teakstweaks.packs.BasePack;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
@@ -14,13 +13,12 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
-
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 
-public class DurabilityPing extends BasePack {
+public class DurabilityPing extends ConfigurablePack<DurabilityPingConfig> {
 
     public DurabilityPing() {
         super(TTPack.DURABILITY_PING, Material.DIAMOND_PICKAXE);
@@ -33,36 +31,36 @@ public class DurabilityPing extends BasePack {
         Player player = event.getPlayer();
 
         if (player.getScoreboardTags().contains("dp_customized")) return;
-        if (getConfig().getBoolean("default-settings.ping-for-hand-items")) {
+        if (config().defaultSettings().pingForHandItems()) {
             player.addScoreboardTag("dp_ping_for_hand_items");
         } else {
             player.removeScoreboardTag("dp_ping_for_hand_items");
         }
-        if (getConfig().getBoolean("default-settings.ping-for-armor-items")) {
+        if (config().defaultSettings().pingForArmorItems()) {
             player.addScoreboardTag("dp_ping_for_armor_items");
         } else {
             player.removeScoreboardTag("dp_ping_for_armor_items");
         }
-        if (getConfig().getBoolean("default-settings.ping-with-sound")) {
+        if (config().defaultSettings().pingWithSound()) {
             player.addScoreboardTag("dp_ping_with_sound");
         } else {
             player.removeScoreboardTag("dp_ping_with_sound");
         }
 
         if (player.getScoreboardTags().contains("dp_display_hidden") || player.getScoreboardTags().contains("dp_display_subtitle") || player.getScoreboardTags().contains("dp_display_title") || player.getScoreboardTags().contains("dp_display_chat") || player.getScoreboardTags().contains("dp_display_actionbar")) return;
-        if (Objects.requireNonNull(getConfig().getString("default-settings.display")).equalsIgnoreCase("hidden")) {
+        if (Objects.requireNonNull(config().defaultSettings().display()).equalsIgnoreCase("hidden")) {
             player.addScoreboardTag("dp_display_hidden");
         }
-        if (Objects.requireNonNull(getConfig().getString("default-settings.display")).equalsIgnoreCase("subtitle")) {
+        if (Objects.requireNonNull(config().defaultSettings().display()).equalsIgnoreCase("subtitle")) {
             player.addScoreboardTag("dp_display_subtitle");
         }
-        if (Objects.requireNonNull(getConfig().getString("default-settings.display")).equalsIgnoreCase("title")) {
+        if (Objects.requireNonNull(config().defaultSettings().display()).equalsIgnoreCase("title")) {
             player.addScoreboardTag("dp_display_title");
         }
-        if (Objects.requireNonNull(getConfig().getString("default-settings.display")).equalsIgnoreCase("chat")) {
+        if (Objects.requireNonNull(config().defaultSettings().display()).equalsIgnoreCase("chat")) {
             player.addScoreboardTag("dp_display_chat");
         }
-        if (Objects.requireNonNull(getConfig().getString("default-settings.display")).equalsIgnoreCase("actionbar")) {
+        if (Objects.requireNonNull(config().defaultSettings().display()).equalsIgnoreCase("actionbar")) {
             player.addScoreboardTag("dp_display_actionbar");
         }
     }
@@ -77,7 +75,7 @@ public class DurabilityPing extends BasePack {
         float maxDurability = event.getItem().getType().getMaxDurability();
         int percentDamaged = (int) ((durability / maxDurability) * 100);
 
-        if (getConfig().getInt("ping-at-percent") >= percentDamaged) {
+        if (config().pingAtPercent() >= percentDamaged) {
             if (pingCooldown.containsKey(player.getUniqueId())) {
                 if (pingCooldown.get(player.getUniqueId()) > System.currentTimeMillis()) return;
             }
@@ -92,7 +90,7 @@ public class DurabilityPing extends BasePack {
                     pingPlayer(player, item, durability);
                 }
             }
-            pingCooldown.put(player.getUniqueId(), System.currentTimeMillis() + (LegacyConfig.getInt("packs.durability-ping.ping-cooldown") * 1000L));
+            pingCooldown.put(player.getUniqueId(), System.currentTimeMillis() + (ConfigurablePack.config(DurabilityPingConfig.class).pingCooldown() * 1000L));
         }
     }
 

@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.betterbonemeal;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.ParticleHelper;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.*;
@@ -15,11 +15,10 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockDispenseEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
-
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class BetterBoneMeal extends BasePack {
+public class BetterBoneMeal extends ConfigurablePack<BetterBoneMealConfig> {
 
     private static final Set<Material> SMALL_FLOWERS = EnumSet.of(
             Material.DANDELION,
@@ -104,14 +103,14 @@ public class BetterBoneMeal extends BasePack {
         Material type = block.getType();
 
         if (SMALL_FLOWERS.contains(type)) {
-            return handleSmallFlower(block, "allow-small-flowers");
+            return handleSmallFlower(block, config().allowSmallFlowers());
         }
 
         return switch (type) {
             case PITCHER_PLANT -> handlePitcherPlant(block);
             case SUGAR_CANE -> handleSugarCane(block);
             case LEAF_LITTER -> handleLeafLitter(block);
-            case TORCHFLOWER -> handleSmallFlower(block, "allow-torchflowers");
+            case TORCHFLOWER -> handleSmallFlower(block, config().allowTorchflowers());
             case CACTUS -> handleCactus(block);
             default -> false;
         };
@@ -158,7 +157,7 @@ public class BetterBoneMeal extends BasePack {
      * @return True if it was successful
      */
     private boolean handlePitcherPlant(Block block) {
-        if (!getConfig().getBoolean("allow-pitcher-plant")) return false;
+        if (!config().allowPitcherPlant()) return false;
 
         block.getWorld().dropItem(block.getLocation().add(.5, .5, .5), new ItemStack(Material.PITCHER_PLANT));
         return true;
@@ -170,7 +169,7 @@ public class BetterBoneMeal extends BasePack {
      * @return True if anything changed
      */
     private boolean handleSugarCane(Block block) {
-        if (!getConfig().getBoolean("allow-sugar-cane")) return false;
+        if (!config().allowSugarCane()) return false;
 
         Block bottom = block;
         int stackSize = 0;
@@ -209,7 +208,7 @@ public class BetterBoneMeal extends BasePack {
      * @return True if it was successful
      */
     private boolean handleLeafLitter(Block block) {
-        if (!getConfig().getBoolean("allow-leaf-litter")) return false;
+        if (!config().allowLeafLitter()) return false;
 
         LeafLitter leafLitter = (LeafLitter) block.getBlockData();
         if (leafLitter.getSegmentAmount() >= 4) {
@@ -228,8 +227,8 @@ public class BetterBoneMeal extends BasePack {
      * @param configKey The config key to check if this is allowed
      * @return True if anything changed
      */
-    private boolean handleSmallFlower(Block block, String configKey) {
-        if (!getConfig().getBoolean(configKey)) return false;
+    private boolean handleSmallFlower(Block block, boolean allowed) {
+        if (!allowed) return false;
 
         List<BlockFace> faces = new ArrayList<>();
         faces.add(BlockFace.NORTH);
@@ -256,7 +255,7 @@ public class BetterBoneMeal extends BasePack {
      * @return True if anything changed
      */
     private boolean handleCactus(Block block) {
-        if (!getConfig().getBoolean("allow-cactus")) return false;
+        if (!config().allowCactus()) return false;
 
         Block bottom = block;
         while (bottom.getType() == Material.CACTUS) {

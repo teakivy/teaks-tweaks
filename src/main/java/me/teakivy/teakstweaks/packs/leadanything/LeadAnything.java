@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.leadanything;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -9,11 +9,10 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
-
 import java.util.ArrayList;
 import java.util.List;
 
-public class LeadAnything extends BasePack {
+public class LeadAnything extends ConfigurablePack<LeadAnythingConfig> {
 
     public LeadAnything() {
         super(TTPack.LEAD_ANYTHING, Material.LEAD);
@@ -37,17 +36,17 @@ public class LeadAnything extends BasePack {
     public List<EntityType> getLeadableEntities() {
         List<EntityType> leadableEntities = new ArrayList<>();
 
-        if (getConfig().getBoolean("allow-villagers")) {
+        if (config().allowVillagers()) {
             leadableEntities.add(EntityType.VILLAGER);
             leadableEntities.add(EntityType.WANDERING_TRADER);
         }
 
-        if (getConfig().getBoolean("allow-passive")) {
+        if (config().allowPassive()) {
             leadableEntities.add(EntityType.BAT);
             leadableEntities.add(EntityType.PANDA);
         }
 
-        if (getConfig().getBoolean("allow-aquatic")) {
+        if (config().allowAquatic()) {
             leadableEntities.add(EntityType.COD);
             leadableEntities.add(EntityType.SALMON);
             leadableEntities.add(EntityType.TADPOLE);
@@ -55,7 +54,7 @@ public class LeadAnything extends BasePack {
             leadableEntities.add(EntityType.TURTLE);
         }
 
-        if (getConfig().getBoolean("allow-hostile")) {
+        if (config().allowHostile()) {
             leadableEntities.add(EntityType.BLAZE);
             leadableEntities.add(EntityType.BOGGED);
             leadableEntities.add(EntityType.BREEZE);
@@ -92,7 +91,7 @@ public class LeadAnything extends BasePack {
             leadableEntities.add(EntityType.ZOMBIFIED_PIGLIN);
         }
 
-        if (getConfig().getBoolean("allow-bosses")) {
+        if (config().allowBosses()) {
             leadableEntities.add(EntityType.ELDER_GUARDIAN);
             leadableEntities.add(EntityType.ENDER_DRAGON);
             leadableEntities.add(EntityType.WARDEN);

@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.back;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.ErrorType;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
@@ -11,12 +11,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
-public class Back extends BasePack {
+public class Back extends ConfigurablePack<BackConfig> {
 
     public Back() {
         super(TTPack.BACK, Material.REDSTONE_TORCH);

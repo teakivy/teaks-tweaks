@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.packs.silencemobs;
 
 import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Bukkit;
@@ -13,12 +13,11 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.inventory.ItemStack;
-
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.UUID;
 
-public class SilenceMobs extends BasePack {
+public class SilenceMobs extends ConfigurablePack<SilenceMobsConfig> {
 
     public SilenceMobs() {
         super(TTPack.SILENCE_MOBS, Material.SCULK_SHRIEKER);
@@ -42,7 +41,7 @@ public class SilenceMobs extends BasePack {
         Entity entity = event.getRightClicked();
 
         if (minecartTypes.contains(entity.getType())) {
-            if (!getConfig().getBoolean("allow-minecarts")) return;
+            if (!config().allowMinecarts()) return;
             ItemStack nametag = event.getPlayer().getInventory().getItem(event.getHand());
             if (nametag.getType() != Material.NAME_TAG) return;
             if (!nametag.hasItemMeta()) return;
@@ -85,7 +84,7 @@ public class SilenceMobs extends BasePack {
         Entity entity = event.getRightClicked();
 
         if (minecartTypes.contains(entity.getType())) {
-            if (!getConfig().getBoolean("allow-minecarts")) return;
+            if (!config().allowMinecarts()) return;
             ItemStack nametag = event.getPlayer().getInventory().getItem(event.getHand());
             if (nametag.getType() != Material.NAME_TAG) return;
             if (!nametag.hasItemMeta()) return;

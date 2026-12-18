@@ -9,18 +9,17 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.utils.ErrorType;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
+import me.teakivy.teakstweaks.utils.config.ConfigManager;
+import me.teakivy.teakstweaks.utils.config.TeleportCooldownConfig;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import me.teakivy.teakstweaks.utils.register.TTCommand;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.minimessage.translation.Argument;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.intellij.lang.annotations.Subst;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
@@ -133,22 +132,6 @@ public abstract class AbstractCommand {
     }
 
     /**
-     * Get the config section for the parent pack
-     * @return The config section
-     */
-    public ConfigurationSection getPackConfig() {
-        return LegacyConfig.getPackConfig(parentPack.getKey());
-    }
-
-    /**
-     * Get the main config section
-     * @return The main config section
-     */
-    public ConfigurationSection getConfig() {
-        return LegacyConfig.get();
-    }
-
-    /**
      * Create an argument for MiniMessage
      * @param key The key to replace
      * @param value The value to replace with
@@ -182,7 +165,7 @@ public abstract class AbstractCommand {
     }
 
     public boolean isEnabled() {
-        return parentPack == null || (parentPack.isRegistered() && isCommandEnabled());
+        return (parentPack == null || parentPack.isRegistered()) && isCommandEnabled();
     }
 
     protected boolean isCommandEnabled() { return true; }
@@ -214,8 +197,11 @@ public abstract class AbstractCommand {
     }
 
     public int getCooldownTime() {
-        return parentPack != null && getPackConfig().contains("teleport-cooldown")
-                ? getPackConfig().getInt("teleport-cooldown") : this.cooldownTime;
+        if (parentPack != null && parentPack.getConfigType() != null) {
+            Record settings = ConfigManager.get(parentPack.getConfigType()).get();
+            if (settings instanceof TeleportCooldownConfig teleport) return teleport.teleportCooldown();
+        }
+        return this.cooldownTime;
     }
 
     public void setCooldown(Player player) {

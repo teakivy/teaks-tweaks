@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.packs.quickcommands.commands;
 
+import me.teakivy.teakstweaks.packs.quickcommands.QuickCommandsConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -9,7 +11,6 @@ import me.teakivy.teakstweaks.utils.command.AbstractCommand;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.entity.Player;
-
 import java.util.List;
 
 public class EnderChestQuickCommand extends AbstractCommand {
@@ -19,7 +20,7 @@ public class EnderChestQuickCommand extends AbstractCommand {
     }
 
     @Override
-    protected boolean isCommandEnabled() { return getPackConfig().getBoolean("enderchest"); }
+    protected boolean isCommandEnabled() { return ConfigurablePack.config(QuickCommandsConfig.class).enderchest(); }
 
     @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {

@@ -1,7 +1,8 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.packs.back.BackConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
-
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -16,7 +17,6 @@ import me.teakivy.teakstweaks.utils.register.TTCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-
 import java.util.Objects;
 
 public class BackCommand extends AbstractCommand {
@@ -24,7 +24,6 @@ public class BackCommand extends AbstractCommand {
     public BackCommand() {
         super(TTCommand.BACK, "back");
 
-        setCooldownTime(getPackConfig().getInt("teleport-cooldown"));
     }
 
     @Override
@@ -48,7 +47,7 @@ public class BackCommand extends AbstractCommand {
             return Command.SINGLE_SUCCESS;
         }
 
-        int teleportDelay = getPackConfig().getInt("teleport-delay");
+        int teleportDelay = ConfigurablePack.config(BackConfig.class).teleportDelay();
 
         if (teleportDelay <= 0) {
             Back.tpBack(player);

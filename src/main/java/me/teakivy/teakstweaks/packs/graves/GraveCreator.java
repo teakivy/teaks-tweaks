@@ -1,14 +1,14 @@
 package me.teakivy.teakstweaks.packs.graves;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.packs.armoredelytra.ArmoredElytra;
 import me.teakivy.teakstweaks.utils.Base64Serializer;
 import me.teakivy.teakstweaks.utils.Key;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import me.teakivy.teakstweaks.utils.log.Logger;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.*;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
@@ -17,7 +17,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -26,19 +25,19 @@ import java.util.Objects;
 
 public class GraveCreator {
 
-    private static ConfigurationSection config() { return LegacyConfig.getPackConfig("graves"); }
+    private static GravesConfig config() { return ConfigurablePack.config(GravesConfig.class); }
 
     public static Location findGraveLocation(Location loc) {
         Location ogLoc = loc.clone();
 
         if (loc.getY() > loc.getWorld().getMaxHeight()) loc.setY(loc.getWorld().getMaxHeight());
         if (loc.getY() < loc.getWorld().getMinHeight()) {
-            if (!config().getBoolean("allow-void-graves")) return null;
+            if (!config().allowVoidGraves()) return null;
             loc.setY(loc.getWorld().getMaxHeight());
         }
 
         if (getTopBlock(loc, loc.getWorld().getMaxHeight()) == null) {
-            if (!config().getBoolean("allow-void-graves")) return null;
+            if (!config().allowVoidGraves()) return null;
             loc.setY(loc.getWorld().getMinHeight());
 
             loc.getBlock().setType(Material.GRASS_BLOCK);
@@ -50,7 +49,7 @@ public class GraveCreator {
         loc = getNextAir(loc);
 
         if (loc == null) {
-            if (!config().getBoolean("allow-void-graves")) return null;
+            if (!config().allowVoidGraves()) return null;
             loc = new Location(ogLoc.getWorld(), ogLoc.getX(), ogLoc.getWorld().getMinHeight(), ogLoc.getZ());
         }
 
@@ -87,9 +86,9 @@ public class GraveCreator {
             data.set(key3, PersistentDataType.INTEGER, xp);
         }
 
-        if (!config().getBoolean("console-info")) return;
+        if (!config().consoleInfo()) return;
 
-        Logger.info(mm.deserialize(TranslationManager.getString(LegacyConfig.getLanguage(), "graves.log.created")
+        Logger.info(mm.deserialize(TranslationManager.getString(MainConfig.settings().serverLanguage(), "graves.log.created")
                 .replace("\\<player>", player.getName())
                 .replace("\\<x>", loc.getBlockX() + "")
                 .replace("\\<y>", loc.getBlockY() + "")
@@ -101,7 +100,7 @@ public class GraveCreator {
             if (item == null) continue;
             items += item.getAmount();
         }
-        Logger.info(mm.deserialize(TranslationManager.getString(LegacyConfig.getLanguage(), "graves.log.contains")
+        Logger.info(mm.deserialize(TranslationManager.getString(MainConfig.settings().serverLanguage(), "graves.log.contains")
                 .replace("\\<item_count>", items + "")
                 .replace("\\<xp_count>", xp + "")
         ));
@@ -118,7 +117,7 @@ public class GraveCreator {
                     enchantString = " [ " + enchantStringBuilder.substring(0, enchantStringBuilder.length() - 2) + " ]";
                 }
             }
-            Logger.info(mm.deserialize(TranslationManager.getString(LegacyConfig.getLanguage(), "graves.log.item")
+            Logger.info(mm.deserialize(TranslationManager.getString(MainConfig.settings().serverLanguage(), "graves.log.item")
                     .replace("\\<item>", item.getType().toString())
                     .replace("\\<amount>", item.getAmount() + "")
                     .replace("\\<enchantments>", enchantString)
@@ -169,7 +168,7 @@ public class GraveCreator {
         airTypes.add(Material.TORCH);
         airTypes.add(Material.COBWEB);
         airTypes.add(Material.SEA_PICKLE);
-        if (config().getBoolean("allow-water-graves")) {
+        if (config().allowWaterGraves()) {
             airTypes.add(Material.WATER);
             airTypes.add(Material.BUBBLE_COLUMN);
         }
@@ -208,7 +207,7 @@ public class GraveCreator {
 
         ArrayList<ItemStack> toRemove = new ArrayList<>();
 
-        if (config().getBoolean("split-armored-elytra")) {
+        if (config().splitArmoredElytra()) {
             for (ItemStack item : items) {
                 if (item == null) continue;
                 if (!item.getType().equals(Material.ELYTRA)) continue;

@@ -1,7 +1,8 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.packs.backtobed.BackToBedConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
-
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -17,7 +18,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-
 import java.util.Objects;
 
 public class BedCommand extends AbstractCommand {
@@ -25,7 +25,6 @@ public class BedCommand extends AbstractCommand {
     public BedCommand() {
         super(TTCommand.BED, "back_to_bed");
 
-        setCooldownTime(getPackConfig().getInt("teleport-cooldown"));
     }
 
     @Override
@@ -55,7 +54,7 @@ public class BedCommand extends AbstractCommand {
             player.sendMessage(getError("no_respawn"));
             return;
         }
-        int teleportDelay = getPackConfig().getInt("teleport-delay");
+        int teleportDelay = ConfigurablePack.config(BackToBedConfig.class).teleportDelay();
 
         if (teleportDelay <= 0) {
             Back.backLoc.put(player.getUniqueId(), player.getLocation());
@@ -81,8 +80,8 @@ public class BedCommand extends AbstractCommand {
 
     private Location getBedLocation(Player player) {
         Location loc = player.getRespawnLocation(true);
-        if (loc == null && getPackConfig().getBoolean("to-spawn")) {
-            World world = Bukkit.getWorld(Objects.requireNonNull(getPackConfig().getString("world")));
+        if (loc == null && ConfigurablePack.config(BackToBedConfig.class).toSpawn()) {
+            World world = Bukkit.getWorld(Objects.requireNonNull(ConfigurablePack.config(BackToBedConfig.class).world()));
             if (world == null) return null;
             loc = world.getSpawnLocation();
         }

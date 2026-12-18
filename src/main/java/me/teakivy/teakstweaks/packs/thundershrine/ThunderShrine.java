@@ -1,13 +1,11 @@
 package me.teakivy.teakstweaks.packs.thundershrine;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.Key;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Marker;
@@ -18,13 +16,12 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class ThunderShrine extends BasePack {
+public class ThunderShrine extends ConfigurablePack<ThunderShrineConfig> {
 
     public ThunderShrine() {
         super(TTPack.THUNDER_SHRINE, Material.NETHER_STAR);
@@ -36,7 +33,7 @@ public class ThunderShrine extends BasePack {
     }
 
     public void register() {
-        if (!getConfig().getBoolean("idle-particles")) return;
+        if (!config().idleParticles()) return;
 
         runTaskTimer(new BukkitRunnable() {
             @Override
@@ -56,7 +53,7 @@ public class ThunderShrine extends BasePack {
     public void onDrop(PlayerDropItemEvent event) {
         ItemStack item = event.getItemDrop().getItemStack();
         if (!Permission.THUNDER_SHRINE_USE.check(event.getPlayer())) return;
-        if (item.getType() != Material.getMaterial(getConfig().getString("summoning.summoning-item"))) return;
+        if (item.getType() != Material.getMaterial(config().summoning().summoningItem())) return;
 
         runTaskTimer(new BukkitRunnable() {
             @Override
@@ -72,19 +69,19 @@ public class ThunderShrine extends BasePack {
     }
 
     public static void startThunder(Player player, Location loc) {
-        ConfigurationSection config = LegacyConfig.get().getConfigurationSection("packs.thunder-shrine");
+        ThunderShrineConfig config = ConfigurablePack.config(ThunderShrineConfig.class);
         World world = player.getWorld();
-        if (config.getBoolean("summoning.strike-lightning")) {
+        if (config.summoning().strikeLightning()) {
             world.strikeLightning(loc.add(0, +1, 0));
         }
-        if (config.getBoolean("summoning.show-particles")) {
+        if (config.summoning().showParticles()) {
             world.spawnParticle(Particle.FLAME, loc, 100, 0, 0, 0, .5);
         }
         world.setWeatherDuration(6000);
         world.setThunderDuration(6000);
         world.setStorm(true);
         world.setThundering(true);
-        if (!config.getBoolean("summoning.broadcast-message")) return;
+        if (!config.summoning().broadcastMessage()) return;
 
         for (Player oPlayer : Bukkit.getOnlinePlayers()) {
             oPlayer.sendMessage(Component.translatable("thunder_shrine.storm_initialize"));

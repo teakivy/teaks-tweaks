@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.bettergoldendandelion;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -14,7 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
-public class BetterGoldenDandelion extends BasePack {
+public class BetterGoldenDandelion extends ConfigurablePack<BetterGoldenDandelionConfig> {
 
     /**
      * List of entity types that are considered zombies and should be affected by the golden dandelion.
@@ -81,14 +81,14 @@ public class BetterGoldenDandelion extends BasePack {
     private void handleAgeable(Player player, Entity entity, EquipmentSlot hand) {
         if (!(entity instanceof Ageable ageable)) return;
 
-        if (ageable.isAdult() && getConfig().getBoolean("allow-shrinking")) {
+        if (ageable.isAdult() && config().allowShrinking()) {
             ageable.setBaby();
             ageable.setAgeLock(true);
             runSuccess(player, entity, hand, true);
             return;
         }
 
-        if (getConfig().getBoolean("allow-growing")) ageable.setAdult();
+        if (config().allowGrowing()) ageable.setAdult();
         ageable.setAgeLock(!ageable.getAgeLock());
         runSuccess(player, entity, hand, false);
     }

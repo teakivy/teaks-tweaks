@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.packs.fastleafdecay;
 
 import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -10,10 +10,9 @@ import org.bukkit.block.data.type.Leaves;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
-
 import java.util.*;
 
-public class FastLeafDecay extends BasePack {
+public class FastLeafDecay extends ConfigurablePack<FastLeafDecayConfig> {
 
     // Code By: @StarTux on Github
     // Couldn't find where to contact you
@@ -33,12 +32,12 @@ public class FastLeafDecay extends BasePack {
 
     @EventHandler
     public void onBlockBreak(BlockBreakEvent event) {
-        onBlockRemove(event.getBlock(), getConfig().getLong("break-delay"));
+        onBlockRemove(event.getBlock(), config().breakDelay());
     }
 
     @EventHandler
     public void onLeavesDecay(LeavesDecayEvent event) {
-        onBlockRemove(event.getBlock(), getConfig().getLong("decay-delay"));
+        onBlockRemove(event.getBlock(), config().decayDelay());
     }
 
 
@@ -55,7 +54,7 @@ public class FastLeafDecay extends BasePack {
             Leaves leaves = (Leaves) block.getBlockData();
             if (leaves.isPersistent()) continue;
             if (scheduledBlocks.contains(block)) continue;
-            if (getConfig().getBoolean("one-by-one")) {
+            if (config().oneByOne()) {
                 if (scheduledBlocks.isEmpty()) {
                     runTaskLater(this::decayOne, delay);
                 }
@@ -75,15 +74,15 @@ public class FastLeafDecay extends BasePack {
         if (leaves.isPersistent()) return false;
         if (leaves.getDistance() < 7) return false;
 
-        onBlockRemove(block, getConfig().getLong("decay-delay"));
-        if (getConfig().getBoolean("spawn-particles")) {
+        onBlockRemove(block, config().decayDelay());
+        if (config().spawnParticles()) {
             block.getWorld()
                     .spawnParticle(Particle.BLOCK,
                             block.getLocation().add(0.5, 0.5, 0.5),
                             8, 0.2, 0.2, 0.2, 0,
                             block.getType().createBlockData());
         }
-        if (getConfig().getBoolean("play-sound")) {
+        if (config().playSounds()) {
             block.getWorld().playSound(block.getLocation(),
                     Sound.BLOCK_GRASS_BREAK,
                     SoundCategory.BLOCKS, 0.05f, 1.2f);
@@ -101,7 +100,7 @@ public class FastLeafDecay extends BasePack {
             decayed = decay(block); // Will remove block from list.
         } while (!decayed);
         if (!scheduledBlocks.isEmpty()) {
-            long delay = getConfig().getLong("decay-delay");
+            long delay = config().decayDelay();
             if (delay <= 0) delay = 1L;
             runTaskLater(this::decayOne, delay);
         }

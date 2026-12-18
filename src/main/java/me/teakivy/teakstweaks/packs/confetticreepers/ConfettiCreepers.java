@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.confetticreepers;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
@@ -14,10 +14,9 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.ExplosionPrimeEvent;
 import org.bukkit.inventory.meta.FireworkMeta;
-
 import java.util.Random;
 
-public class ConfettiCreepers extends BasePack {
+public class ConfettiCreepers extends ConfigurablePack<ConfettiCreepersConfig> {
 
     public ConfettiCreepers() {
         super(TTPack.CONFETTI_CREEPERS, Material.FIREWORK_ROCKET);
@@ -29,7 +28,7 @@ public class ConfettiCreepers extends BasePack {
         if (entity.getType() != EntityType.CREEPER) return;
         if (entity.getScoreboardTags().contains("confetti_true") || entity.getScoreboardTags().contains("confetti_false")) return;
 
-        if (!randomChance(getConfig().getInt("confetti-chance"))) {
+        if (!randomChance(config().confettiChance())) {
             entity.addScoreboardTag("confetti_false");
             return;
         }
@@ -64,7 +63,7 @@ public class ConfettiCreepers extends BasePack {
         Entity entity = event.getEntity();
         if (entity.getType() != EntityType.CREEPER) return;
         if (!entity.getScoreboardTags().contains("confetti_true")) return;
-        if (getConfig().getBoolean("do-block-damage")) return;
+        if (config().doBlockDamage()) return;
 
         event.blockList().clear();
     }
@@ -75,7 +74,7 @@ public class ConfettiCreepers extends BasePack {
         if (!event.getDamager().getScoreboardTags().contains("confetti_true")) return;
 
         event.setDamage(
-                event.getDamage() - (event.getDamage() * (getConfig().getInt("entity-damage-reduction") / 100.0)));
+                event.getDamage() - (event.getDamage() * (config().entityDamageReduction() / 100.0)));
     }
 
     private boolean randomChance(int percent) {

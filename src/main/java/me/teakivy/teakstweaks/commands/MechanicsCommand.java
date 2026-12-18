@@ -1,6 +1,7 @@
 package me.teakivy.teakstweaks.commands;
 
 import com.mojang.brigadier.Command;
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -14,7 +15,6 @@ import me.teakivy.teakstweaks.utils.register.TTCraftingTweak;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +23,9 @@ public class MechanicsCommand extends AbstractCommand {
     public MechanicsCommand() {
         super(TTCommand.MECHANICS, "mechanics");
     }
+
+    @Override
+    protected boolean isCommandEnabled() { return MainConfig.settings().mechanicsCommand(); }
 
     @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {

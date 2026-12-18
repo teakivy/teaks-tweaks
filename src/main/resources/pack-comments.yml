@@ -1,0 +1,416 @@
+# Pack names and descriptions for generated config.yml toggles.
+# Each sequence contains a name followed by description lines.
+packs:
+  afk-display:
+    - AFK Display
+    - Gray out a players name that is not moving for 5 minutes.
+  always-active-beacons:
+    - Always On Beacons
+    - Allows beacons to always give effects, regardless of if they have sky access.
+  anti-creeper-grief:
+    - Anti Creeper Grief
+    - Prevents creepers from blowing up, blocks and players do not take damage.
+  anti-enderman-grief:
+    - Anti Enderman Grief
+    - Prevents endermen from picking up blocks.
+  anti-ghast-grief:
+    - Anti Ghast Grief
+    - Prevents ghasts from blowing up blocks.
+  armored-elytra:
+    - Armored Elytra
+    - Drop an elytra and a chestplate above an anvil to merge them into one item. Drop the item above a grindstone
+      to separate them again.
+    - Enchantments are kept safely between merging and separating. Burning a netherite armored elytra will separate
+      the items.
+  back:
+    - Back
+    - Enter '/back' to go back to the last location you teleported from. (using Homes, Spawn, or TPA)
+    - You can also allow players to teleport back to their death location if that's enabled.
+  back-to-bed:
+    - Back To Bed
+    - Enter '/bed' to teleport to your most recent respawn point.
+  bat-membranes:
+    - Bat Membranes
+    - Disable Phantoms to get membranes from Bats instead.
+  better-bone-meal:
+    - Better Bone Meal
+    - Bone Meal can now be used on small flowers, sugar cane, cactus, and leaf litter.
+  better-golden-dandelion:
+    - Better Golden Dandelion
+    - Enhances the Golden Dandelion to be more useful.
+    - Shrink adult mobs back to baby mobs by right-clicking them with a Golden Dandelion.
+    - Grow baby mobs into adult mobs by right-clicking them with a Golden Dandelion.
+    - Also works on villagers, and all zombie variants.
+  cauldron-concrete:
+    - Cauldron Concrete
+    - Right click a water cauldron with concrete powder to harden it.
+  cauldron-copper:
+    - Cauldron Copper
+    - Adds 2 new types of cauldrons.
+    - Slime Cauldron - Filled with Slime Blocks, can be used to age Copper items.
+    - Honey Cauldron - Filled with Honey Blocks, can be used to bulk wax Copper items.
+  cauldron-mud:
+    - Cauldron Mud
+    - Right click a water cauldron with dirt to turn it into mud.
+  cauldron-potions:
+    - Cauldron Potions
+    - Right click an empty cauldron with a potion to fill it.
+    - Right click the cauldron with a glass bottle to get the potion.
+    - Right click the cauldron with arrows to make tipped arrows.
+  chat-colors:
+    - Chat Colors
+    - Use Chat Colors to make your messages, signs, and items look better (Using '&' for color codes)
+  chunk-loaders:
+    - Chunk Loaders
+    - Drop a Nether Star above a Lodestone to create a chunk loader (AKA a Loadstone) which keeps the chunk it's in
+      loaded until it is broken.
+  classic-fishing-loot:
+    - Classic Fishing Loot
+    - Reverts the fishing loot back to its pre-1.16 loot table.
+  collectible-blocks:
+    - Collectible Blocks
+    - Allows you to configure blocks that can be collected in ways they normally can't be in vanilla Minecraft.
+  confetti-creepers:
+    - Confetti Creepers
+    - There is a chance each creeper will explode into confetti and do no damage to blocks.
+  coords-hud:
+    - Coords HUD
+    - Adds information to your actionbar. XYZ Coords and a 24hr clock.
+  count-mob-deaths:
+    - Count Mob Deaths
+    - Adds the ability to count the mob deaths during the time the system has started.
+  custom-nether-portals:
+    - Custom Nether Portals
+    - Ignite nether portals of any size or shape you like, or using crying obsidian in the portal frame if enabled.
+  dirt-to-grass:
+    - Dirt to Grass
+    - Convert dirt to grass by right-clicking a dirt block with seeds
+  disposal:
+    - Disposal
+    - Allows players to dispose of items.
+  double-shulker-shells:
+    - Double Shulker Shells
+    - Makes all shulkers drop 2 shells.
+  dragon-drops:
+    - Dragon Drops
+    - Makes the Ender Dragon drop a dragon egg and elytra on death.
+  durability-ping:
+    - Durability Ping
+    - Get notified when you damage an item with 10% less durability.
+    - Fully Customizable per-player with '/durabilityping config'
+  easier-axolotl-breeding:
+    - Easier Axolotl Breeding
+    - Breed axolotls using Tropical Fish instead of Buckets of Tropical Fish.
+  easier-mending:
+    - Easier Mending
+    - Shift-right-click an anvil with an item that has the Mending enchantment to repair it using your XP.
+  easier-nametags:
+    - Easier Name Tags
+    - Shift-right-click a Name Tag to open a UI to rename the name tag without an anvil.
+  elevators:
+    - Elevators
+    - Drop an ender pearl above a wool block to make it into an elevator.
+    - Jump on it to warp onto an elevator of the same color directly above.
+    - Crouch on it to warp onto one directly above.
+  fast-leaf-decay:
+    - Fast Leaf Decay
+    - Leaves Decay much faster when trees are mined in survival mode.
+  fixed-item-frames:
+    - Fixed Item Frames
+    - Shift right-click an item frame with shears to lock/unlock it
+  forever-invisible:
+    - Forever Invisible
+    - Right-click an entity with a potion of invisibility to make it permanently invisible.
+    - Right-click an invisible entity with a milk bucket to make it visible again.
+  graves:
+    - Graves
+    - When a player dies, a grave is made at their location containing all their items. Right-click the grave to receive
+      your items,
+    - and crouch to make it so only you can pick them up.
+    - 'Get a grave key to unlock any grave: `/grave key`'
+    - 'Locate your last grave (if locatable is on): `/grave locate` or `/grave`'
+    - 'NOTE: If you are using EssentialsX back command, you must have `register-back-in-listener` set to true in the
+    Essentials config.yml'
+  harder-end-progression:
+    - Harder End Progression
+    - Changes the crafting recipe for Eyes of Ender to make progression harder and slower.
+    - Has varying levels of difficulty as shown below with an option to tweak the chance
+    - that the eye will break if thrown.
+  homes:
+    - Homes
+    - Allows you to set homes ('/home set <name>') and teleport back to them ('/home <name>')
+  husk-drops-sand:
+    - Husk Drops Sand
+    - Husks drop 0-2 sand upon death (Making it a renewable resource).
+    - With Looting, the amount is up to 2 + the Looting level.
+  infested-villagers:
+    - Infested Villagers
+    - Villagers with the infested effect will transform into a zombie villager after 2-5 minutes.
+  insta-mine:
+    - Insta Mine
+    - Instantly mine certain blocks if you have a netherite tool with efficiency 5 or higher, and haste 2 or higher.
+  invisible-item-frames:
+    - Invisible Item Frames
+    - Shift right-click an item frame with shears to make it invisible
+  item-averages:
+    - Item Averages
+    - Adds a marker that tracks items flowing past it for 2 minutes, then calculates how many of each item will run
+      through per hour
+    - Do not reload/restart the server while a tracker is in the world! In this case use /itemaverage remove to remove
+      existing trackers.
+  kill-boats:
+    - Kill Boats
+    - Adds an admin command to kill all boats without passengers.
+  lapis-lock:
+    - Lapis Lock
+    - Keep Lapis Lazuli in the Enchanting Table when the gui is closed.
+  larger-phantoms:
+    - Larger Phantoms
+    - Makes the naturally spawning phantoms larger the longer you do not sleep.
+  lead-anything:
+    - Lead Anything
+    - Makes it possible to lead any mod, including the pesky villagers!
+  lectern-reset:
+    - Lectern Reset
+    - Reset a lectern's book to the first page after closing it
+  mini-blocks:
+    - Mini Blocks
+    - Adds mini blocks to the game. Craft them using the normal block in a Stonecutter.
+  more-mob-heads:
+    - More Mob Heads
+    - Adds a chance to receive a mob head upon killing it.
+    - Be sure to check the data/mob_heads.json file for more customizability!
+  music-disc-engraver:
+    - Music Disc Engraver
+    - Craft an Empty Music Disc with 8 Iron Ingots and a Diamond.
+    - Engrave a music disc with a Stonecutter.
+  nether-portal-coords:
+    - Nether Portal Coords
+    - Adds a command that calculates where a nether portal must be placed in the other dimension. Useful for syncing
+      up nether portals.
+  painting-picker:
+    - Painting Picker
+    - Use a stonecutter to choose a painting's variant.
+  peaceful-bees:
+    - Peaceful Bees
+    - Bees will not attack players, and will not be aggressive when their hive is broken, or when hit.
+  player-head-drops:
+    - Player Head Drops
+    - A player will drop their head when killed by another player. The item displays who the killer is.
+  quick-commands:
+    - Quick Commands
+    - Quickly switch game modes, reply, and more with simple commands.
+  real-time-clock:
+    - Real Time Clock
+    - Adds a command that allows you to view how long a world has been running in real time minutes and hours.
+  rotation-wrench:
+    - Rotation Wrench (Redstone/Glazed Terracotta)
+    - Adds a custom wrench in-game that allows you to rotate redstone components, & glazed terracotta when right-clicking.
+  sawmill:
+    - Sawmill
+    - Adds recipes to the Stonecutter to allow you to craft various wood items from planks, logs, wood, etc.
+  silence-mobs:
+    - Silence Mobs
+    - Adds the ability to silence mobs using a name tag. 'Silence Me'; 'Silence me'; 'silence me'; 'silence_me'; are
+      all acceptable names.
+  slime-cream:
+    - Slime Cream
+    - Convert Slime Balls to Magma Cream by right-clicking a lava cauldron
+    - Convert Magma Cream to Slime Balls by right-clicking a water cauldron
+  spawn:
+    - Spawn
+    - Enter '/spawn' to teleport to the world spawn point.
+  spawning-spheres:
+    - Spawning Spheres
+    - Allows you to view the spawnable area around a center point through the use of glowing spheres. Useful for proofing
+      farms
+  spectator-alts:
+    - Spectator Alts
+    - Allow players to add their own alt accounts as spectators
+  spectator-conduit-power:
+    - Spectator Conduit Power
+    - Easily toggle conduit power when in spectator.
+  spectator-night-vision:
+    - Spectator Night Vision
+    - Easily toggle night vision when in spectator.
+  stair-chairs:
+    - Stair Chairs
+    - Allow players to sit on chairs
+    - Right-click a stair with a saddle to make it a chair
+    - Break the stair to remove the chair and get the saddle back
+  storm-channeling:
+    - Storm Channeling
+    - Throw a channeling Trident to the skies to summon a thunderstorm.
+    - Doing this takes 150 durability from the Trident.
+    - This effect is immune to unbreaking.
+  sudoku:
+    - Sudoku
+    - Allow players to commit sudoku
+  thunder-shrine:
+    - Thunder Shrine
+    - A shrine that allows you to create a thunder storm when offered a Nether Star
+  tpa:
+    - TPA
+    - Enter '/tpa <player>' to request to teleport to another player.
+  track-raw-statistics:
+    - Track Raw Stats
+    - Adds 100+ scoreboards that track many different statistics. Especially useful for multiplayer.
+  track-statistics:
+    - Track Statistics
+    - Adds statistics that are processed before-hand. E.g. Km swam, Km flown, etc.
+  transferable-pets:
+    - Transferable Pets
+    - Right click a player with leads attached to a tamed pet to transfer ownership of the pet to that player.
+  unlock-all-recipes:
+    - Unlock All Recipes
+    - Automatically unlock all recipes as soon as you start playing.
+  unsticky-pistons:
+    - Unsticky Pistons
+    - Allow players to remove slime from pistons by right-clicking them with an axe
+    - Right-click a piston with a slimeball to make it sticky
+  unwax-signs:
+    - Unwax Signs
+    - Allow players to remove wax from waxed signs by right-clicking them with an axe while crouching/sneaking
+  villager-death-messages:
+    - Villager Death Messages
+    - Notifies the server in chat when a villager dies. Displayes Coordinates and Dimension that it died in.
+  wandering-trader-announcements:
+    - Wandering Trader Announcements
+    - Announces to nearby players when a Wandering Trader spawns in the world.
+  wandering-trades:
+    - Wandering Trades
+    - Adds Mini Blocks to the Wandering Trader's trades.
+  workstation-highlights:
+    - Workstation Highlights
+    - Allows you to find the workstation of any villager.
+  xp-management:
+    - XP Management
+    - Right-Click an enchanting table with an empty bottle to fill it with some of your XP.
+crafting-tweaks:
+  back-to-blocks:
+    - Back to Blocks
+    - Allows you to craft full blocks from stairs and slabs.
+  blackstone-cobblestone:
+    - Blackstone Cobblestone
+    - Craft all items that require Cobblestone, using Blackstone.
+  carpet-to-blocks:
+    - Carpet to Blocks
+    - Allows you to craft full blocks from carpet.
+  charcoal-to-black-dye:
+    - Charcoal to Black Dye
+    - Allows you to craft Charcoal into Black Dye.
+  cheaper-armor-trim-templates:
+    - Cheaper Armor Trims Templates
+    - Changes all Armor Trim Template recipes to be cheaper by swapping the diamonds with the material in the center,
+      and the material in the center with a diamond.
+  cheaper-resin-blocks:
+    - Cheaper Resin Blocks
+    - Allows you to craft Resin Blocks using 4 Resin Clumps instead of 9.
+  coal-to-black-dye:
+    - Coal to Black Dye
+    - Allows you to craft Coal into Black Dye.
+  copper-powered-rails:
+    - Copper Powered Rails
+    - Allows you to craft Powered Rails using Copper Ingots.
+  craftable-blackstone:
+    - Craftable Blackstone
+    - Allows you to craft Blackstone or Polished Blackstone using Basalt & Coal/Charcoal
+  craftable-calcite:
+    - Craftable Calcite
+    - Allows you to craft Calcite using 2 Diorite & 2 Bone Meal.
+  craftable-chainmail:
+    - Craftable Chainmail
+    - Allows you to craft Chainmail Armor using Chains.
+  craftable-copper-golem-statues:
+    - Craftable Copper Golem Statues
+    - Allows you to craft a copper golem with a carved pumpkin and a copper ingot.
+  craftable-coral-blocks-2x2:
+    - Craftable Coral Blocks (2x2)
+    - Allows you to craft Coral Blocks from their Coral Plant in a 2x2. Both Tubes and Fans may be used interchangeably.
+  craftable-coral-blocks-3x3:
+    - Craftable Coral Blocks (3x3)
+    - Allows you to craft Coral Blocks from their Coral Plant in a 3x3. Both Tubes and Fans may be used interchangeably.
+  craftable-enchanted-golden-apples:
+    - Craftable Enchanted Golden Apples
+    - Allows you to craft Enchanted Golden Apples.
+  craftable-gilded-blackstone:
+    - Craftable Gilded Blackstone
+    - Allows you to craft Gilded Blackstone using a Gold Ingot and Blackstone.
+  craftable-gravel:
+    - Craftable Gravel
+    - Allows you to craft Gravel from Flint.
+  craftable-horse-armor:
+    - Craftable Horse Armor
+    - Allows you to craft Horse Armor.
+  craftable-small-dripleaf:
+    - Craftable Small Dripleaf
+    - Allows you to craft Small dripleaves from a large dripleaf.
+  craftable-spore-blossoms:
+    - Craftable Spore Blossoms
+    - Allows you to craft Spore Blossoms using Lilacs, Azalea Leaves, and Honeycombs.
+  craftable-tuff:
+    - Craftable Tuff
+    - Allows you to craft Tuff using 2 Blackstone and 2 Quartz.
+  double-slabs:
+    - Double Slabs
+    - Allows you to craft 2 slabs from a single block.
+  dropper-to-dispenser:
+    - Dropper to Dispenser
+    - Allows you to convert a Dropper to a Dispenser using a Bow, or by using String and Sticks.
+  log-chests:
+    - Log Chests
+    - Allows you to craft Chests from Logs.
+  more-bark:
+    - More Bark
+    - Craft 4 Bark instead of 3.
+  more-bricks:
+    - More Bricks
+    - Craft 4 Bricks instead of 1.
+  more-copper-trapdoors:
+    - More Copper Trapdoors
+    - Craft 12 copper trapdoors instead of 2.
+  more-iron-trapdoors:
+    - More Iron Trapdoors
+    - Craft 8 iron trapdoors instead of 2.
+  more-packed-mud:
+    - More Packed Mud
+    - Craft 2 Packed Mud instead of 1.
+  more-sherds:
+    - More Sherds
+    - Craft 2 Sherds when combining a Pottery Sherd with a Brick.
+  more-stairs:
+    - More Stairs
+    - Craft 8 Stairs instead of 4.
+  more-trapdoors:
+    - More Trapdoors
+    - Craft 12 Trapdoors instead of 2.
+  powder-to-glass:
+    - Powder to Glass
+    - Smelt all colors of Concrete Powder into their respective Stained Glass color.
+  rotten-flesh-to-leather:
+    - Rotten Flesh to Leather
+    - Allows you to smelt Rotten Flesh into Leather.
+  sandstone-dyeing:
+    - Sandstone Dyeing
+    - Allows you to craft Sandstone with Red Dye to get Red Sandstone.
+  smeltable-raw-ore-blocks:
+    - Smeltable Raw Ore Blocks
+    - Smelt Raw Ore Blocks to Ore Blocks.
+  straight-to-shapeless:
+    - Straight to Shapeless
+    - Craft items such as Paper, Bread, and Shulker Boxes directly in your 2x2.
+  unpackable-ice:
+    - Unpackable Ice
+    - Allows you to break down Ice into 9 pieces. 1 Blue Ice to 9 Packed Ice to 81 Ice.
+  unpackable-nether-wart:
+    - Unpackable Nether Wart
+    - Allows you to break down Nether Wart Blocks into 9 Nether Wart.
+  unpackable-quartz-blocks:
+    - Unpackable Quartz Blocks
+    - Allows you to break quartz blocks down into 4 quartz.
+  unpackable-wool:
+    - Unpackable Wool
+    - Allows you to break down Wool into 4 String.
+  universal-dyeing:
+    - Universal Dyeing
+    - Allows you to dye any dyeable block to another color, no matter what color it is (does not include Concrete).

@@ -1,14 +1,12 @@
 package me.teakivy.teakstweaks.packs.tpa;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
-
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.entity.Player;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -95,7 +93,7 @@ public class TPAHandler {
     }
 
     private static String getString(String key) {
-        return TranslationManager.getString(LegacyConfig.getLanguage(), "tpa." + key).replace("\\<", "<");
+        return TranslationManager.getString(MainConfig.settings().serverLanguage(), "tpa." + key).replace("\\<", "<");
     }
 
     public static void expireRequest(TPARequest request) {

@@ -1,9 +1,9 @@
 package me.teakivy.teakstweaks.craftingtweaks;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import me.teakivy.teakstweaks.utils.log.Logger;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.metrics.CustomMetrics;
 import me.teakivy.teakstweaks.utils.recipe.RecipeManager;
 import me.teakivy.teakstweaks.utils.register.TTCraftingTweak;
@@ -15,7 +15,6 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.meta.ItemMeta;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,17 +37,17 @@ public abstract class AbstractCraftingTweak {
         this.craftingTweak = craftingTweak;
         this.path = craftingTweak.getKey();
         String langKey = path.replaceAll("-", "_");
-        this.name = TranslationManager.getString(LegacyConfig.getLanguage(), langKey + ".name");
+        this.name = TranslationManager.getString(MainConfig.settings().serverLanguage(), langKey + ".name");
 
         this.material = material;
-        this.description = TranslationManager.getString(LegacyConfig.getLanguage(), langKey + ".description");
+        this.description = TranslationManager.getString(MainConfig.settings().serverLanguage(), langKey + ".description");
     }
 
     /**
      * Initialize all recipes for the pack
      */
     public void init() {
-        Logger.info(Component.text(TranslationManager.getString(LegacyConfig.getLanguage(), "startup.register.crafting_tweak").replace("\\<name>", name)));
+        Logger.info(Component.text(TranslationManager.getString(MainConfig.settings().serverLanguage(), "startup.register.crafting_tweak").replace("\\<name>", name)));
         TeaksTweaks.getInstance().addCraftingTweaks(this.name);
         this.registerRecipes();
 
@@ -81,7 +80,7 @@ public abstract class AbstractCraftingTweak {
      * Register the pack
      */
     public void register() {
-        if (LegacyConfig.isCraftingTweakEnabled(path) || LegacyConfig.isDevMode()) init();
+        if (MainConfig.isCraftingTweakEnabled(path) || MainConfig.internal().devMode()) init();
     }
 
     public void unregister() {

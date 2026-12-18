@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.packs.homes.HomesConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -14,7 +16,6 @@ import me.teakivy.teakstweaks.utils.command.AbstractCommand;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTCommand;
 import org.bukkit.entity.Player;
-
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -105,7 +106,7 @@ public class HomeCommand extends AbstractCommand {
         }
 
         List<Home> homes = Homes.getHomes(player);
-        int maxHomes = getPackConfig().getInt("max-homes");
+        int maxHomes = ConfigurablePack.config(HomesConfig.class).maxHomes();
         if (maxHomes > 0 && homes.size() >= maxHomes) {
             player.sendMessage(getError("max_homes", insert("max_homes", maxHomes)));
             return;

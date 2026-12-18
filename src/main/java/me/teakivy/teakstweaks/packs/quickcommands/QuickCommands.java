@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.quickcommands;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.packs.quickcommands.base.MenuQuickCommand;
 import me.teakivy.teakstweaks.packs.quickcommands.base.TargetedQuickCommand;
 import me.teakivy.teakstweaks.packs.quickcommands.commands.EnderChestQuickCommand;
@@ -11,12 +11,11 @@ import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.MenuType;
-
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-public class QuickCommands extends BasePack {
+public class QuickCommands extends ConfigurablePack<QuickCommandsConfig> {
 
     public QuickCommands() {
         super(TTPack.QUICK_COMMANDS, Material.COMMAND_BLOCK);

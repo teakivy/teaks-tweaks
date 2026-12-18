@@ -1,5 +1,6 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -17,7 +18,6 @@ import me.teakivy.teakstweaks.utils.ErrorType;
 import me.teakivy.teakstweaks.utils.URLUtils;
 import me.teakivy.teakstweaks.utils.Wiki;
 import me.teakivy.teakstweaks.utils.command.AbstractCommand;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.customitems.ItemHandler;
 import me.teakivy.teakstweaks.utils.log.PasteManager;
 import me.teakivy.teakstweaks.utils.log.PasteUploader;
@@ -28,7 +28,6 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,7 +63,7 @@ public class TeaksTweaksCommand extends AbstractCommand {
                         .requires(perm(Permission.COMMAND_TEAKSTWEAKS_PASTE))
                         .then(Commands.argument("include logs", BoolArgumentType.bool())
                                 .executes(this::paste))
-                        .executes(ctx -> paste(ctx, LegacyConfig.getBoolean("settings.send-log-in-paste"))))
+                        .executes(ctx -> paste(ctx, MainConfig.settings().sendLogInPaste())))
                 .then(Commands.literal("give")
                         .requires(perm(Permission.COMMAND_TEAKSTWEAKS_GIVE))
                         .then(Commands.argument("targets", ArgumentTypes.players())
@@ -90,9 +89,9 @@ public class TeaksTweaksCommand extends AbstractCommand {
         components.add(getText("info.title", insert("version", getPlugin().getDescription().getVersion())));
         components.add(Component.empty());
         components.add(getText("info.author", insert("author", get("plugin.author"))));
-        components.add(getText("info.config_version", insert("config_version", LegacyConfig.getVersion())));
-        components.add(getText("info.config_generated", insert("config_generated", LegacyConfig.getCreatedVersion())));
-        if (LegacyConfig.isDevMode()) {
+        components.add(getText("info.config_version", insert("config_version", MainConfig.internal().version())));
+        components.add(getText("info.config_generated", insert("config_generated", MainConfig.internal().createdVersion())));
+        if (MainConfig.internal().devMode()) {
             components.add(getText("info.dev_mode_enabled"));
         }
         components.add(getText("info.support", insert("discord", URLUtils.clickable(URLUtils.getDiscord()))));

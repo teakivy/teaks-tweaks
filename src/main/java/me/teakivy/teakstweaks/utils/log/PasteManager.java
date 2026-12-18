@@ -1,12 +1,13 @@
 package me.teakivy.teakstweaks.utils.log;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
-
-import java.io.File;
+import me.teakivy.teakstweaks.utils.config.ConfigSchema;
+import me.teakivy.teakstweaks.utils.register.TTPack;
+import java.nio.file.Path;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -29,9 +30,9 @@ public class PasteManager {
         str.append("\n\n");
 
         str.append("Config: ").append(uploadConfig(playerName)).append("\n");
-        str.append("Config Version: ").append(LegacyConfig.getVersion()).append("\n");
-        str.append("Config Generated: ").append(LegacyConfig.getCreatedVersion()).append("\n");
-        str.append("Dev Mode: ").append(LegacyConfig.isDevMode()).append("\n");
+        str.append("Config Version: ").append(MainConfig.internal().version()).append("\n");
+        str.append("Config Generated: ").append(MainConfig.internal().createdVersion()).append("\n");
+        str.append("Dev Mode: ").append(MainConfig.internal().devMode()).append("\n");
 
         str.append("\n\n");
         String uuid = "CONSOLE";
@@ -103,9 +104,19 @@ public class PasteManager {
     }
 
     public static String getConfigFileAsString() {
-        File file = TeaksTweaks.getInstance().getDataFolder().toPath().resolve("config.yml").toFile();
+        Path folder = TeaksTweaks.getInstance().getDataFolder().toPath();
+        StringBuilder content = new StringBuilder();
         try {
-            return new String(Files.readAllBytes(file.toPath()));
+            content.append("# config.yml\n").append(Files.readString(folder.resolve("config.yml")));
+            for (TTPack pack : TTPack.values()) {
+                if (pack.getConfigType() == null) continue;
+                String path = ConfigSchema.of(pack.getConfigType()).file();
+                content.append("\n\n# ").append(path).append("\n");
+                Path file = folder.resolve(path);
+                if (Files.exists(file)) content.append(Files.readString(file));
+                else content.append("# File not found");
+            }
+            return content.toString();
         } catch (IOException e) {
             e.printStackTrace();
             return "ERROR";

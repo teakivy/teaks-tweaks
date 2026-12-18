@@ -1,7 +1,8 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.packs.coordshud.CoordsHudConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
-
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -15,7 +16,6 @@ import me.teakivy.teakstweaks.utils.register.TTCommand;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-
 import java.util.List;
 
 public class CoordsHudCommand extends AbstractCommand {
@@ -27,7 +27,7 @@ public class CoordsHudCommand extends AbstractCommand {
     @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {
         return Commands.literal("coordshud")
-                .requires(sender -> sender.getSender().hasPermission(Permission.COMMAND_COORDSHUD.getPermission()) && !getPackConfig().getBoolean("force-enable"))
+                .requires(sender -> sender.getSender().hasPermission(Permission.COMMAND_COORDSHUD.getPermission()) && !ConfigurablePack.config(CoordsHudConfig.class).forceEnable())
                 .executes(playerOnly(this::coordshud))
                 .build();
     }

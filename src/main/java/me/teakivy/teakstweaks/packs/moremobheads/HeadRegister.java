@@ -1,12 +1,13 @@
 package me.teakivy.teakstweaks.packs.moremobheads;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.packs.moremobheads.abstractions.BasicMobHead;
 import me.teakivy.teakstweaks.packs.moremobheads.abstractions.MaterialMobHead;
 import me.teakivy.teakstweaks.packs.moremobheads.mobs.advanced.*;
 import me.teakivy.teakstweaks.packs.moremobheads.mobs.special.ChargedCreeperHead;
 import me.teakivy.teakstweaks.packs.moremobheads.mobs.special.CreakingHead;
 import me.teakivy.teakstweaks.packs.moremobheads.mobs.special.WitherHead;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
@@ -14,7 +15,7 @@ import org.bukkit.entity.EntityType;
 public class HeadRegister {
 
     public static void registerAll() {
-        if (LegacyConfig.getBoolean("packs.more-mob-heads.use-base-heads") || LegacyConfig.isDevMode()) registerMaterialHeads();
+        if (ConfigurablePack.config(MoreMobHeadsConfig.class).useBaseHeads() || MainConfig.internal().devMode()) registerMaterialHeads();
         registerBasicHeads();
         registerAdvancedHeads();
         registerSpecialHeads();

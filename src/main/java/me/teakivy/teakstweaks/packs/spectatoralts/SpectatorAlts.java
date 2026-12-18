@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.spectatoralts;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.JsonManager;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Bukkit;
@@ -12,10 +12,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerGameModeChangeEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
-
 import java.util.*;
 
-public class SpectatorAlts extends BasePack {
+public class SpectatorAlts extends ConfigurablePack<SpectatorAltsConfig> {
 
     private static HashMap<UUID, UUID> alts;
 
@@ -42,7 +41,7 @@ public class SpectatorAlts extends BasePack {
             }
         }
         for (Player player : Bukkit.getOnlinePlayers()) {
-            if (getConfig().getBoolean("force-gamemode") && isAlt(player.getUniqueId())) player.setGameMode(getGameMode());
+            if (config().forceGamemode() && isAlt(player.getUniqueId())) player.setGameMode(getGameMode());
         }
     }
 
@@ -116,7 +115,7 @@ public class SpectatorAlts extends BasePack {
     @EventHandler
     public void onGameModeChange(PlayerGameModeChangeEvent event) {
         Player player = event.getPlayer();
-        if (!getConfig().getBoolean("force-gamemode")) return;
+        if (!config().forceGamemode()) return;
         if (!alts.containsKey(player.getUniqueId())) return;
 
         if (event.getNewGameMode() != getGameMode()) {
@@ -127,7 +126,7 @@ public class SpectatorAlts extends BasePack {
     @EventHandler
     public void onTeleport(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
-        if (getConfig().getBoolean("allow-player-teleport")) return;
+        if (config().allowPlayerTeleport()) return;
         if (!alts.containsKey(player.getUniqueId())) return;
 
         for (Entity entity : event.getTo().getWorld().getNearbyEntities(event.getTo(), 10, 10, 10)) {
@@ -141,7 +140,7 @@ public class SpectatorAlts extends BasePack {
     }
 
     protected GameMode getGameMode() {
-        return switch (Objects.requireNonNull(getConfig().getString("gamemode"))) {
+        return switch (Objects.requireNonNull(config().gamemode())) {
             case "survival" -> GameMode.SURVIVAL;
             case "creative" -> GameMode.CREATIVE;
             case "adventure" -> GameMode.ADVENTURE;

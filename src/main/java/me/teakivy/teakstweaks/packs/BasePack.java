@@ -1,10 +1,12 @@
 package me.teakivy.teakstweaks.packs;
 
 import me.teakivy.teakstweaks.TeaksTweaks;
+import me.teakivy.teakstweaks.utils.config.ConfigManager;
 import me.teakivy.teakstweaks.utils.customitems.CustomItem;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import me.teakivy.teakstweaks.utils.log.Logger;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
+import me.teakivy.teakstweaks.utils.config.ConfigSerializer;
 import me.teakivy.teakstweaks.utils.metrics.CustomMetrics;
 import me.teakivy.teakstweaks.utils.recipe.RecipeManager;
 import me.teakivy.teakstweaks.utils.register.TTPack;
@@ -16,14 +18,12 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.text.minimessage.translation.Argument;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.intellij.lang.annotations.Subst;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
@@ -59,9 +59,9 @@ public class BasePack implements Listener {
 		this.pack = pack;
 		this.path = pack.getKey();
 		this.translatableKey = this.path.replaceAll("-", "_");
-        this.name = TranslationManager.getString(LegacyConfig.getLanguage(), this.translatableKey + ".name");
+        this.name = TranslationManager.getString(MainConfig.settings().serverLanguage(), this.translatableKey + ".name");
 
-		String[] description = TranslationManager.getString(LegacyConfig.getLanguage(), this.translatableKey + ".description").split("<newline>");
+		String[] description = TranslationManager.getString(MainConfig.settings().serverLanguage(), this.translatableKey + ".description").split("<newline>");
 
 		item = new ItemStack(material);
 
@@ -80,21 +80,18 @@ public class BasePack implements Listener {
 		}
 		if (!lore.isEmpty()) lore.removeLast();
 
-		if (getConfig().getKeys(false).size() > 1) {
-			lore.add(" ");
-			lore.add("<gold>Config");
-		}
-
-		for (String key : getConfig().getKeys(false)) {
-			if (key.equals("enabled")) continue;
-			if (getConfig().get(key).toString().startsWith("MemorySection")) continue;
-			if (getConfig().isList(key) && getConfig().getList(key).size() > 3) {
-				lore.add("  <gray>" + transformKey(key) + ": <reset><gold><italic>[" + getConfig().getList(key).size() + " Items]");
-				continue;
-			}
-
-			lore.add("  <gray>" + transformKey(key) + ": <reset><gold>" + getConfig().get(key));
-		}
+        if (pack.getConfigType() != null) {
+            lore.add(" ");
+            lore.add("<gold>Config");
+            Record settings = ConfigManager.get(pack.getConfigType()).get();
+            ConfigSerializer.visibleValues(settings).forEach((key, value) -> {
+                if (value instanceof List<?> list && list.size() > 3) {
+                    lore.add("  <gray>" + transformKey(key) + ": <reset><gold><italic>[" + list.size() + " Items]");
+                } else {
+                    lore.add("  <gray>" + transformKey(key) + ": <reset><gold>" + value);
+                }
+            });
+        }
 
 		List<Component> loreComponents = new ArrayList<>();
 		for (String line : lore) {
@@ -125,7 +122,7 @@ public class BasePack implements Listener {
 		}
 
 		getPlugin().addPack(name);
-		Logger.info(Component.text(TranslationManager.getString(LegacyConfig.getLanguage(), "startup.register.pack").replace("\\<name>", name)));
+		Logger.info(Component.text(TranslationManager.getString(MainConfig.settings().serverLanguage(), "startup.register.pack").replace("\\<name>", name)));
 
 		CustomMetrics.addPackEnabled(name);
             onEnable();
@@ -280,13 +277,6 @@ public class BasePack implements Listener {
 		return path;
 	}
 
-	/**
-	 * Get the config section for the pack
-	 * @return config.packs.[pack]
-	 */
-	public ConfigurationSection getConfig() {
-		return LegacyConfig.getPackConfig(path);
-	}
 
 	/**
 	 * Register a recipe
@@ -323,7 +313,7 @@ public class BasePack implements Listener {
 	 * @return Translated & colored string
 	 */
 	protected String getString(String key) {
-		return TranslationManager.getString(LegacyConfig.getLanguage(), translatableKey + "." + key);
+		return TranslationManager.getString(MainConfig.settings().serverLanguage(), translatableKey + "." + key);
 	}
 
 	protected Component getText(String key, ComponentLike... resolvers) {

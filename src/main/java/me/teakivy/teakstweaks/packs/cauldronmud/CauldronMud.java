@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.packs.cauldronmud;
 
 import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Bukkit;
@@ -12,7 +12,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
-public class CauldronMud extends BasePack {
+public class CauldronMud extends ConfigurablePack<CauldronMudConfig> {
 
     public CauldronMud() {
         super (TTPack.CAULDRON_MUD, Material.CAULDRON);
@@ -29,14 +29,14 @@ public class CauldronMud extends BasePack {
         if (event.getItem().getType() != Material.DIRT) return;
 
         Levelled levelled = (Levelled) event.getClickedBlock().getBlockData();
-        if (levelled.getLevel() == 1 && getConfig().getBoolean("drops-water-level")) {
+        if (levelled.getLevel() == 1 && config().dropsWaterLevel()) {
             event.getClickedBlock().setType(Material.BARRIER);
             finishLater(() -> event.getClickedBlock().setType(Material.CAULDRON), 1L);
         }
 
         event.setCancelled(true);
 
-        if (event.getClickedBlock().getType() == Material.WATER_CAULDRON && getConfig().getBoolean("drops-water-level")) {
+        if (event.getClickedBlock().getType() == Material.WATER_CAULDRON && config().dropsWaterLevel()) {
             levelled.setLevel(levelled.getLevel() - 1);
         }
 

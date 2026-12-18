@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.packs.quickcommands.commands;
 
+import me.teakivy.teakstweaks.packs.quickcommands.QuickCommandsConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -15,7 +17,6 @@ import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.minimessage.translation.Argument;
 import org.bukkit.entity.Player;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
@@ -36,7 +37,7 @@ public class ReplyQuickCommand {
         }
 
         @Override
-        protected boolean isCommandEnabled() { return getPackConfig().getBoolean("reply"); }
+        protected boolean isCommandEnabled() { return ConfigurablePack.config(QuickCommandsConfig.class).reply(); }
 
         @Override
         public LiteralCommandNode<CommandSourceStack> getCommand() {
@@ -74,7 +75,7 @@ public class ReplyQuickCommand {
         }
 
         @Override
-        protected boolean isCommandEnabled() { return getPackConfig().getBoolean("reply"); }
+        protected boolean isCommandEnabled() { return ConfigurablePack.config(QuickCommandsConfig.class).reply(); }
 
         @Override
         public LiteralCommandNode<CommandSourceStack> getCommand() {

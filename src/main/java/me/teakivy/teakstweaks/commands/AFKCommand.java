@@ -6,6 +6,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import me.teakivy.teakstweaks.packs.afkdisplay.AFKDisplay;
+import me.teakivy.teakstweaks.packs.afkdisplay.AFKDisplayConfig;
 import me.teakivy.teakstweaks.utils.command.AbstractCommand;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTCommand;
@@ -20,7 +21,7 @@ public class AFKCommand extends AbstractCommand {
     @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {
         return Commands.literal("afk")
-                .requires(sender -> sender.getSender().hasPermission(Permission.COMMAND_AFK.getPermission()) && getPackConfig().getBoolean("allow-afk-command"))
+                .requires(sender -> sender.getSender().hasPermission(Permission.COMMAND_AFK.getPermission()) && AFKDisplay.config(AFKDisplayConfig.class).allowAFKCommand())
                 .executes(this::afk)
                 .then(Commands.literal("uninstall")
                         .requires(perm(Permission.COMMAND_AFK_UNINSTALL))

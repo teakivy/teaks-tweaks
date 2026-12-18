@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.packs.quickcommands.base;
 
+import me.teakivy.teakstweaks.packs.quickcommands.QuickCommandsConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -10,7 +12,6 @@ import me.teakivy.teakstweaks.utils.command.AbstractCommand;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.entity.Player;
-
 import java.util.function.Consumer;
 
 public class TargetedQuickCommand extends AbstractCommand {
@@ -27,7 +28,7 @@ public class TargetedQuickCommand extends AbstractCommand {
     }
 
     @Override
-    protected boolean isCommandEnabled() { return getPackConfig().getBoolean(commandName.matches("gms|gmc|gma|gmsp") ? "gamemode" : commandName); }
+    protected boolean isCommandEnabled() { return ConfigurablePack.config(QuickCommandsConfig.class).isEnabled(commandName); }
 
     @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {

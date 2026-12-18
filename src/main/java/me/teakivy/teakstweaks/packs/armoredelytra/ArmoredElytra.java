@@ -1,11 +1,11 @@
 package me.teakivy.teakstweaks.packs.armoredelytra;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import io.papermc.paper.datacomponent.DataComponentTypes;
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.Base64Serializer;
 import me.teakivy.teakstweaks.utils.ItemSerializer;
 import me.teakivy.teakstweaks.utils.Key;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
@@ -28,11 +28,10 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
-
 import java.io.IOException;
 import java.util.HashMap;
 
-public class ArmoredElytra extends BasePack {
+public class ArmoredElytra extends ConfigurablePack<ArmoredElytraConfig> {
 
     public ArmoredElytra() {
         super(TTPack.ARMORED_ELYTRA, Material.ELYTRA);
@@ -170,7 +169,7 @@ public class ArmoredElytra extends BasePack {
 
         HashMap<Enchantment, Integer> enchantmentStorage = new HashMap<>();
 
-        Component name = MiniMessage.miniMessage().deserialize(TranslationManager.getString(LegacyConfig.getLanguage(), "armored_elytra.item_name"));
+        Component name = MiniMessage.miniMessage().deserialize(TranslationManager.getString(MainConfig.settings().serverLanguage(), "armored_elytra.item_name"));
         if (chestplate.hasItemMeta()) {
             if (chestplate.getItemMeta().hasDisplayName()) {
                 name = chestplate.getItemMeta().displayName();
@@ -314,7 +313,7 @@ public class ArmoredElytra extends BasePack {
         int maxElytraDurability = getMaxDurability(elytra);
         int maxChestplateDurability = getMaxDurability(chestplate);
 
-        boolean useChestplateDurability = getConfig().getBoolean("use-chestplate-durability", false);
+        boolean useChestplateDurability = config().useChestplateDurability();
         int maxDurability = useChestplateDurability ? maxChestplateDurability : maxElytraDurability;
 
         int elytraDamage = elytra.getDataOrDefault(DataComponentTypes.DAMAGE, 0);

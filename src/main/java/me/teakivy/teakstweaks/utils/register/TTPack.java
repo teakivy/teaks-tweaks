@@ -1,6 +1,7 @@
 package me.teakivy.teakstweaks.utils.register;
 
 import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.packs.afkdisplay.AFKDisplay;
 import me.teakivy.teakstweaks.packs.alwaysactivebeacons.AlwaysActiveBeacons;
 import me.teakivy.teakstweaks.packs.anticreepergrief.AntiCreeperGrief;
@@ -83,11 +84,10 @@ import me.teakivy.teakstweaks.packs.wanderingtraderannouncements.WanderingTrader
 import me.teakivy.teakstweaks.packs.wanderingtrades.WanderingTrades;
 import me.teakivy.teakstweaks.packs.workstationhighlights.WorkstationHighlights;
 import me.teakivy.teakstweaks.packs.xpmanagement.XPManagement;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
-import org.bukkit.configuration.ConfigurationSection;
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import org.bukkit.inventory.ItemStack;
-
 import java.lang.reflect.Constructor;
+import java.lang.reflect.ParameterizedType;
 
 public enum TTPack {
     AFK_DISPLAY("afk-display", AFKDisplay.class),
@@ -192,6 +192,24 @@ public enum TTPack {
         }
     }
 
+    public Class<? extends Record> getConfigType() {
+        if (!ConfigurablePack.class.isAssignableFrom(clazz)) {
+            return null;
+        }
+
+        if (clazz.getGenericSuperclass() instanceof ParameterizedType type
+                && type.getRawType() == ConfigurablePack.class
+                && type.getActualTypeArguments()[0] instanceof Class<?> configType
+                && configType.isRecord()) {
+
+            return configType.asSubclass(Record.class);
+        }
+
+        throw new IllegalStateException(
+                "Unable to determine config type for " + key
+        );
+    }
+
     public String getKey() {
         return key;
     }
@@ -209,10 +227,6 @@ public enum TTPack {
         return null;
     }
 
-    public ConfigurationSection getConfig() {
-        return LegacyConfig.getPackConfig(key);
-    }
-
     public void register() {
         if (isRegistered() || !isEnabled()) return;
 
@@ -220,7 +234,7 @@ public enum TTPack {
     }
 
     public boolean isEnabled() {
-        return getConfig().getBoolean("enabled", false) || LegacyConfig.isDevMode();
+        return MainConfig.isPackEnabled(key) || MainConfig.internal().devMode();
     }
 
     public ItemStack getItem() {

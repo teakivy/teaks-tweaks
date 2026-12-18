@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.elevators;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.*;
@@ -15,14 +15,12 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-
 import com.destroystokyo.paper.event.player.PlayerJumpEvent;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.UUID;
 
-public class Elevators extends BasePack {
+public class Elevators extends ConfigurablePack<ElevatorsConfig> {
     private static final HashMap<UUID, Long> cooldown = new HashMap<>();
     private final HashSet<Material> elevatorBlocks;
     private Material activatorMaterial;
@@ -30,8 +28,8 @@ public class Elevators extends BasePack {
     public Elevators() {
         super(TTPack.ELEVATORS, Material.ENDER_PEARL);
         elevatorBlocks = new HashSet<>();
-        this.activatorMaterial = Material.matchMaterial(getConfig().getString("activator"));
-        for (String block : getConfig().getStringList("elevator-blocks")) {
+        this.activatorMaterial = Material.matchMaterial(config().activator());
+        for (String block : config().elevatorBlocks()) {
             Material item = Material.matchMaterial(block);
             if (item != null && item.isBlock()) {
                 elevatorBlocks.add(item);
@@ -97,7 +95,7 @@ public class Elevators extends BasePack {
         player.teleportAsync(new Location(player.getWorld(), player.getLocation().getX(), elevatorSpot.getY() + 1, player.getLocation().getZ(), player.getLocation().getYaw(), player.getLocation().getPitch()));
         player.getWorld().spawnParticle(Particle.PORTAL, player.getLocation().add(0, 1, 0), 20, -.5, -.5, -.5, 4);
 
-        if (!getConfig().getBoolean("play-sound")) return;
+        if (!config().playSound()) return;
         player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1, 1);
     }
 
@@ -118,7 +116,7 @@ public class Elevators extends BasePack {
             player.teleportAsync(new Location(loc.getWorld(), loc.getX(), elevatorSpot.getY() + 1, loc.getZ(), loc.getYaw(), loc.getPitch()));
             player.getWorld().spawnParticle(Particle.PORTAL, player.getLocation().add(0, 1, 0), 20, -.5, -.5, -.5, 4);
 
-            if (!getConfig().getBoolean("play-sound")) return;
+            if (!config().playSound()) return;
             player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1, 1);
             setCooldown(player);
         }, 1L);
@@ -166,7 +164,7 @@ public class Elevators extends BasePack {
     }
 
     private boolean checkBlock(Block b1, Block b2) {
-        if (getConfig().getBoolean("require-same-type") && b2.getType() != b1.getType()) return false;
+        if (config().requireSameType() && b2.getType() != b1.getType()) return false;
         if (b2.getY() == b1.getY()) return false;
 
         return isElevator(b2);

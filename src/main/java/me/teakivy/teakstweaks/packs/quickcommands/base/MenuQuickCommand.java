@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.packs.quickcommands.base;
 
+import me.teakivy.teakstweaks.packs.quickcommands.QuickCommandsConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -10,7 +12,6 @@ import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.MenuType;
-
 import java.util.List;
 
 public class MenuQuickCommand extends AbstractCommand {
@@ -30,7 +31,7 @@ public class MenuQuickCommand extends AbstractCommand {
     }
 
     @Override
-    protected boolean isCommandEnabled() { return getPackConfig().getBoolean(commandName); }
+    protected boolean isCommandEnabled() { return ConfigurablePack.config(QuickCommandsConfig.class).isEnabled(commandName); }
 
     @Override
     public LiteralCommandNode<CommandSourceStack> getCommand() {

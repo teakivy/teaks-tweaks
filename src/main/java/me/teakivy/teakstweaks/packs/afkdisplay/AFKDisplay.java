@@ -1,8 +1,7 @@
 package me.teakivy.teakstweaks.packs.afkdisplay;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.log.Logger;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -20,7 +19,7 @@ import org.bukkit.scoreboard.Team;
 import java.util.HashMap;
 import java.util.UUID;
 
-public class AFKDisplay extends BasePack {
+public class AFKDisplay extends ConfigurablePack<AFKDisplayConfig> {
 
     public AFKDisplay() {
         super(TTPack.AFK_DISPLAY, Material.BELL);
@@ -43,11 +42,11 @@ public class AFKDisplay extends BasePack {
     public void register() {
         registerTeam();
 
-        afkMinutes = getConfig().getInt("afk-after");
-        kickAfter = getConfig().getInt("kick-after");
+        afkMinutes = config().afkAfter();
+        kickAfter = config().kickAfter();
 
-        if (getConfig().getBoolean("display-badge")) {
-            afkTeam.prefix(newText(getConfig().getString("badge")));
+        if (config().displayBadge()) {
+            afkTeam.prefix(newText(config().badge()));
         } else {
             afkTeam.prefix(Component.text(""));
         }
@@ -76,13 +75,13 @@ public class AFKDisplay extends BasePack {
                 } else {
                     if (player != null) {
                         if (kickAfter == 0) {
-                            player.kick(newText(getConfig().getString("kick-message")));
+                            player.kick(newText(config().kickMessage()));
                             AFKKickEvent afkKickEvent = new AFKKickEvent(player);
                             Bukkit.getPluginManager().callEvent(afkKickEvent);
                         }
                         if (kickAfter > 0) {
                             if (lastMove.get(uuid) + (afkMinutes * 60 * 1000) + (kickAfter * 60 * 1000) < System.currentTimeMillis()) {
-                                player.kick(newText(getConfig().getString("kick-message")));
+                                player.kick(newText(config().kickMessage()));
                                 AFKKickEvent afkKickEvent = new AFKKickEvent(player);
                                 Bukkit.getPluginManager().callEvent(afkKickEvent);
                             }
@@ -97,7 +96,7 @@ public class AFKDisplay extends BasePack {
         Scoreboard sb = Bukkit.getScoreboardManager().getMainScoreboard();
         afkTeam = sb.getTeam("AFK");
         if (afkTeam == null) afkTeam = sb.registerNewTeam("AFK");
-        String color = LegacyConfig.getString("packs.afk-display.name-color");
+        String color = config(AFKDisplayConfig.class).nameColor();
         afkTeam.setColor(color == null || color.equals("none") ? ChatColor.RESET : getColor(color));
     }
 
@@ -183,32 +182,33 @@ public class AFKDisplay extends BasePack {
     }
 
     public static void displayAFKMessage(Player player, Boolean isAFK) {
+        AFKDisplayConfig config = config(AFKDisplayConfig.class);
         if (isAFK) {
-            if (LegacyConfig.getBoolean("packs.afk-display.message.display-to-self")) {
+            if (config.message().displayToSelf()) {
                 player.sendMessage(Component.translatable("afk_display.self_now_afk"));
             }
-            if (LegacyConfig.getBoolean("packs.afk-display.message.display-to-everyone")) {
+            if (config.message().displayToEveryone()) {
                 for (Player player1 : Bukkit.getOnlinePlayers()) {
                     if (player1.getUniqueId() != player.getUniqueId()) {
                         player1.sendMessage(Component.translatable("afk_display.other_now_afk", insert("player", player.getName())));
                     }
                 }
             }
-            if (LegacyConfig.getBoolean("packs.afk-display.message.display-to-console")) {
+            if (config.message().displayToConsole()) {
                 Logger.info(Component.translatable("afk_display.other_now_afk", insert("player", player.getName())));
             }
         } else {
-            if (LegacyConfig.getBoolean("packs.afk-display.message.display-to-self")) {
+            if (config.message().displayToSelf()) {
                 player.sendMessage(Component.translatable("afk_display.self_not_afk"));
             }
-            if (LegacyConfig.getBoolean("packs.afk-display.message.display-to-everyone")) {
+            if (config.message().displayToEveryone()) {
                 for (Player player1 : Bukkit.getOnlinePlayers()) {
                     if (player1.getUniqueId() != player.getUniqueId()) {
                         player1.sendMessage(Component.translatable("afk_display.other_not_afk", insert("player", player.getName())));
                     }
                 }
             }
-            if (LegacyConfig.getBoolean("packs.afk-display.message.display-to-console")) {
+            if (config.message().displayToConsole()) {
                 Logger.info(Component.translatable("afk_display.other_not_afk", insert("player", player.getName())));
             }
         }

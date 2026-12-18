@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.spectatornightvision;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -11,7 +11,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-public class SpectatorNightVision extends BasePack {
+public class SpectatorNightVision extends ConfigurablePack<SpectatorNightVisionConfig> {
 
     public SpectatorNightVision() {
         super(TTPack.SPECTATOR_NIGHT_VISION, Material.ENDER_EYE);
@@ -49,7 +49,7 @@ public class SpectatorNightVision extends BasePack {
     }
 
     private void applySetting(Player player) {
-        if (getConfig().getBoolean("auto-enable") && player.getGameMode() == GameMode.SPECTATOR) enableEffect(player);
+        if (config().autoEnable() && player.getGameMode() == GameMode.SPECTATOR) enableEffect(player);
         else disableEffect(player);
     }
 

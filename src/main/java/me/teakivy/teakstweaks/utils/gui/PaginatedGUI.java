@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.utils.gui;
 
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -11,7 +11,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
@@ -79,12 +78,12 @@ public class PaginatedGUI {
         // Add navigation buttons
         ItemStack nextButton = new ItemStack(Material.ARROW);
         ItemMeta nextMeta = nextButton.getItemMeta();
-        nextMeta.displayName(mm.deserialize(TranslationManager.getString(LegacyConfig.getLanguage(), "mechanics.gui.next_page")).decoration(TextDecoration.ITALIC, false));
+        nextMeta.displayName(mm.deserialize(TranslationManager.getString(MainConfig.settings().serverLanguage(), "mechanics.gui.next_page")).decoration(TextDecoration.ITALIC, false));
         nextButton.setItemMeta(nextMeta);
 
         ItemStack prevButton = new ItemStack(Material.ARROW);
         ItemMeta prevMeta = prevButton.getItemMeta();
-        prevMeta.displayName(mm.deserialize(TranslationManager.getString(LegacyConfig.getLanguage(), "mechanics.gui.previous_page")).decoration(TextDecoration.ITALIC, false));
+        prevMeta.displayName(mm.deserialize(TranslationManager.getString(MainConfig.settings().serverLanguage(), "mechanics.gui.previous_page")).decoration(TextDecoration.ITALIC, false));
         prevButton.setItemMeta(prevMeta);
 
         if (page < items.size() / 45) inv.setItem(53, nextButton);

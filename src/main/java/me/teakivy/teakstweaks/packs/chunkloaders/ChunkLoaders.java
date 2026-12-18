@@ -1,7 +1,6 @@
 package me.teakivy.teakstweaks.packs.chunkloaders;
 
-import me.teakivy.teakstweaks.packs.BasePack;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Material;
@@ -22,7 +21,7 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class ChunkLoaders extends BasePack {
+public class ChunkLoaders extends ConfigurablePack<ChunkLoadersConfig> {
 
     private final Set<Loader> loaders = new HashSet<>();
     private final Set<Chunk> tickets = new HashSet<>();
@@ -126,7 +125,7 @@ public class ChunkLoaders extends BasePack {
         if (!Permission.CHUNK_LOADERS.check(event.getPlayer())) return;
 
         Item item = event.getItemDrop();
-        if (!item.getItemStack().getType().toString().equalsIgnoreCase(getConfig().getString("cost"))) return;
+        if (!item.getItemStack().getType().toString().equalsIgnoreCase(config().cost())) return;
 
         runTaskTimer(new BukkitRunnable() {
             @Override
@@ -158,7 +157,7 @@ public class ChunkLoaders extends BasePack {
                     throw failure;
                 }
 
-                if (LegacyConfig.getBoolean("packs.chunk-loaders.show-particles")) {
+                if (ConfigurablePack.config(ChunkLoadersConfig.class).showParticles()) {
                     marker.getWorld().spawnParticle(Particle.FLAME, item.getLocation(), 100, 0, 0, 0, .5);
                 }
 

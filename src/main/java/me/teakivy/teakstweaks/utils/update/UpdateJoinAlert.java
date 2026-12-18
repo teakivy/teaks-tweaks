@@ -1,8 +1,8 @@
 package me.teakivy.teakstweaks.utils.update;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import com.destroystokyo.paper.ClientOption;
 import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.lang.TranslationManager;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -23,7 +23,7 @@ public class UpdateJoinAlert implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         if (!Permission.MANAGE.check(player)) return;
-        if (!LegacyConfig.getBoolean("settings.alert-on-new-version")) return;
+        if (!MainConfig.settings().alertOnNewVersion()) return;
 
         Bukkit.getScheduler().runTaskAsynchronously(TeaksTweaks.getInstance(), () -> {
             if (!UpdateChecker.hasUpdate()) return;
@@ -31,7 +31,7 @@ public class UpdateJoinAlert implements Listener {
             if (latestVersion == null) return;
             
             Bukkit.getScheduler().runTask(TeaksTweaks.getInstance(), () -> {
-                if (!player.isOnline() || LegacyConfig.getBoolean("settings.disable-update-checker") || !LegacyConfig.getBoolean("settings.alert-on-new-version")) return;
+                if (!player.isOnline() || MainConfig.settings().disableUpdateChecker() || !MainConfig.settings().alertOnNewVersion()) return;
                 String message = TranslationManager.getString(player.getClientOption(ClientOption.LOCALE), "startup.update.join_alert");
                 message = "<hover:show_text:\"" + TranslationManager.getString(player.getClientOption(ClientOption.LOCALE), "startup.update.join_alert.hover") + "\">" + message;
                 message = "<click:open_url:\"" + latestVersion.getUrl() + "\">" + message;

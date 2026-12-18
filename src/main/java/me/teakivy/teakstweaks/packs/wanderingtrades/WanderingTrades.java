@@ -1,15 +1,15 @@
 package me.teakivy.teakstweaks.packs.wanderingtrades;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
+import me.teakivy.teakstweaks.packs.wanderingtraderannouncements.WanderingTraderAnnouncementsConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.UUIDUtils;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.WanderingTrader;
@@ -17,7 +17,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntitySpawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -26,27 +25,27 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
-public class WanderingTrades extends BasePack {
+public class WanderingTrades extends ConfigurablePack<WanderingTradesConfig> {
 
     private final HashSet<String> playerNames;
 
     public WanderingTrades() {
         super(TTPack.WANDERING_TRADES, Material.LEAD);
-        playerNames = new HashSet<String>(getConfig().getStringList("player-heads.players"));
+        playerNames = new HashSet<String>(config().playerHeads().players());
     }
 
     @EventHandler
     public void traderSpawn(EntitySpawnEvent event) {
         if (event.getEntityType() == EntityType.WANDERING_TRADER) {
             Location location = event.getLocation().clone();
-            if (LegacyConfig.isPackEnabled("wandering-trader-announcements")) {
+            if (MainConfig.isPackEnabled("wandering-trader-announcements")) {
                 runAnnouncement(location);
             }
 
             if (location.getWorld() == null) return;
             List<MerchantRecipe> recipes = new ArrayList<>();
 
-            if (getConfig().getBoolean("player-heads.has-player-heads")) {
+            if (config().playerHeads().hasPlayerHeads()) {
                 // Head Trade CompletableFuture
                 getHeadTrades().thenAccept((recipes1) -> {
                     // Required to run on main thread
@@ -71,8 +70,8 @@ public class WanderingTrades extends BasePack {
     }
 
     private void runAnnouncement(Location location) {
-        ConfigurationSection config = LegacyConfig.getPackConfig("wandering-trader-announcements");
-        int radius = config.getInt("radius");
+        WanderingTraderAnnouncementsConfig config = ConfigurablePack.config(WanderingTraderAnnouncementsConfig.class);
+        int radius = config.radius();
         if (radius < 0) {
             for (Player player : Bukkit.getOnlinePlayers()) {
                 player.sendMessage(Component.translatable("wandering_trader_announcements.announcement_all"));
@@ -89,7 +88,7 @@ public class WanderingTrades extends BasePack {
 
     private CompletableFuture<List<MerchantRecipe>> getHeadTrades() {
         return CompletableFuture.supplyAsync(() -> {
-            if (getConfig().getBoolean("player-heads.read-from-whitelist")) {
+            if (config().playerHeads().readFromWhitelist()) {
                 playerNames.clear();
                 for (OfflinePlayer pl : Bukkit.getWhitelistedPlayers()) {
                     playerNames.add(pl.getName());
@@ -102,7 +101,7 @@ public class WanderingTrades extends BasePack {
             Set<String> headNames = new HashSet<>();
             Random rand = new Random();
 
-            if (LegacyConfig.isDevMode()) {
+            if (MainConfig.internal().devMode()) {
                 // In dev mode, create a recipe for each player
                 for (String player : playerNames) {
                     futures.add(newHeadRecipe(player)
@@ -113,7 +112,7 @@ public class WanderingTrades extends BasePack {
                 }
             } else {
                 // Limit the number of trades based on config
-                int amount = getConfig().getInt("player-heads.amount-of-trades");
+                int amount = config().playerHeads().amountOfTrades();
                 int attempts = amount + 25;
 
                 List<String> playerList = new ArrayList<>(playerNames);
@@ -158,7 +157,7 @@ public class WanderingTrades extends BasePack {
     private CompletableFuture<MerchantRecipe> newHeadRecipe(String playerName) {
         return UUIDUtils.getPlayerHead(playerName).thenApply(playerHead -> {
             try {
-                MerchantRecipe recipe = new MerchantRecipe(playerHead, getConfig().getInt("player-heads.per-trade"));
+                MerchantRecipe recipe = new MerchantRecipe(playerHead, config().playerHeads().perTrade());
                 recipe.addIngredient(new ItemStack(Material.EMERALD, 1));
                 return recipe;
             } catch (Exception e) {

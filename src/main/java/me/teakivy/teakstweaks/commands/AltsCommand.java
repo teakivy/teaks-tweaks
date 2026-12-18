@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.packs.spectatoralts.SpectatorAltsConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -14,7 +16,6 @@ import me.teakivy.teakstweaks.utils.register.TTCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
-
 import java.util.List;
 import java.util.UUID;
 
@@ -176,8 +177,8 @@ public class AltsCommand extends AbstractCommand {
 
     public boolean canAddAlt(Player player) {
         if (player.isOp()) return true;
-        if (getPackConfig().getInt("max-alts") == -1) return true;
-        return SpectatorAlts.getAlts(player.getUniqueId()).size() < getPackConfig().getInt("max-alts");
+        if (ConfigurablePack.config(SpectatorAltsConfig.class).maxAlts() == -1) return true;
+        return SpectatorAlts.getAlts(player.getUniqueId()).size() < ConfigurablePack.config(SpectatorAltsConfig.class).maxAlts();
     }
 
     private UUID getUUID(String name) {

@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.packs.largerphantoms;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import me.teakivy.teakstweaks.packs.BasePack;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -13,7 +13,6 @@ import org.bukkit.entity.Phantom;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.CreatureSpawnEvent;
-
 import java.util.Objects;
 
 public class LargerPhantoms extends BasePack {
@@ -25,7 +24,7 @@ public class LargerPhantoms extends BasePack {
     @EventHandler
     public void onSpawn(CreatureSpawnEvent event) {
         Entity entity = event.getEntity();
-        if (entity.getType() != EntityType.PHANTOM || (event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.NATURAL && !LegacyConfig.isDevMode())) return;
+        if (entity.getType() != EntityType.PHANTOM || (event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.NATURAL && !MainConfig.internal().devMode())) return;
         Phantom phantom = (Phantom) entity;
         Player player = null;
         double distance = Integer.MAX_VALUE;

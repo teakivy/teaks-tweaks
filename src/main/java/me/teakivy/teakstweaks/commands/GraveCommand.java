@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.packs.graves.GravesConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -51,7 +53,7 @@ public class GraveCommand extends AbstractCommand {
     private int locate(CommandContext<CommandSourceStack> context) {
         Player player = (Player) context.getSource().getSender();
 
-        if (!getPackConfig().getBoolean("locatable")) {
+        if (!ConfigurablePack.config(GravesConfig.class).locatable()) {
             player.sendMessage(ErrorType.COMMAND_DISABLED.m());
             return Command.SINGLE_SUCCESS;
         }

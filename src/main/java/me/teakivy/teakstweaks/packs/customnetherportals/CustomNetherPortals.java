@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.packs.customnetherportals;
 
 import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.*;
 import org.bukkit.block.Biome;
@@ -12,14 +12,13 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockIgniteEvent;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class CustomNetherPortals extends BasePack {
+public class CustomNetherPortals extends ConfigurablePack<CustomNetherPortalsConfig> {
 
     int portalMaxWidth = 23;
     int portalMaxHeight = 23;
@@ -46,14 +45,14 @@ public class CustomNetherPortals extends BasePack {
         this.upFace = BlockFace.UP;
         this.downFace = BlockFace.DOWN;
 
-        this.portalMaxWidth = getConfig().getInt("max-portal-width");
-        this.portalMaxHeight = getConfig().getInt("max-portal-height");
+        this.portalMaxWidth = config().maxPortalWidth();
+        this.portalMaxHeight = config().maxPortalHeight();
     }
 
     protected void onEnable() {
 
         this.portalFrameMaterials.add(Material.OBSIDIAN);
-        if (getConfig().getBoolean("allow-crying-obsidian")) {
+        if (config().allowCryingObsidian()) {
             this.portalFrameMaterials.add(Material.CRYING_OBSIDIAN);
         }
         this.endBiomes.add(Biome.END_BARRENS);
@@ -103,7 +102,7 @@ public class CustomNetherPortals extends BasePack {
                         }
                     }
 
-                    if (buildPortal && this.validPortalBlocks.size() >= getConfig().getInt("minumum-portal-size")) {
+                    if (buildPortal && this.validPortalBlocks.size() >= config().minimumPortalSize()) {
                         int xMax = block.getX();
                         int zMax = block.getZ();
                         int yMax = block.getY();

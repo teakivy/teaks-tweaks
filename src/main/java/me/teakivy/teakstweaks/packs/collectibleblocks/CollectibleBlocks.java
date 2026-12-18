@@ -1,7 +1,7 @@
 package me.teakivy.teakstweaks.packs.collectibleblocks;
 
 import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -10,10 +10,9 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
-
 import java.util.HashSet;
 
-public class CollectibleBlocks extends BasePack {
+public class CollectibleBlocks extends ConfigurablePack<CollectibleBlocksConfig> {
 
     private final HashSet<Material> alwaysDropBlocks;
     private final HashSet<Material> silkTouchBlocks;
@@ -23,10 +22,10 @@ public class CollectibleBlocks extends BasePack {
     public CollectibleBlocks() {
         super(TTPack.COLLECTIBLE_BLOCKS, Material.ENDER_CHEST);
 
-        includeAlwaysDropBlocks = getConfig().getBoolean("always-drop.enabled");
+        includeAlwaysDropBlocks = config().alwaysDrop().enabled();
         alwaysDropBlocks = new HashSet<>();
         if (includeAlwaysDropBlocks) {
-        for (String block : getConfig().getStringList("always-drop.blocks")) {
+        for (String block : config().alwaysDrop().blocks()) {
             Material item = Material.matchMaterial(block);
             if (item != null && item.isBlock()) {
                 alwaysDropBlocks.add(item);
@@ -34,10 +33,10 @@ public class CollectibleBlocks extends BasePack {
         }
     }
 
-        includeSilkTouchBlocks = getConfig().getBoolean("silk-touch-drop.enabled");
+        includeSilkTouchBlocks = config().silkTouchDrop().enabled();
         silkTouchBlocks = new HashSet<>();
         if (includeSilkTouchBlocks) {
-            for (String block : getConfig().getStringList("silk-touch-drop.blocks")) {
+            for (String block : config().silkTouchDrop().blocks()) {
                 Material item = Material.matchMaterial(block);
                 if (item != null && item.isBlock()) {
                     silkTouchBlocks.add(item);

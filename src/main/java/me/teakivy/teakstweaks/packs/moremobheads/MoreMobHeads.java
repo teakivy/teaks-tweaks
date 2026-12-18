@@ -1,11 +1,11 @@
 package me.teakivy.teakstweaks.packs.moremobheads;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import com.destroystokyo.paper.profile.PlayerProfile;
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.packs.moremobheads.types.HeadDataLoader;
 import me.teakivy.teakstweaks.packs.moremobheads.types.HeadEntry;
 import me.teakivy.teakstweaks.packs.moremobheads.types.TexturedHead;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -19,12 +19,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.profile.PlayerTextures;
-
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.*;
 
-public class MoreMobHeads extends BasePack {
+public class MoreMobHeads extends ConfigurablePack<MoreMobHeadsConfig> {
     private static HashMap<String, HeadEntry> headData;
 
     public MoreMobHeads() {
@@ -51,7 +50,7 @@ public class MoreMobHeads extends BasePack {
     }
 
     public static boolean shouldDrop(Player player, String key) {
-        if (LegacyConfig.isDevMode()) return true;
+        if (MainConfig.internal().devMode()) return true;
         HeadEntry entry = getHead(key);
         if (entry == null) {
             throw new IllegalArgumentException("No head found for key: " + key);

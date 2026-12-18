@@ -1,7 +1,8 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.packs.spawn.SpawnConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.register.TTPack;
-
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -16,7 +17,6 @@ import me.teakivy.teakstweaks.utils.register.TTCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-
 import java.util.Objects;
 
 public class SpawnCommand extends AbstractCommand {
@@ -24,7 +24,6 @@ public class SpawnCommand extends AbstractCommand {
     public SpawnCommand() {
         super(TTCommand.SPAWN, "spawn");
 
-        setCooldownTime(getPackConfig().getInt("teleport-cooldown"));
     }
 
     @Override
@@ -49,12 +48,12 @@ public class SpawnCommand extends AbstractCommand {
     }
 
     private void teleportToSpawn(Player player) {
-        World world = Bukkit.getWorld(Objects.requireNonNull(getPackConfig().getString("world")));
+        World world = Bukkit.getWorld(Objects.requireNonNull(ConfigurablePack.config(SpawnConfig.class).world()));
         if (world == null) {
             player.sendMessage(ErrorType.UNKNOWN_ERROR.m());
             return;
         }
-        int teleportDelay = getPackConfig().getInt("teleport-delay");
+        int teleportDelay = ConfigurablePack.config(SpawnConfig.class).teleportDelay();
 
         if (teleportDelay <= 0) {
             Back.backLoc.put(player.getUniqueId(), player.getLocation());

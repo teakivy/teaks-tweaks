@@ -1,12 +1,11 @@
 package me.teakivy.teakstweaks.packs.sawmill;
 
+import me.teakivy.teakstweaks.utils.config.gen.MainConfig;
 import me.teakivy.teakstweaks.utils.Key;
-import me.teakivy.teakstweaks.utils.config.LegacyConfig;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.StonecuttingRecipe;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -86,7 +85,7 @@ public class BaseSawmillRecipe {
         recipes.add(getRecipe(material, fenceGate, 2));
         recipes.add(getRecipe(material, door, 2));
         int trapdoorAmount = 2;
-        if (LegacyConfig.isCraftingTweakEnabled("more-trapdoors")) trapdoorAmount = 8;
+        if (MainConfig.isCraftingTweakEnabled("more-trapdoors")) trapdoorAmount = 8;
         recipes.add(getRecipe(material, trapdoor, trapdoorAmount));
         recipes.add(getRecipe(material, pressurePlate, 4));
         recipes.add(getRecipe(material, button, 4));
@@ -101,7 +100,7 @@ public class BaseSawmillRecipe {
         recipes.add(getRecipe(planks, stairs, 1));
         recipes.add(getRecipe(planks, slabs, 2));
         int trapdoorAmount = 3;
-        if (LegacyConfig.isCraftingTweakEnabled("more-trapdoors")) {
+        if (MainConfig.isCraftingTweakEnabled("more-trapdoors")) {
             recipes.add(getRecipe(planks, trapdoor, trapdoorAmount));
         }
         recipes.add(getRecipe(planks, pressurePlate, 1));

@@ -3,7 +3,7 @@ package me.teakivy.teakstweaks.packs.paintingpicker;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.Key;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.Art;
@@ -14,10 +14,9 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.StonecuttingRecipe;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.UUID;
 
-public class PaintingPicker extends BasePack {
+public class PaintingPicker extends ConfigurablePack<PaintingPickerConfig> {
     private final String resourcePackUrl = "https://drive.google.com/uc?export=download&id=14BCDxbOyxDSdSVcHo5l2oZlhFBIpcTYb";
     private final byte[] hash = hexStringToByteArray("bfafd1e28c44e761029e710c9d54e020c09844b6");
 
@@ -37,7 +36,7 @@ public class PaintingPicker extends BasePack {
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        if (getConfig().getBoolean("suggest-pack")) {
+        if (config().suggestPack()) {
             event.getPlayer().addResourcePack(UUID.nameUUIDFromBytes(hash), resourcePackUrl, hash, "Would You like to install the Unique Painting Items resource pack?", false);
         }
     }

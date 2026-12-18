@@ -1,6 +1,6 @@
 package me.teakivy.teakstweaks.packs.dirttograss;
 
-import me.teakivy.teakstweaks.packs.BasePack;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import me.teakivy.teakstweaks.utils.permission.Permission;
 import me.teakivy.teakstweaks.utils.register.TTPack;
 import org.bukkit.GameMode;
@@ -13,7 +13,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
-public class DirtToGrass extends BasePack {
+public class DirtToGrass extends ConfigurablePack<DirtToGrassConfig> {
 
     public DirtToGrass() {
         super(TTPack.DIRT_TO_GRASS, Material.GRASS_BLOCK);
@@ -31,10 +31,10 @@ public class DirtToGrass extends BasePack {
         if (block.getType() != Material.DIRT) return;
         ItemStack item = player.getInventory().getItemInMainHand();
 
-        double wheatChance = getConfig().getDouble("wheat-seeds-chance");
-        double melonChance = getConfig().getDouble("melon-seeds-chance");
-        double pumpkinChance = getConfig().getDouble("pumpkin-seeds-chance");
-        double beetrootChance = getConfig().getDouble("beetroot-seeds-chance");
+        double wheatChance = config().wheatSeedsChance();
+        double melonChance = config().melonSeedsChance();
+        double pumpkinChance = config().pumpkinSeedsChance();
+        double beetrootChance = config().beetrootSeedsChance();
 
         double chance;
 

@@ -1,5 +1,7 @@
 package me.teakivy.teakstweaks.commands;
 
+import me.teakivy.teakstweaks.packs.disposal.DisposalConfig;
+import me.teakivy.teakstweaks.packs.ConfigurablePack;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -11,7 +13,6 @@ import me.teakivy.teakstweaks.utils.register.TTCommand;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-
 import java.util.List;
 
 public class DisposalCommand extends AbstractCommand {
@@ -30,7 +31,7 @@ public class DisposalCommand extends AbstractCommand {
 
     private int disposal(CommandContext<CommandSourceStack> context) {
         Player player = (Player) context.getSource().getSender();
-        player.openInventory(Bukkit.createInventory(null, Math.min(Math.max(9 * getPackConfig().getInt("size", 1), 9), 54), Component.text("Disposal")));
+        player.openInventory(Bukkit.createInventory(null, Math.min(Math.max(9 * ConfigurablePack.config(DisposalConfig.class).size(), 9), 54), Component.text("Disposal")));
         return Command.SINGLE_SUCCESS;
     }
 }
