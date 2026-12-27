@@ -1,16 +1,9 @@
 package me.teakivy.teakstweaks.packs.wanderingtrades;
 
-import com.google.gson.internal.LinkedTreeMap;
-import me.teakivy.teakstweaks.TeaksTweaks;
-import me.teakivy.teakstweaks.utils.JsonManager;
 import me.teakivy.teakstweaks.utils.config.Config;
 import me.teakivy.teakstweaks.utils.miniblock.MiniBlockUtils;
-import org.bukkit.Material;
 import org.bukkit.inventory.MerchantRecipe;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.util.*;
 
 public class MiniBlocks {

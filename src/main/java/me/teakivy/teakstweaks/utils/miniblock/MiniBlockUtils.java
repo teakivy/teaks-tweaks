@@ -1,9 +1,7 @@
 package me.teakivy.teakstweaks.utils.miniblock;
 
-import com.google.gson.internal.LinkedTreeMap;
 import me.teakivy.teakstweaks.TeaksTweaks;
 import me.teakivy.teakstweaks.utils.JsonManager;
-import me.teakivy.teakstweaks.utils.log.Logger;
 import org.bukkit.Material;
 import org.bukkit.inventory.MerchantRecipe;
 import org.bukkit.inventory.StonecuttingRecipe;
@@ -14,6 +12,7 @@ import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class MiniBlockUtils {
 
@@ -37,7 +36,7 @@ public class MiniBlockUtils {
         try {
             LinkedHashMap<String, Object> map =  TeaksTweaks.getGson().fromJson(new FileReader(file), LinkedHashMap.class);
             for (Object mini_block : ((List<Object>) map.get("mini_blocks"))) {
-                LinkedTreeMap<String, Object> mini_block_map = (LinkedTreeMap<String, Object>) mini_block;
+                Map<?, ?> mini_block_map = (Map<?, ?>) mini_block;
 
                 String name = (String) mini_block_map.get("name");
                 String texture = (String) mini_block_map.get("texture");
